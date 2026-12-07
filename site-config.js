@@ -24,5 +24,5 @@ window.NRBA_CONFIG = {
   "giveUrl": "",
   "trailerInterestUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeQ63dZ5KYtdeChFRoilDjeOr1B5exwtnUFiNDp3kzvwXV-eQ/viewform",
   "subscriberCountUrl": "",
-  "subscriberSheetUrl": ""
+  "subscriberSheetUrl": "https://docs.google.com/spreadsheets/d/1Breav4KCVCEQTG7LVBYDahTdQh0dRuuMJ1US6FsVoWg/edit"
 };
