@@ -10,6 +10,7 @@ window.NRBA_MENU = [
     { "title": "Contact Us", "link": "contact.html", "description": "Call, email or visit our office in Jacksonville." } ] },
   { "title": "Pastoring Together", "link": "pastoring-together.html", "description": "No pastor should have to pastor alone. Fellowship, encouragement and shared wisdom.", "color": "#1E8BC8", "subs": [] },
   { "title": "Church Health", "link": "church-health.html", "description": "Helping every church discover a future that brings glory to God.", "color": "#2E9A4E", "subs": [
+    { "title": "Counseling & Life Support", "link": "carenet.html", "description": "CareNet counseling at our office, and help with the cost of Christian counseling." },
     { "title": "Shared Tools & Resources", "link": "resources.html", "description": "Scholarships, mission trip and church planting applications, and the Mission Trip Atlas." } ] },
   { "title": "Mission Partnerships", "link": "mission-partnerships.html", "description": "Our Acts 1:8 strategy: New River, North Carolina, North America and the world.", "color": "#E8A317", "subs": [
     { "title": "Block Party Trailer", "link": "resources.html#block-party-trailer", "description": "Help build it, and borrow it for your church’s next outreach." } ] },
