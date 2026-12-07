@@ -171,9 +171,20 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
         <div class="field"><label for="cfgGive">Online giving page (Give buttons and Block Party Trailer)</label><input type="text" id="cfgGive" placeholder="https://…"></div>
         <div class="field"><label for="cfgTrailer">Block Party Trailer interest form</label><input type="text" id="cfgTrailer" placeholder="https://forms.gle/…"></div>
         <div class="field"><label for="cfgDecision">“I prayed to receive Christ” form (The Gospel page)</label><input type="text" id="cfgDecision" placeholder="https://forms.gle/…"></div>
+        <div class="field"><label for="cfgConnect">Pastoring Together “Get connected” form</label><input type="text" id="cfgConnect" placeholder="https://forms.gle/…"></div>
         <div class="field"><label for="cfgSheet">Subscriber list (Google Sheet)</label><input type="text" id="cfgSheet" placeholder="https://docs.google.com/spreadsheets/…"></div>
         <div class="field"><label for="cfgCount">Subscriber counter (web app link)</label><input type="text" id="cfgCount" placeholder="https://script.google.com/macros/s/…/exec"></div>
         <button class="btn full" id="openSubs">Open the subscriber list</button>
+        <h3>Response lists</h3>
+        <p class="hint">Paste each Google Sheet link once (the forms script lists them when you run “showLinks”). The sheets stay private: only someone signed in to the NRBA Google account can open them.</p>
+        <div class="field"><label for="cfgDecisionSheet">Gospel responses (Google Sheet)</label><input type="text" id="cfgDecisionSheet" placeholder="https://docs.google.com/spreadsheets/…"></div>
+        <button class="btn full" id="openDecisionSheet" style="margin-bottom:12px">Open the Gospel responses</button>
+        <div class="field"><label for="cfgTrailerSheet">Block Party Trailer interest (Google Sheet)</label><input type="text" id="cfgTrailerSheet" placeholder="https://docs.google.com/spreadsheets/…"></div>
+        <button class="btn full" id="openTrailerSheet" style="margin-bottom:12px">Open the trailer interest list</button>
+        <div class="field"><label for="cfgConnectSheet">Pastoring Together “Get connected” (Google Sheet)</label><input type="text" id="cfgConnectSheet" placeholder="https://docs.google.com/spreadsheets/…"></div>
+        <button class="btn full" id="openConnectSheet" style="margin-bottom:12px">Open the Get connected list</button>
+        <div class="field"><label for="cfgRsvpSheet">Christmas dinner RSVPs (Google Sheet)</label><input type="text" id="cfgRsvpSheet" placeholder="https://docs.google.com/spreadsheets/…"></div>
+        <button class="btn full" id="openRsvpSheet">Open the RSVP list</button>
         <h3>Editor</h3>
         <p class="hint" id="whoami"></p>
         <button class="btn full" id="signOutBtn">Sign out on this computer</button>
@@ -812,11 +823,11 @@ function loadCfg(){
   return ghGet('site-config.js').then(function(f){S.cfgSha=f.sha;S.cfgText=b64decodeText(f.content);var m=S.cfgText.match(/window\.NRBA_CONFIG\s*=\s*(\{[\s\S]*?\})\s*;/);
     try{S.cfgObj=JSON.parse(m[1]);}catch(e){S.cfgObj=null;}
     if(S.cfgObj){$('#cfgCal').value=S.cfgObj.calendarId||'';$('#cfgKey').value=/PASTE/i.test(S.cfgObj.apiKey||'')?'':(S.cfgObj.apiKey||'');
-      $('#cfgNl').value=/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||'')?'':(S.cfgObj.newsletterUrl||'');$('#cfgSignup').value=S.cfgObj.newsletterSignupUrl||'';$('#cfgRsvp').value=S.cfgObj.rsvpUrl||'';$('#cfgGive').value=S.cfgObj.giveUrl||'';$('#cfgTrailer').value=S.cfgObj.trailerInterestUrl||'';$('#cfgDecision').value=S.cfgObj.decisionUrl||'';$('#cfgSheet').value=S.cfgObj.subscriberSheetUrl||'';$('#cfgCount').value=S.cfgObj.subscriberCountUrl||'';showNl();checkSubscribers();}
+      $('#cfgNl').value=/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||'')?'':(S.cfgObj.newsletterUrl||'');$('#cfgSignup').value=S.cfgObj.newsletterSignupUrl||'';$('#cfgRsvp').value=S.cfgObj.rsvpUrl||'';$('#cfgGive').value=S.cfgObj.giveUrl||'';$('#cfgTrailer').value=S.cfgObj.trailerInterestUrl||'';$('#cfgDecision').value=S.cfgObj.decisionUrl||'';$('#cfgConnect').value=S.cfgObj.connectUrl||'';$('#cfgConnectSheet').value=S.cfgObj.connectSheetUrl||'';$('#cfgDecisionSheet').value=S.cfgObj.decisionSheetUrl||'';$('#cfgTrailerSheet').value=S.cfgObj.trailerSheetUrl||'';$('#cfgRsvpSheet').value=S.cfgObj.rsvpSheetUrl||'';$('#cfgSheet').value=S.cfgObj.subscriberSheetUrl||'';$('#cfgCount').value=S.cfgObj.subscriberCountUrl||'';showNl();checkSubscribers();}
   }).catch(function(){});
 }
 ['#cfgCal','#cfgKey'].forEach(function(id){$(id).addEventListener('change',function(){if(!S.cfgObj)return;S.cfgObj.calendarId=$('#cfgCal').value.trim();S.cfgObj.apiKey=$('#cfgKey').value.trim()||'PASTE-YOUR-GOOGLE-API-KEY-HERE';S.cfgDirty=true;setStatus();});});
-var CFGMAP={'#cfgNl':'newsletterUrl','#cfgSignup':'newsletterSignupUrl','#cfgRsvp':'rsvpUrl','#cfgGive':'giveUrl','#cfgTrailer':'trailerInterestUrl','#cfgDecision':'decisionUrl','#cfgSheet':'subscriberSheetUrl','#cfgCount':'subscriberCountUrl'};
+var CFGMAP={'#cfgNl':'newsletterUrl','#cfgSignup':'newsletterSignupUrl','#cfgRsvp':'rsvpUrl','#cfgGive':'giveUrl','#cfgTrailer':'trailerInterestUrl','#cfgDecision':'decisionUrl','#cfgConnect':'connectUrl','#cfgConnectSheet':'connectSheetUrl','#cfgDecisionSheet':'decisionSheetUrl','#cfgTrailerSheet':'trailerSheetUrl','#cfgRsvpSheet':'rsvpSheetUrl','#cfgSheet':'subscriberSheetUrl','#cfgCount':'subscriberCountUrl'};
 Object.keys(CFGMAP).forEach(function(id){$(id).addEventListener('change',function(){if(!S.cfgObj)return;var v=$(id).value.trim();
   if(v&&!/^https:\/\//i.test(v)){toast('Please paste a full link that starts with https://',true);return;}
   if(id==='#cfgNl'&&!v&&/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||''))return;
@@ -832,6 +843,7 @@ $('#pdfIn').addEventListener('change',function(e){var f=e.target.files&&e.target
     .then(function(){S.cfgObj.newsletterUrl='newsletter.pdf?v='+Date.now().toString(36);S.cfgDirty=true;$('#cfgNl').value='';setStatus();showNl();toast('Newsletter uploaded. Press Publish to make the links point to it.',false,6000);})
     .catch(function(err){$('#nlNow').textContent='Upload failed: '+err.message;});};
   r.readAsDataURL(f);});
+[['#openDecisionSheet','decisionSheetUrl','Gospel responses'],['#openConnectSheet','connectSheetUrl','Get connected list'],['#openTrailerSheet','trailerSheetUrl','trailer interest list'],['#openRsvpSheet','rsvpSheetUrl','RSVP list']].forEach(function(x){$(x[0]).addEventListener('click',function(){var u=S.cfgObj&&S.cfgObj[x[1]];if(!u){toast('Paste the '+x[2]+' link above first.',true);return;}window.open(u,'_blank','noopener');});});
 $('#openSubs').addEventListener('click',function(){var u=S.cfgObj&&S.cfgObj.subscriberSheetUrl;if(!u){toast('Paste the subscriber list link above first.',true);return;}markSubsSeen();window.open(u,'_blank','noopener');});
 function subsKey(){return 'nrba-subs-seen:'+auth.owner+'/'+auth.repo;}
 function markSubsSeen(){if(S.subCount!=null)store.set(subsKey(),S.subCount);$('#subTab').hidden=true;}

@@ -36,7 +36,8 @@ a.btn{background:#0F1E33;color:#fff;padding:14px 24px;border-radius:999px;font-w
     rsvp:{url:cfg.rsvpUrl,name:'The RSVP form'},
     give:{url:cfg.giveUrl,name:'Online giving'},
     trailer:{url:cfg.trailerInterestUrl,name:'The Block Party Trailer interest form'},
-    decision:{url:cfg.decisionUrl,name:'Our response form'}
+    decision:{url:cfg.decisionUrl,name:'Our response form'},
+    connect:{url:cfg.connectUrl,name:'The Pastoring Together form'}
   };
   var hit=map[to];
   if(hit&&hit.url){location.replace(hit.url);return;}
@@ -46,6 +47,13 @@ a.btn{background:#0F1E33;color:#fff;padding:14px 24px;border-radius:999px;font-w
     document.getElementById('m').innerHTML='If you prayed to receive Christ, we want to celebrate with you and help you connect with a Bible-teaching church near you.'+
       '<span class="addr">Call 910-347-3146<br><a href="mailto:ministryassistant@newriverbaptist.com?subject=I%20prayed%20to%20receive%20Christ">ministryassistant@newriverbaptist.com</a></span>'+
       'Tell us your name, how to reach you and the town you live in.';
+    return;
+  }
+  if(to==='connect'){
+    document.title='Get connected · New River Baptist Association';
+    document.getElementById('t').textContent='Get connected with a pastor cohort';
+    document.getElementById('m').innerHTML='We would love to help you find the cohort that fits your season of ministry. Email our ministry assistant with your name, church and the cohort you are interested in:'+
+      '<span class="addr"><a href="mailto:ministryassistant@newriverbaptist.com?subject=Pastoring%20Together%3A%20Get%20connected">ministryassistant@newriverbaptist.com</a><br>910-347-3146</span>';
     return;
   }
   if(to==='give'){

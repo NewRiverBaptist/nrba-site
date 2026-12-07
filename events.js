@@ -119,6 +119,8 @@
       '<span style="font-family:\'Bricolage Grotesque\',sans-serif;font-size:' + (big ? '80px' : '36px') + ';font-weight:800;line-height:.9">' + esc(fmt(e.start, { day: 'numeric' })) + '</span></div>';
   }
   function buttons(e) {
+    // The Ministers & Wives dinner uses the RSVP form saved in the editor, even without an RSVP: line.
+    if (!e.rsvp && /minister/i.test(e.title || '') && /wives/i.test(e.title || '')) e.rsvp = 'go.html?to=rsvp';
     var b = e.rsvp ? '<a href="' + esc(e.rsvp) + '" target="_blank" rel="noopener" style="background:#E8A317;color:#0F1E33;padding:12px 20px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px">RSVP</a>' : '';
     b += '<a href="' + esc(addLink(e)) + '" target="_blank" rel="noopener" style="background:#0F1E33;color:#FFFFFF;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px">+ Add to calendar</a>';
     if (e.link) b += '<a href="' + esc(e.link) + '" target="_blank" rel="noopener" style="border:2px solid #0F1E33;color:#0F1E33;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px">More info</a>';
