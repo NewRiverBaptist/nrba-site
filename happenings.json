@@ -1,0 +1,39 @@
+{
+  "updated": "2026-12-06",
+  "note": "Church spotlights for Around the Association. Updated every two weeks from the church happenings search. Each item hides itself after its expires date (event end, or 4 weeks after it was added).",
+  "items": [
+    {
+      "title": "Hope Church commissioned",
+      "church": "Brookwood Baptist Church & Hope Church",
+      "summary": "Brookwood Baptist Church held a commissioning service, opening service and covenant ceremony for Hope Church, a new church plant now meeting Saturdays at 4 PM.",
+      "tag": "New church",
+      "color": "green",
+      "image": "spotlight-hope-church.jpg",
+      "date": "2026-11-19",
+      "expires": "2027-01-03",
+      "link": ""
+    },
+    {
+      "title": "Welcome, Rev. Will Argenbright",
+      "church": "Victory Baptist Church",
+      "summary": "Victory Baptist Church welcomed Rev. Will Argenbright as its new pastor.",
+      "tag": "New pastor",
+      "color": "blue",
+      "image": "",
+      "date": "",
+      "expires": "2027-01-03",
+      "link": ""
+    },
+    {
+      "title": "Reach New River launched",
+      "church": "New River Baptist Association",
+      "summary": "Our Acts 1:8 vision was launched at the Fall Meeting, with a daily 1:08 PM prayer time for our region.",
+      "tag": "Association",
+      "color": "gold",
+      "image": "",
+      "date": "2026-10-27",
+      "expires": "2027-01-03",
+      "link": "mission-partnerships.html"
+    }
+  ]
+}

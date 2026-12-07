@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="nrba-utility" content="redirect">
+<title>One moment… | New River Baptist Association</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&amp;family=Instrument+Sans:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FBF8F3;color:#0F1E33;font-family:'Instrument Sans',system-ui,sans-serif;padding:24px;box-sizing:border-box}
+.box{max-width:520px;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+img{height:56px;width:auto}
+h1{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;line-height:1.1}
+p{margin:0;font-size:18px;line-height:1.6;color:#33435A}
+a.btn{background:#0F1E33;color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none}
+  .addr{display:block;margin:14px auto;padding:14px 18px;border-radius:16px;background:#FBF8F3;border:1px solid #ECE5D8;font-weight:700;color:#0F1E33;line-height:1.5;max-width:320px}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="logo.png" alt="New River Baptist Association">
+  <h1 id="t">One moment…</h1>
+  <p id="m">Taking you there now.</p>
+  <a class="btn" href="index.html">Back to the home page</a>
+</div>
+<script src="site-config.js"></script>
+<script>
+(function(){
+  var cfg=window.NRBA_CONFIG||{};
+  var to=(new URLSearchParams(location.search).get('to')||'').toLowerCase();
+  var map={
+    newsletter:{url:cfg.newsletterUrl,name:'The current newsletter'},
+    subscribe:{url:cfg.newsletterSignupUrl,name:'Newsletter sign-up'},
+    rsvp:{url:cfg.rsvpUrl,name:'The RSVP form'},
+    give:{url:cfg.giveUrl,name:'Online giving'},
+    trailer:{url:cfg.trailerInterestUrl,name:'The Block Party Trailer interest form'}
+  };
+  var hit=map[to];
+  if(hit&&hit.url){location.replace(hit.url);return;}
+  if(to==='give'){
+    // No online giving page yet: show how to give by check.
+    var forTrailer=(new URLSearchParams(location.search).get('for')||'').toLowerCase()==='trailer';
+    document.title='Give by check · New River Baptist Association';
+    document.getElementById('t').textContent=forTrailer?'Give to the Block Party Trailer Fund':'Give to New River Baptist Association';
+    var m=document.getElementById('m');
+    m.innerHTML='Thank you for your generosity! Please make checks payable to <b>New River Baptist Association</b> and mail them to:'+
+      '<span class="addr">New River Baptist Association<br>122 Thompson St.<br>Jacksonville, NC 28540</span>'+
+      (forTrailer?'Write <b>Block Party Trailer</b> on the memo line so your gift goes to the trailer fund.':'To give to a specific ministry, write it on the memo line.')+
+      '<br><br>Online giving is coming soon. Questions? Call the office at 910-347-3146.';
+    return;
+  }
+  document.getElementById('t').textContent=hit?hit.name+' isn’t posted yet':'Page not found';
+  document.getElementById('m').textContent=hit?'Please check back soon, or call the office at 910-347-3146.':'That link doesn’t go anywhere.';
+})();
+</script>
+</body>
+</html>

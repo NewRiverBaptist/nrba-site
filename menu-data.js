@@ -1,0 +1,20 @@
+/*
+  NRBA menu — edited with the website editor.
+  Each item: title, link, description, color (the little dot), and optional sub-items.
+*/
+window.NRBA_MENU = [
+  { "title": "Home", "link": "index.html", "description": "Start here: our vision, our three priorities and what is coming up.", "color": "#FBF8F3", "subs": [] },
+  { "title": "About", "link": "about.html", "description": "Who we are, our story since 1960, and how we serve our churches.", "color": "#FBF8F3", "subs": [
+    { "title": "Team", "link": "about.html#team", "description": "Meet the people who serve the association." },
+    { "title": "Contact Us", "link": "contact.html", "description": "Call, email or visit our office in Jacksonville." } ] },
+  { "title": "Pastoring Together", "link": "pastoring-together.html", "description": "No pastor should have to pastor alone. Fellowship, encouragement and shared wisdom.", "color": "#1E8BC8", "subs": [] },
+  { "title": "Church Health", "link": "church-health.html", "description": "Helping every church discover a future that brings glory to God.", "color": "#2E9A4E", "subs": [
+    { "title": "Shared Tools & Resources", "link": "resources.html", "description": "Scholarships, mission trip and church planting applications, and the Mission Trip Atlas." } ] },
+  { "title": "Mission Partnerships", "link": "mission-partnerships.html", "description": "Our Acts 1:8 strategy: New River, North Carolina, North America and the world.", "color": "#E8A317", "subs": [
+    { "title": "Block Party Trailer", "link": "resources.html#block-party-trailer", "description": "Help build it, and borrow it for your church’s next outreach." } ] },
+  { "title": "Around the Association", "link": "around-the-association.html", "description": "Stories, ministries and good news from our churches.", "color": "#FBF8F3", "subs": [] },
+  { "title": "Events & News", "link": "events.html", "description": "Gatherings, trainings, mission trips and the latest updates.", "color": "#DB4430", "subs": [
+    { "title": "Calendar", "link": "calendar.html", "description": "Every association date on our shared Google Calendar." },
+    { "title": "Current Newsletter", "link": "go.html?to=newsletter", "description": "Read or download the latest association newsletter." } ] },
+  { "title": "Our Churches", "link": "our-churches.html", "description": "Find one of our 33 churches on the map and in the directory.", "color": "#FBF8F3", "subs": [] }
+];

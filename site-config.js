@@ -1,0 +1,28 @@
+/*
+  NRBA website settings
+  ---------------------
+  These are normally changed from the website editor (Site tab).
+  apiKey: the Google key that lets the site read the public Google Calendar.
+  newsletterUrl: the current newsletter (a PDF uploaded in the editor, or a link).
+  trailerInterestUrl: the Block Party Trailer church interest form.
+  giveUrl: the online giving page used by the Give buttons (for example the Block Party Trailer).
+  newsletterSignupUrl / rsvpUrl: the Google Forms for newsletter sign-ups and the Christmas dinner RSVP.
+  subscriberCountUrl / subscriberSheetUrl: used by the editor's "New subscriber!" tab.
+  githubOwner / githubRepo: only needed if the site moves to its own web address
+  (for example newriverba.com). Leave them blank while the site is on github.io.
+*/
+window.NRBA_CONFIG = {
+  "calendarId": "nrbaptist3146@gmail.com",
+  "apiKey": "PASTE-YOUR-GOOGLE-API-KEY-HERE",
+  "timeZone": "America/New_York",
+  "githubOwner": "",
+  "githubRepo": "",
+  "githubBranch": "main",
+  "newsletterUrl": "",
+  "newsletterSignupUrl": "",
+  "rsvpUrl": "",
+  "giveUrl": "",
+  "trailerInterestUrl": "",
+  "subscriberCountUrl": "",
+  "subscriberSheetUrl": ""
+};

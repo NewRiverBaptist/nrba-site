@@ -1,9 +1,23 @@
 (function(){
   var menu=document.getElementById('site-menu'),openBtn=document.getElementById('menu-open'),closeBtn=document.getElementById('menu-close');
   if(!menu)return;
+  var grid=menu.querySelector('.menu-grid');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var here=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  if(grid&&window.NRBA_MENU){
+    grid.innerHTML=window.NRBA_MENU.map(function(it){
+      var link=(it.link||'').split('#')[0].toLowerCase();
+      var subs=it.subs||[];
+      var cur=link===here||subs.some(function(s){return (s.link||'').split('#')[0].toLowerCase()===here;});
+      return '<div class="menu-item'+(cur?' is-current':'')+'"><a href="'+esc(it.link)+'" class="menu-link"'+(link===here?' aria-current="page"':'')+'><span>'+esc(it.title)+'</span><span class="menu-dot" style="background:'+esc(it.color||'#FBF8F3')+'"></span></a>'+
+        (it.description?'<p>'+esc(it.description)+'</p>':'')+
+        (subs.length?'<div class="menu-subs">'+subs.map(function(s){return '<a href="'+esc(s.link)+'"><span class="menu-sub-title">↳ '+esc(s.title)+'</span>'+(s.description?'<span class="menu-sub-desc">'+esc(s.description)+'</span>':'')+'</a>';}).join('')+'</div>':'')+
+        '</div>';
+    }).join('');
+  }
   function open(){menu.hidden=false;openBtn.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');closeBtn.focus();}
   function close(){menu.hidden=true;openBtn.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');openBtn.focus();}
   openBtn.addEventListener('click',open);closeBtn.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)close();});
-  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.hidden=true;document.body.classList.remove('menu-open');});});
+  menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.hidden=true;document.body.classList.remove('menu-open');}});
 })();
