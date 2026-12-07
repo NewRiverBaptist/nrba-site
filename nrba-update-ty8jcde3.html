@@ -243,6 +243,8 @@ function detectRepo(){
     var seg=location.pathname.split('/').filter(Boolean);
     r=r||((seg.length>1)?seg[0]:(location.hostname.toLowerCase()));
   }
+  // On the custom domain (newriverbaptist.com) the address no longer names the repository.
+  if(!o)o='newriverbaptist'; if(!r)r='nrba-site';
   return {owner:o,repo:r,branch:CFG.githubBranch||'main'};
 }
 var auth=store.get('nrba-editor-auth',null);
