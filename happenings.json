@@ -35,5 +35,64 @@
       "expires": "2027-01-03",
       "link": "mission-partnerships.html"
     }
+  ],
+  "ticker_note": "Scrolling \"Church happenings\" ticker on Around the Association. Each item shows until its \"ends\" date (YYYY-MM-DD). Keep text short. Updated with the church happenings check every two weeks.",
+  "ticker": [
+    {
+      "church": "Enon Chapel Baptist",
+      "text": "“Jesus, Light of the World,” a Christmas worship experience",
+      "when": "Sat, Dec 12, 6 PM · Sun, Dec 13, 11 AM & 6 PM",
+      "link": "https://www.facebook.com/EnonChapelJax/upcoming_hosted_events",
+      "ends": "2026-12-13"
+    },
+    {
+      "church": "Brookwood Baptist",
+      "text": "Orchestra by Candlelight",
+      "when": "",
+      "link": "https://www.facebook.com/BrookwoodNC",
+      "ends": "2026-12-31"
+    },
+    {
+      "church": "Brookwood Baptist",
+      "text": "Christmas care boxes for the Baptist Children’s Home",
+      "when": "Pick up a box on Sunday",
+      "link": "https://www.facebook.com/BrookwoodNC",
+      "ends": "2026-12-20"
+    },
+    {
+      "church": "NRBA",
+      "text": "Ministers & Wives Christmas steak dinner and gift exchange",
+      "when": "Fri, Dec 18, 6:30 PM · Calvary Baptist",
+      "link": "events.html#christmas-dinner",
+      "ends": "2026-12-18"
+    },
+    {
+      "church": "Bethlehem Baptist",
+      "text": "Children’s Christmas Play",
+      "when": "Sun, Dec 20, 6 PM",
+      "link": "https://www.facebook.com/bethlehembaptistnc/upcoming_hosted_events",
+      "ends": "2026-12-20"
+    },
+    {
+      "church": "Bethlehem Baptist",
+      "text": "Cake auction for the Lottie Moon Christmas Offering",
+      "when": "Sun, Dec 20, 6:45 PM",
+      "link": "https://www.facebook.com/bethlehembaptistnc/upcoming_hosted_events",
+      "ends": "2026-12-20"
+    },
+    {
+      "church": "Blue Creek Baptist",
+      "text": "Christmas Eve service",
+      "when": "Thu, Dec 24, 4 PM · Onslow Pines Park",
+      "link": "https://www.facebook.com/bluecreek.baptistchurch/upcoming_hosted_events",
+      "ends": "2026-12-24"
+    },
+    {
+      "church": "Bethlehem Baptist",
+      "text": "Thank you to everyone who came to A Night in Bethlehem!",
+      "when": "Dec 4–6",
+      "link": "https://www.facebook.com/bethlehembaptistnc",
+      "ends": "2026-12-20"
+    }
   ]
 }

@@ -375,14 +375,14 @@ function selectable(el){
   if(!el||el.nodeType!==1)return null;
   if(el===fdoc.body||el===fdoc.documentElement)return null;
   if(el.closest('[data-ed-ui]'))return null;
-  var ev=el.closest('[data-events],[data-spotlights]');if(ev)return ev;
+  var ev=el.closest('[data-events],[data-spotlights],[data-ticker]');if(ev)return ev;
   var emb=el.closest('[data-embed]');if(emb)return emb;
   if(el.tagName==='svg'||el.closest('svg')){var s=el.closest('svg');return s.parentElement;}
   return el;
 }
 function isTextEditable(el){
   if(!el||!TEXT_TAGS[el.tagName])return false;
-  if(el.closest('[data-events],[data-spotlights]')||el.closest('[data-embed]'))return false;
+  if(el.closest('[data-events],[data-spotlights],[data-ticker]')||el.closest('[data-embed]'))return false;
   var bad=el.querySelector('img,svg,iframe,div,section,article,table,form,input,video,h1,h2,h3,h4,h5,h6,p');
   if(bad)return false;
   return (el.textContent||'').trim().length>0||el.tagName==='LI';
@@ -445,6 +445,7 @@ function friendly(el){
   if(!el)return '';
   if(el.hasAttribute('data-events'))return 'Live events list';
   if(el.hasAttribute('data-spotlights'))return 'Church spotlights';
+  if(el.hasAttribute('data-ticker'))return 'Church happenings ticker (updates automatically)';
   var em=el.getAttribute('data-embed');if(em==='video')return 'YouTube video';if(em==='map')return 'Map';
   if(el.hasAttribute('data-ed-spacer'))return 'Space';
   if(el.querySelector&&el.querySelector(':scope > iframe'))return 'Embedded window';
@@ -484,7 +485,7 @@ function pageRoot(d){d=d||fdoc;var f=d.querySelector('footer')||d.querySelector(
 function bodyLevel(el){var b=pageRoot();while(el&&el.parentElement!==b){if(el===fdoc.body||!el.parentElement)return null;el=el.parentElement;}return el;}
 function isContainer(el){
   if(!el||el.nodeType!==1||isLocked(el))return false;
-  if(el.closest('[data-events],[data-spotlights]')||el.closest('[data-embed]'))return false;
+  if(el.closest('[data-events],[data-spotlights],[data-ticker]')||el.closest('[data-embed]'))return false;
   if(!/^(DIV|SECTION|ARTICLE|ASIDE|MAIN|FORM|HEADER|NAV|FIGURE)$/.test(el.tagName))return false;
   if(el.hasAttribute('data-ed-spacer')||el.hasAttribute('data-ed-ui'))return false;
   var cs=frame.contentWindow.getComputedStyle(el);
@@ -679,6 +680,9 @@ function renderProps(){
     $('#pAlt').addEventListener('change',function(e){change(function(){el.setAttribute('alt',e.target.value);});});
     $$('[data-rad]',pp).forEach(function(b){b.addEventListener('click',function(){change(function(){el.style.borderRadius=b.getAttribute('data-rad');if(b.getAttribute('data-rad')==='50%'){el.style.aspectRatio='1';el.style.objectFit='cover';}});});});
   }
+  else if(el.hasAttribute('data-ticker')){
+    pp.insertAdjacentHTML('beforeend','<p class="hint">The scrolling church happenings fill in by themselves on the live site from happenings.json, and each item disappears after its date. It is refreshed with the church happenings check every two weeks.</p>');
+  }
   else if(el.hasAttribute('data-spotlights')){
     pp.insertAdjacentHTML('beforeend','<p class="hint">These spotlights fill in by themselves on the live site. Every two weeks they are refreshed from the church happenings search, each with a photo, and each one disappears when it expires. Nothing to do here.</p>');
   }
@@ -716,7 +720,7 @@ function renderProps(){
     $$('[data-al]',pp).forEach(function(b){b.addEventListener('click',function(){change(function(){el.style.textAlign=b.getAttribute('data-al');});});});
     addColor(pp,'Text color',el.style.color||frame.contentWindow.getComputedStyle(el).color,function(c){el.style.color=c;});
   }
-  if(/^(SECTION|ARTICLE|ASIDE|DIV|BLOCKQUOTE)$/.test(t)&&!el.hasAttribute('data-ed-spacer')&&!el.hasAttribute('data-events')&&!el.hasAttribute('data-spotlights')&&!el.hasAttribute('data-embed')){
+  if(/^(SECTION|ARTICLE|ASIDE|DIV|BLOCKQUOTE)$/.test(t)&&!el.hasAttribute('data-ed-spacer')&&!el.hasAttribute('data-events')&&!el.hasAttribute('data-spotlights')&&!el.hasAttribute('data-ticker')&&!el.hasAttribute('data-embed')){
     addColor(pp,'Background color',el.style.background||el.style.backgroundColor||frame.contentWindow.getComputedStyle(el).backgroundColor,function(c){el.style.background=c||'';},true);
     if(t==='SECTION'||el.parentElement===pageRoot())pp.insertAdjacentHTML('beforeend','<p class="hint">Tip: if text is hard to read on a dark background, click the text and change its color.</p>');
   }
