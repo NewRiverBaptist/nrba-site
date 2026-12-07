@@ -59,13 +59,15 @@ a.btn{background:#0F1E33;color:#fff;padding:14px 24px;border-radius:999px;font-w
   if(to==='give'){
     // No online giving page yet: show how to give by check.
     var forTrailer=(new URLSearchParams(location.search).get('for')||'').toLowerCase()==='trailer';
+    var item=(new URLSearchParams(location.search).get('item')||'').slice(0,60);
     document.title='Give by check · New River Baptist Association';
-    document.getElementById('t').textContent=forTrailer?'Give to the Block Party Trailer Fund':'Give to New River Baptist Association';
+    document.getElementById('t').textContent=forTrailer?(item?'Give the '+item+' for the Block Party Trailer':'Give to the Block Party Trailer Fund'):'Give to New River Baptist Association';
     var m=document.getElementById('m');
     m.innerHTML='Thank you for your generosity! Please make checks payable to <b>New River Baptist Association</b> and mail them to:'+
       '<span class="addr">New River Baptist Association<br>122 Thompson St.<br>Jacksonville, NC 28540</span>'+
-      (forTrailer?'Write <b>Block Party Trailer</b> on the memo line so your gift goes to the trailer fund.':'To give to a specific ministry, write it on the memo line.')+
+      (forTrailer?'Write <b>Block Party Trailer</b>'+(item?' – <b class="memo-item"></b>':'')+' on the memo line so your gift goes to the trailer fund.':'To give to a specific ministry, write it on the memo line.')+
       '<br><br>Online giving is coming soon. Questions? Call the office at 910-347-3146.';
+    var mi=m.querySelector('.memo-item'); if(mi) mi.textContent=item;
     return;
   }
   document.getElementById('t').textContent=hit?hit.name+' isn’t posted yet':'Page not found';
