@@ -35,10 +35,19 @@ a.btn{background:#0F1E33;color:#fff;padding:14px 24px;border-radius:999px;font-w
     subscribe:{url:cfg.newsletterSignupUrl,name:'Newsletter sign-up'},
     rsvp:{url:cfg.rsvpUrl,name:'The RSVP form'},
     give:{url:cfg.giveUrl,name:'Online giving'},
-    trailer:{url:cfg.trailerInterestUrl,name:'The Block Party Trailer interest form'}
+    trailer:{url:cfg.trailerInterestUrl,name:'The Block Party Trailer interest form'},
+    decision:{url:cfg.decisionUrl,name:'Our response form'}
   };
   var hit=map[to];
   if(hit&&hit.url){location.replace(hit.url);return;}
+  if(to==='decision'){
+    document.title='We would love to hear from you · New River Baptist Association';
+    document.getElementById('t').textContent='We would love to hear from you!';
+    document.getElementById('m').innerHTML='If you prayed to receive Christ, we want to celebrate with you and help you connect with a Bible-teaching church near you.'+
+      '<span class="addr">Call 910-347-3146<br><a href="mailto:ministryassistant@newriverbaptist.com?subject=I%20prayed%20to%20receive%20Christ">ministryassistant@newriverbaptist.com</a></span>'+
+      'Tell us your name, how to reach you and the town you live in.';
+    return;
+  }
   if(to==='give'){
     // No online giving page yet: show how to give by check.
     var forTrailer=(new URLSearchParams(location.search).get('for')||'').toLowerCase()==='trailer';

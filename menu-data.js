@@ -4,6 +4,7 @@
 */
 window.NRBA_MENU = [
   { "title": "Home", "link": "index.html", "description": "Start here: our vision, our three priorities and what is coming up.", "color": "#FBF8F3", "subs": [] },
+  { "title": "The Gospel", "link": "gospel.html", "description": "Do you know Jesus personally? Read the good news and learn how to receive Christ.", "color": "#F2C25E", "subs": [] },
   { "title": "About", "link": "about.html", "description": "Who we are, our story since 1960, and how we serve our churches.", "color": "#FBF8F3", "subs": [
     { "title": "Team", "link": "about.html#team", "description": "Meet the people who serve the association." },
     { "title": "Contact Us", "link": "contact.html", "description": "Call, email or visit our office in Jacksonville." } ] },

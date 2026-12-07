@@ -5,6 +5,7 @@
   apiKey: the Google key that lets the site read the public Google Calendar.
   newsletterUrl: the current newsletter (a PDF uploaded in the editor, or a link).
   trailerInterestUrl: the Block Party Trailer church interest form.
+  decisionUrl: the "I prayed to receive Christ" response form on The Gospel page.
   giveUrl: the online giving page used by the Give buttons (for example the Block Party Trailer).
   newsletterSignupUrl / rsvpUrl: the Google Forms for newsletter sign-ups and the Christmas dinner RSVP.
   subscriberCountUrl / subscriberSheetUrl: used by the editor's "New subscriber!" tab.
@@ -19,10 +20,11 @@ window.NRBA_CONFIG = {
   "githubRepo": "",
   "githubBranch": "main",
   "newsletterUrl": "",
-  "newsletterSignupUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd0DTWogk29MXLbrrCokwhBBakxg3Q2ZuILZ7Ro9qSvijFXyQ/viewform",
-  "rsvpUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdcGK4Gn3Ewrf0rJWPX9_Oc_BVD7wFfrrzD6PPz31jaEkMhRA/viewform",
+  "newsletterSignupUrl": "",
+  "rsvpUrl": "",
   "giveUrl": "",
-  "trailerInterestUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeQ63dZ5KYtdeChFRoilDjeOr1B5exwtnUFiNDp3kzvwXV-eQ/viewform",
+  "trailerInterestUrl": "",
+  "decisionUrl": "",
   "subscriberCountUrl": "",
-  "subscriberSheetUrl": "https://docs.google.com/spreadsheets/d/1Breav4KCVCEQTG7LVBYDahTdQh0dRuuMJ1US6FsVoWg/edit"
+  "subscriberSheetUrl": ""
 };

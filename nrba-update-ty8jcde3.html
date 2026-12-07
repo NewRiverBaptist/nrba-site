@@ -170,6 +170,7 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
         <div class="field"><label for="cfgRsvp">Christmas dinner RSVP form</label><input type="text" id="cfgRsvp" placeholder="https://forms.gle/…"></div>
         <div class="field"><label for="cfgGive">Online giving page (Give buttons and Block Party Trailer)</label><input type="text" id="cfgGive" placeholder="https://…"></div>
         <div class="field"><label for="cfgTrailer">Block Party Trailer interest form</label><input type="text" id="cfgTrailer" placeholder="https://forms.gle/…"></div>
+        <div class="field"><label for="cfgDecision">“I prayed to receive Christ” form (The Gospel page)</label><input type="text" id="cfgDecision" placeholder="https://forms.gle/…"></div>
         <div class="field"><label for="cfgSheet">Subscriber list (Google Sheet)</label><input type="text" id="cfgSheet" placeholder="https://docs.google.com/spreadsheets/…"></div>
         <div class="field"><label for="cfgCount">Subscriber counter (web app link)</label><input type="text" id="cfgCount" placeholder="https://script.google.com/macros/s/…/exec"></div>
         <button class="btn full" id="openSubs">Open the subscriber list</button>
@@ -811,11 +812,11 @@ function loadCfg(){
   return ghGet('site-config.js').then(function(f){S.cfgSha=f.sha;S.cfgText=b64decodeText(f.content);var m=S.cfgText.match(/window\.NRBA_CONFIG\s*=\s*(\{[\s\S]*?\})\s*;/);
     try{S.cfgObj=JSON.parse(m[1]);}catch(e){S.cfgObj=null;}
     if(S.cfgObj){$('#cfgCal').value=S.cfgObj.calendarId||'';$('#cfgKey').value=/PASTE/i.test(S.cfgObj.apiKey||'')?'':(S.cfgObj.apiKey||'');
-      $('#cfgNl').value=/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||'')?'':(S.cfgObj.newsletterUrl||'');$('#cfgSignup').value=S.cfgObj.newsletterSignupUrl||'';$('#cfgRsvp').value=S.cfgObj.rsvpUrl||'';$('#cfgGive').value=S.cfgObj.giveUrl||'';$('#cfgTrailer').value=S.cfgObj.trailerInterestUrl||'';$('#cfgSheet').value=S.cfgObj.subscriberSheetUrl||'';$('#cfgCount').value=S.cfgObj.subscriberCountUrl||'';showNl();checkSubscribers();}
+      $('#cfgNl').value=/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||'')?'':(S.cfgObj.newsletterUrl||'');$('#cfgSignup').value=S.cfgObj.newsletterSignupUrl||'';$('#cfgRsvp').value=S.cfgObj.rsvpUrl||'';$('#cfgGive').value=S.cfgObj.giveUrl||'';$('#cfgTrailer').value=S.cfgObj.trailerInterestUrl||'';$('#cfgDecision').value=S.cfgObj.decisionUrl||'';$('#cfgSheet').value=S.cfgObj.subscriberSheetUrl||'';$('#cfgCount').value=S.cfgObj.subscriberCountUrl||'';showNl();checkSubscribers();}
   }).catch(function(){});
 }
 ['#cfgCal','#cfgKey'].forEach(function(id){$(id).addEventListener('change',function(){if(!S.cfgObj)return;S.cfgObj.calendarId=$('#cfgCal').value.trim();S.cfgObj.apiKey=$('#cfgKey').value.trim()||'PASTE-YOUR-GOOGLE-API-KEY-HERE';S.cfgDirty=true;setStatus();});});
-var CFGMAP={'#cfgNl':'newsletterUrl','#cfgSignup':'newsletterSignupUrl','#cfgRsvp':'rsvpUrl','#cfgGive':'giveUrl','#cfgTrailer':'trailerInterestUrl','#cfgSheet':'subscriberSheetUrl','#cfgCount':'subscriberCountUrl'};
+var CFGMAP={'#cfgNl':'newsletterUrl','#cfgSignup':'newsletterSignupUrl','#cfgRsvp':'rsvpUrl','#cfgGive':'giveUrl','#cfgTrailer':'trailerInterestUrl','#cfgDecision':'decisionUrl','#cfgSheet':'subscriberSheetUrl','#cfgCount':'subscriberCountUrl'};
 Object.keys(CFGMAP).forEach(function(id){$(id).addEventListener('change',function(){if(!S.cfgObj)return;var v=$(id).value.trim();
   if(v&&!/^https:\/\//i.test(v)){toast('Please paste a full link that starts with https://',true);return;}
   if(id==='#cfgNl'&&!v&&/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||''))return;
