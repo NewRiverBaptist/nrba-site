@@ -22,7 +22,7 @@ window.NRBA_CONFIG = {
   "newsletterSignupUrl": "",
   "rsvpUrl": "",
   "giveUrl": "",
-  "trailerInterestUrl": "",
+  "trailerInterestUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeQ63dZ5KYtdeChFRoilDjeOr1B5exwtnUFiNDp3kzvwXV-eQ/viewform",
   "subscriberCountUrl": "",
   "subscriberSheetUrl": ""
 };
