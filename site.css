@@ -71,3 +71,18 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 @keyframes tkpulse{0%{box-shadow:0 0 0 0 rgba(219,68,48,.6)}70%{box-shadow:0 0 0 8px rgba(219,68,48,0)}100%{box-shadow:0 0 0 0 rgba(219,68,48,0)}}
 @media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tk-list[aria-hidden]{display:none}.tk-pause,.tk-label .tk-dot{display:none}}
 @media (max-width:640px){.tk-label{padding:12px 14px;font-size:12px}.tk-label .tk-word{display:none}.tk-list a,.tk-list li>span{font-size:15px}}
+
+/* ---- Church happenings list page + ticker buttons ---- */
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.hl-card{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:24px;background:#FFFFFF;border:1px solid #ECE5D8;border-top:6px solid #E8A317}
+.hl-church{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9A6500}
+.hl-card h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;line-height:1.2;font-weight:700;color:#0F1E33}
+.hl-when{margin:0;font-size:15px;line-height:1.5;color:#4A5568}
+.hl-btn{margin-top:auto;align-self:flex-start;background:#0F1E33;color:#FFFFFF;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
+.hl-btn:hover{background:#1E3150;color:#FFFFFF}
+.hl-empty{margin:0;font-size:17px;color:#4A5568}
+.tk-actions{background:#F2ECE1;border-bottom:1px solid #E5DCCB}
+.tk-actions-inner{max-width:1280px;margin:0 auto;padding:12px 32px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center}
+.tk-actions a{padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.tk-actions .tk-all{background:#0F1E33;color:#FFFFFF}
+.tk-actions .tk-submit{border:2px solid #0F1E33;color:#0F1E33;padding:8px 18px}

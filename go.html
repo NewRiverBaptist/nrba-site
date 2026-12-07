@@ -37,7 +37,8 @@ a.btn{background:#0F1E33;color:#fff;padding:14px 24px;border-radius:999px;font-w
     give:{url:cfg.giveUrl,name:'Online giving'},
     trailer:{url:cfg.trailerInterestUrl,name:'The Block Party Trailer interest form'},
     decision:{url:cfg.decisionUrl,name:'Our response form'},
-    connect:{url:cfg.connectUrl,name:'The Pastoring Together form'}
+    connect:{url:cfg.connectUrl,name:'The Pastoring Together form'},
+    happening:{url:cfg.happeningFormUrl,name:'The church happening form'}
   };
   var hit=map[to];
   if(hit&&hit.url){location.replace(hit.url);return;}
@@ -47,6 +48,14 @@ a.btn{background:#0F1E33;color:#fff;padding:14px 24px;border-radius:999px;font-w
     document.getElementById('m').innerHTML='If you prayed to receive Christ, we want to celebrate with you and help you connect with a Bible-teaching church near you.'+
       '<span class="addr">Call 910-347-3146<br><a href="mailto:ministryassistant@newriverbaptist.com?subject=I%20prayed%20to%20receive%20Christ">ministryassistant@newriverbaptist.com</a></span>'+
       'Tell us your name, how to reach you and the town you live in.';
+    return;
+  }
+  if(to==='happening'){
+    document.title='Submit a church happening · New River Baptist Association';
+    document.getElementById('t').textContent='Share a church happening';
+    document.getElementById('m').innerHTML='We would love to share what God is doing at your church! Email the event name, date, time and a link (if you have one) to:'+
+      '<span class="addr"><a href="mailto:ministryassistant@newriverbaptist.com?subject=Church%20happening%20for%20the%20website">ministryassistant@newriverbaptist.com</a><br>910-347-3146</span>'+
+      'Our team reviews each one before it appears on the website.';
     return;
   }
   if(to==='connect'){

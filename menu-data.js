@@ -14,7 +14,8 @@ window.NRBA_MENU = [
     { "title": "Shared Tools & Resources", "link": "resources.html", "description": "Scholarships, mission trip and church planting applications, and the Mission Trip Atlas." } ] },
   { "title": "Mission Partnerships", "link": "mission-partnerships.html", "description": "Our Acts 1:8 strategy: New River, North Carolina, North America and the world.", "color": "#E8A317", "subs": [
     { "title": "Block Party Trailer", "link": "resources.html#block-party-trailer", "description": "Help build it, and borrow it for your church’s next outreach." } ] },
-  { "title": "Around the Association", "link": "around-the-association.html", "description": "Stories, ministries and good news from our churches.", "color": "#FBF8F3", "subs": [] },
+  { "title": "Around the Association", "link": "around-the-association.html", "description": "Stories, ministries and good news from our churches.", "color": "#FBF8F3", "subs": [
+    { "title": "Church Happenings", "link": "happenings.html", "description": "Special events at churches across the association." } ] },
   { "title": "Events & News", "link": "events.html", "description": "Gatherings, trainings, mission trips and the latest updates.", "color": "#DB4430", "subs": [
     { "title": "Calendar", "link": "calendar.html", "description": "Every association date on our shared Google Calendar." },
     { "title": "Current Newsletter", "link": "go.html?to=newsletter", "description": "Read or download the latest association newsletter." } ] },

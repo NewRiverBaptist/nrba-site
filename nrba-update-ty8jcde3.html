@@ -24,6 +24,8 @@ button{cursor:pointer}
 .tb-btn:disabled{opacity:.4;cursor:default}
 .tb-btn.subtab{background:#DB4430;border-color:#FF8A78;font-weight:800;text-decoration:none;animation:nrbaPulse 2s ease-in-out 3}
 .tb-btn.subtab[hidden]{display:none}
+.tb-btn.hapTab{background:#E8A317;border-color:#F2C25E;color:#0F1E33}.tb-btn.hapTab b{color:#0F1E33}
+.hap-item{border:1px solid #E5E7EB;border-radius:14px;padding:14px;margin:0 0 12px}.hap-item h4{margin:0 0 4px;font-size:16px}.hap-item p{margin:0 0 6px;font-size:14px;color:#4A5568}.hap-item .row{gap:8px;margin-top:8px}.hap-item input{width:100%;margin:4px 0}
 .tb-btn.subtab b{background:#fff;color:#C9361F;border-radius:999px;padding:1px 8px;font-size:12px}
 @keyframes nrbaPulse{50%{box-shadow:0 0 0 6px rgba(219,68,48,.35)}}
 .tb-btn.publish{background:#DB4430;border-color:#DB4430;font-weight:700}
@@ -114,6 +116,7 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
     <button class="tb-btn" id="newPageBtn" title="Create a new page">+ New page</button>
     <span class="sep"></span>
     <a class="tb-btn subtab" id="subTab" href="#" target="_blank" rel="noopener" hidden>New subscriber! <b id="subCount"></b></a>
+    <button class="tb-btn subtab hapTab" id="hapTab" hidden>Happenings to review <b id="hapCount"></b></button>
     <span class="status" id="status">Not signed in</span>
     <button class="tb-btn icon" id="undoBtn" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
     <button class="tb-btn icon" id="redoBtn" title="Redo (Ctrl+Y)" disabled>↷ Redo</button>
@@ -172,8 +175,9 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
         <div class="field"><label for="cfgTrailer">Block Party Trailer interest form</label><input type="text" id="cfgTrailer" placeholder="https://forms.gle/…"></div>
         <div class="field"><label for="cfgDecision">“I prayed to receive Christ” form (The Gospel page)</label><input type="text" id="cfgDecision" placeholder="https://forms.gle/…"></div>
         <div class="field"><label for="cfgConnect">Pastoring Together “Get connected” form</label><input type="text" id="cfgConnect" placeholder="https://forms.gle/…"></div>
+        <div class="field"><label for="cfgHappening">“Submit a church happening” form</label><input type="text" id="cfgHappening" placeholder="https://forms.gle/…"></div>
         <div class="field"><label for="cfgSheet">Subscriber list (Google Sheet)</label><input type="text" id="cfgSheet" placeholder="https://docs.google.com/spreadsheets/…"></div>
-        <div class="field"><label for="cfgCount">Subscriber counter (web app link)</label><input type="text" id="cfgCount" placeholder="https://script.google.com/macros/s/…/exec"></div>
+        <div class="field"><label for="cfgCount">Forms web app link (subscriber counter and church happenings to review)</label><input type="text" id="cfgCount" placeholder="https://script.google.com/macros/s/…/exec"></div>
         <button class="btn full" id="openSubs">Open the subscriber list</button>
         <h3>Response lists</h3>
         <p class="hint">Paste each Google Sheet link once (the forms script lists them when you run “showLinks”). The sheets stay private: only someone signed in to the NRBA Google account can open them.</p>
@@ -829,15 +833,15 @@ function loadCfg(){
   return ghGet('site-config.js').then(function(f){S.cfgSha=f.sha;S.cfgText=b64decodeText(f.content);var m=S.cfgText.match(/window\.NRBA_CONFIG\s*=\s*(\{[\s\S]*?\})\s*;/);
     try{S.cfgObj=JSON.parse(m[1]);}catch(e){S.cfgObj=null;}
     if(S.cfgObj){$('#cfgCal').value=S.cfgObj.calendarId||'';$('#cfgKey').value=/PASTE/i.test(S.cfgObj.apiKey||'')?'':(S.cfgObj.apiKey||'');
-      $('#cfgNl').value=/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||'')?'':(S.cfgObj.newsletterUrl||'');$('#cfgSignup').value=S.cfgObj.newsletterSignupUrl||'';$('#cfgRsvp').value=S.cfgObj.rsvpUrl||'';$('#cfgGive').value=S.cfgObj.giveUrl||'';$('#cfgTrailer').value=S.cfgObj.trailerInterestUrl||'';$('#cfgDecision').value=S.cfgObj.decisionUrl||'';$('#cfgConnect').value=S.cfgObj.connectUrl||'';$('#cfgConnectSheet').value=S.cfgObj.connectSheetUrl||'';$('#cfgDecisionSheet').value=S.cfgObj.decisionSheetUrl||'';$('#cfgTrailerSheet').value=S.cfgObj.trailerSheetUrl||'';$('#cfgRsvpSheet').value=S.cfgObj.rsvpSheetUrl||'';$('#cfgSheet').value=S.cfgObj.subscriberSheetUrl||'';$('#cfgCount').value=S.cfgObj.subscriberCountUrl||'';showNl();checkSubscribers();}
+      $('#cfgNl').value=/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||'')?'':(S.cfgObj.newsletterUrl||'');$('#cfgSignup').value=S.cfgObj.newsletterSignupUrl||'';$('#cfgRsvp').value=S.cfgObj.rsvpUrl||'';$('#cfgGive').value=S.cfgObj.giveUrl||'';$('#cfgTrailer').value=S.cfgObj.trailerInterestUrl||'';$('#cfgDecision').value=S.cfgObj.decisionUrl||'';$('#cfgConnect').value=S.cfgObj.connectUrl||'';$('#cfgHappening').value=S.cfgObj.happeningFormUrl||'';$('#cfgConnectSheet').value=S.cfgObj.connectSheetUrl||'';$('#cfgDecisionSheet').value=S.cfgObj.decisionSheetUrl||'';$('#cfgTrailerSheet').value=S.cfgObj.trailerSheetUrl||'';$('#cfgRsvpSheet').value=S.cfgObj.rsvpSheetUrl||'';$('#cfgSheet').value=S.cfgObj.subscriberSheetUrl||'';$('#cfgCount').value=S.cfgObj.subscriberCountUrl||'';showNl();checkSubscribers();checkHappenings();}
   }).catch(function(){});
 }
 ['#cfgCal','#cfgKey'].forEach(function(id){$(id).addEventListener('change',function(){if(!S.cfgObj)return;S.cfgObj.calendarId=$('#cfgCal').value.trim();S.cfgObj.apiKey=$('#cfgKey').value.trim()||'PASTE-YOUR-GOOGLE-API-KEY-HERE';S.cfgDirty=true;setStatus();});});
-var CFGMAP={'#cfgNl':'newsletterUrl','#cfgSignup':'newsletterSignupUrl','#cfgRsvp':'rsvpUrl','#cfgGive':'giveUrl','#cfgTrailer':'trailerInterestUrl','#cfgDecision':'decisionUrl','#cfgConnect':'connectUrl','#cfgConnectSheet':'connectSheetUrl','#cfgDecisionSheet':'decisionSheetUrl','#cfgTrailerSheet':'trailerSheetUrl','#cfgRsvpSheet':'rsvpSheetUrl','#cfgSheet':'subscriberSheetUrl','#cfgCount':'subscriberCountUrl'};
+var CFGMAP={'#cfgNl':'newsletterUrl','#cfgSignup':'newsletterSignupUrl','#cfgRsvp':'rsvpUrl','#cfgGive':'giveUrl','#cfgTrailer':'trailerInterestUrl','#cfgDecision':'decisionUrl','#cfgConnect':'connectUrl','#cfgHappening':'happeningFormUrl','#cfgConnectSheet':'connectSheetUrl','#cfgDecisionSheet':'decisionSheetUrl','#cfgTrailerSheet':'trailerSheetUrl','#cfgRsvpSheet':'rsvpSheetUrl','#cfgSheet':'subscriberSheetUrl','#cfgCount':'subscriberCountUrl'};
 Object.keys(CFGMAP).forEach(function(id){$(id).addEventListener('change',function(){if(!S.cfgObj)return;var v=$(id).value.trim();
   if(v&&!/^https:\/\//i.test(v)){toast('Please paste a full link that starts with https://',true);return;}
   if(id==='#cfgNl'&&!v&&/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||''))return;
-  S.cfgObj[CFGMAP[id]]=v;S.cfgDirty=true;setStatus();showNl();if(id==='#cfgCount'||id==='#cfgSheet')checkSubscribers();});});
+  S.cfgObj[CFGMAP[id]]=v;S.cfgDirty=true;setStatus();showNl();if(id==='#cfgCount'||id==='#cfgSheet'){checkSubscribers();checkHappenings();}});});
 function showNl(){var u=S.cfgObj&&S.cfgObj.newsletterUrl;$('#nlNow').innerHTML=u?('Now showing: <a href="'+esc(new URL(u,new URL('.',location.href)).href)+'" target="_blank" rel="noopener">'+esc(/^newsletter\.pdf/.test(u)?'uploaded PDF':u)+'</a>'+(S.cfgDirty?' <b>(press Publish)</b>':'')):'No newsletter posted yet.';}
 $('#nlUpload').addEventListener('click',function(){$('#pdfIn').value='';$('#pdfIn').click();});
 $('#pdfIn').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;
@@ -864,6 +868,55 @@ function checkSubscribers(){
 }
 $('#subTab').addEventListener('click',function(e){if(!(S.cfgObj&&S.cfgObj.subscriberSheetUrl)){e.preventDefault();toast('Paste the subscriber list link in the Site tab first.',true);return;}markSubsSeen();});
 setInterval(function(){if(auth&&S.cfgObj)checkSubscribers();},10*60*1000);
+/* ============ church happenings submitted through the form: approve before they go live ============ */
+var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function hapWhen(h){
+  function d(s){var p=(s||'').split('-');if(p.length<3)return '';var dt=new Date(+p[0],+p[1]-1,+p[2]);return DAYS[dt.getDay()]+', '+MONTHS[dt.getMonth()]+' '+dt.getDate();}
+  var w=d(h.date);if(h.end&&h.end!==h.date)w+='–'+d(h.end).replace(/^\w+, /,'');
+  if(h.time)w+=', '+h.time;if(h.location)w+=' · '+h.location;return w;}
+function hapFeedUrl(){var u=S.cfgObj&&S.cfgObj.subscriberCountUrl;if(!u||!/^https:\/\//.test(u))return '';return u+(u.indexOf('?')<0?'?':'&')+'feed=happenings';}
+function loadHappeningsFile(){return ghGet('happenings.json').then(function(r){return {sha:r.sha,data:JSON.parse(b64decodeText(r.content))};});}
+function checkHappenings(){
+  var u=hapFeedUrl();if(!u||!auth)return;
+  Promise.all([fetch(u,{cache:'no-store'}).then(function(r){return r.json();}),loadHappeningsFile()]).then(function(res){
+    var items=(res[0]&&res[0].items)||[],data=res[1].data,done=data.reviewed||[];
+    var today=new Date().toISOString().slice(0,10);
+    S.hapPending=items.filter(function(h){return done.indexOf(h.id)<0&&(h.end||h.date||today)>=today;});
+    var n=S.hapPending.length;$('#hapCount').textContent=n;$('#hapTab').hidden=!n;
+  }).catch(function(){});
+}
+function hapRow(h,i){
+  return '<div class="hap-item" data-i="'+i+'"><h4>'+esc(h.church)+'</h4>'+
+    '<label>Shown as</label><input type="text" data-k="text" value="'+esc(h.title)+'">'+
+    '<label>When</label><input type="text" data-k="when" value="'+esc(hapWhen(h))+'">'+
+    (h.about?'<p><b>About:</b> '+esc(h.about)+'</p>':'')+
+    (h.link?'<p><b>Link:</b> <a href="'+esc(h.link)+'" target="_blank" rel="noopener">'+esc(h.link)+'</a></p>':'<p>No link given.</p>')+
+    '<div class="row"><button class="btn primary" data-act="ok">Approve</button><button class="btn" data-act="no">Dismiss</button></div></div>';}
+function openHappenings(){
+  var list=S.hapPending||[];
+  modal('<h2 style="margin:0 0 6px">Church happenings to review</h2><p class="hint">Approved happenings go into the scrolling list and the happenings page right away, and drop off after their date. You can shorten the wording first.</p>'+
+    (list.length?list.map(hapRow).join(''):'<p>Nothing waiting right now.</p>')+'<div class="row" style="justify-content:flex-end"><button class="btn" data-close>Close</button></div>');
+  $$('.hap-item',$('#modalBody')).forEach(function(box){
+    var h=list[+box.getAttribute('data-i')];
+    $$('[data-act]',box).forEach(function(b){b.addEventListener('click',function(){
+      var ok=b.getAttribute('data-act')==='ok';
+      $$('button',box).forEach(function(x){x.disabled=true;});
+      loadHappeningsFile().then(function(f){
+        var d=f.data;d.reviewed=d.reviewed||[];if(d.reviewed.indexOf(h.id)<0)d.reviewed.push(h.id);
+        if(ok){d.ticker=d.ticker||[];d.ticker.push({church:h.church,text:$('[data-k=text]',box).value.trim()||h.title,when:$('[data-k=when]',box).value.trim(),link:h.link||'',ends:h.end||h.date||'',submitted:true});
+          d.ticker.sort(function(a,b){return (a.ends||'9999').localeCompare(b.ends||'9999');});}
+        return ghPut('happenings.json',b64encodeText(JSON.stringify(d,null,2)+'\n'),f.sha,(ok?'Approve':'Dismiss')+' church happening: '+h.church+' – '+h.title);
+      }).then(function(){
+        box.innerHTML='<p><b>'+esc(h.church)+'</b>: '+(ok?'approved. It will show on the site within a minute or two.':'dismissed.')+'</p>';
+        S.hapPending=S.hapPending.filter(function(x){return x.id!==h.id;});
+        var n=S.hapPending.length;$('#hapCount').textContent=n;$('#hapTab').hidden=!n;
+      }).catch(function(err){toast('Could not save: '+err.message,true);$$('button',box).forEach(function(x){x.disabled=false;});});
+    });});
+  });
+}
+$('#hapTab').addEventListener('click',openHappenings);
+setInterval(function(){if(auth&&S.cfgObj)checkHappenings();},10*60*1000);
+
 $('#signOutBtn').addEventListener('click',function(){if(anyDirty()&&!confirm('You have unpublished changes. Sign out anyway? (Your page changes stay saved on this computer.)'))return;store.del('nrba-editor-auth');location.reload();});
 
 /* ============ new page ============ */
