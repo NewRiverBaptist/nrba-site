@@ -25,8 +25,9 @@ window.NRBA_CONFIG = {
   "giveUrl": "",
   "trailerInterestUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeQ63dZ5KYtdeChFRoilDjeOr1B5exwtnUFiNDp3kzvwXV-eQ/viewform",
   "decisionUrl": "https://docs.google.com/forms/d/e/1FAIpQLSe8x3ewd4cgiEMhNbM_RB9L051E0-7yDlOnSDchaJPKB8_7Iw/viewform",
-  "subscriberCountUrl": "",
+  "subscriberCountUrl": "https://script.google.com/macros/s/AKfycbz2ohT8-uO-q4aCarA1AGdrBDyek3N1EBOn1u3931D4loNIX0r5FCJNQ2ebxb7F5SBB/exec",
   "subscriberSheetUrl": "",
   "connectUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd0V-lWsHOqtrsYH-nD8bdivmjCxLchxgRuqfBrAiA-RuZdYw/viewform",
-  "connectSheetUrl": "https://docs.google.com/spreadsheets/d/1mUsQQJ8XDNb7QJmPlkMgb2zx2ZeC4bZ5APTLPS86zm0/edit"
+  "connectSheetUrl": "https://docs.google.com/spreadsheets/d/1mUsQQJ8XDNb7QJmPlkMgb2zx2ZeC4bZ5APTLPS86zm0/edit",
+  "happeningFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf6p9FPT-hmvgo3yZosyd6zilsplycwMu-aGlfj6C-3BBnEYQ/viewform"
 };
