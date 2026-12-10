@@ -30,5 +30,7 @@ window.NRBA_CONFIG = {
   "connectUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd0V-lWsHOqtrsYH-nD8bdivmjCxLchxgRuqfBrAiA-RuZdYw/viewform",
   "connectSheetUrl": "https://docs.google.com/spreadsheets/d/1mUsQQJ8XDNb7QJmPlkMgb2zx2ZeC4bZ5APTLPS86zm0/edit",
   "happeningFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf6p9FPT-hmvgo3yZosyd6zilsplycwMu-aGlfj6C-3BBnEYQ/viewform",
-  "gaMeasurementId": "G-CBJZZF0NW8"
+  "gaMeasurementId": "G-CBJZZF0NW8",
+  "gaPropertyId": "568893414",
+  "gaClientId": "476422204835-41569cqb4hfrjdiq6q8ausqa7gvqtr55.apps.googleusercontent.com"
 };
