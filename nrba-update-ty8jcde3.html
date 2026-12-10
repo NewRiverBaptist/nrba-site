@@ -104,6 +104,21 @@ button{cursor:pointer}
 .banner{background:#FBEFD3;border:1px solid #F2D58F;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;margin-bottom:12px}
 details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px 0}
 .small{font-size:12px;color:var(--muted)}
+.modal.stats{width:min(980px,100%);padding:24px 26px}
+.st-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.st-head h2{margin:0;flex:1}
+.st-range{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.st-range button{border:0;background:#fff;padding:8px 14px;font-weight:600;color:var(--muted)}.st-range button.on{background:var(--ink);color:#fff}
+.st-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.st-tile{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.st-tile .lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.st-tile .num{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;line-height:1.1;margin-top:4px}.st-tile .sub{font-size:12px;color:var(--muted)}
+.st-tile.live .num{color:var(--green)}.st-tile.live .lbl::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
+.st-chart{border:1px solid var(--line);border-radius:14px;padding:12px 14px 8px;margin-bottom:16px}.st-chart h4,.st-box h4{margin:0 0 8px;font-size:13px;font-weight:700}
+.st-bars{display:flex;align-items:flex-end;gap:2px;height:120px}.st-bars div{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px;position:relative}.st-bars div:hover{background:var(--gold)}
+.st-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st-box{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.st-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:5px 0;font-size:13px;position:relative}.st-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:1;padding-left:6px}.st-row b{position:relative;z-index:1}
+.st-row i{position:absolute;left:0;top:3px;bottom:3px;background:#EEF6FB;border-radius:6px;z-index:0}
+.st-msg{padding:30px 10px;text-align:center;color:var(--muted);line-height:1.6}
+@media (max-width:760px){.st-tiles{grid-template-columns:1fr 1fr}.st-grid{grid-template-columns:1fr}}
 @media (max-width:1100px){.main{grid-template-columns:250px 1fr 270px}.status{display:none}}
 @media (max-width:860px){.main{grid-template-columns:1fr}.left,.right{display:none}.canvas-wrap{padding:0}}
 </style>
@@ -121,6 +136,7 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
     <button class="tb-btn icon" id="undoBtn" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
     <button class="tb-btn icon" id="redoBtn" title="Redo (Ctrl+Y)" disabled>↷ Redo</button>
     <div class="seg" role="group" aria-label="Preview size"><button id="deskBtn" class="on">Computer</button><button id="phoneBtn">Phone</button></div>
+    <button class="tb-btn" id="statsBtn" title="See how many people are visiting the website">Site visits</button>
     <button class="tb-btn" id="liveBtn" title="Open the live website in a new tab">View site ↗</button>
     <button class="tb-btn publish" id="publishBtn">Publish</button>
   </div>
@@ -189,6 +205,11 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
         <button class="btn full" id="openConnectSheet" style="margin-bottom:12px">Open the Get connected list</button>
         <div class="field"><label for="cfgRsvpSheet">Christmas dinner RSVPs (Google Sheet)</label><input type="text" id="cfgRsvpSheet" placeholder="https://docs.google.com/spreadsheets/…"></div>
         <button class="btn full" id="openRsvpSheet">Open the RSVP list</button>
+        <h3>Site visits</h3>
+        <p class="hint">These three settings connect the <b>Site visits</b> button to Google Analytics (the nrbaptist3146@gmail.com account). Derik's setup steps explain where to find each one.</p>
+        <div class="field"><label for="cfgGaMid">Measurement ID</label><input type="text" id="cfgGaMid" placeholder="G-XXXXXXXXXX"></div>
+        <div class="field"><label for="cfgGaProp">Property ID</label><input type="text" id="cfgGaProp" placeholder="123456789"></div>
+        <div class="field"><label for="cfgGaClient">Google sign-in client ID</label><input type="text" id="cfgGaClient" placeholder="….apps.googleusercontent.com"></div>
         <h3>Editor</h3>
         <p class="hint" id="whoami"></p>
         <button class="btn full" id="signOutBtn">Sign out on this computer</button>
@@ -833,7 +854,7 @@ function loadCfg(){
   return ghGet('site-config.js').then(function(f){S.cfgSha=f.sha;S.cfgText=b64decodeText(f.content);var m=S.cfgText.match(/window\.NRBA_CONFIG\s*=\s*(\{[\s\S]*?\})\s*;/);
     try{S.cfgObj=JSON.parse(m[1]);}catch(e){S.cfgObj=null;}
     if(S.cfgObj){$('#cfgCal').value=S.cfgObj.calendarId||'';$('#cfgKey').value=/PASTE/i.test(S.cfgObj.apiKey||'')?'':(S.cfgObj.apiKey||'');
-      $('#cfgNl').value=/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||'')?'':(S.cfgObj.newsletterUrl||'');$('#cfgSignup').value=S.cfgObj.newsletterSignupUrl||'';$('#cfgRsvp').value=S.cfgObj.rsvpUrl||'';$('#cfgGive').value=S.cfgObj.giveUrl||'';$('#cfgTrailer').value=S.cfgObj.trailerInterestUrl||'';$('#cfgDecision').value=S.cfgObj.decisionUrl||'';$('#cfgConnect').value=S.cfgObj.connectUrl||'';$('#cfgHappening').value=S.cfgObj.happeningFormUrl||'';$('#cfgConnectSheet').value=S.cfgObj.connectSheetUrl||'';$('#cfgDecisionSheet').value=S.cfgObj.decisionSheetUrl||'';$('#cfgTrailerSheet').value=S.cfgObj.trailerSheetUrl||'';$('#cfgRsvpSheet').value=S.cfgObj.rsvpSheetUrl||'';$('#cfgSheet').value=S.cfgObj.subscriberSheetUrl||'';$('#cfgCount').value=S.cfgObj.subscriberCountUrl||'';showNl();checkSubscribers();checkHappenings();}
+      $('#cfgNl').value=/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||'')?'':(S.cfgObj.newsletterUrl||'');$('#cfgSignup').value=S.cfgObj.newsletterSignupUrl||'';$('#cfgRsvp').value=S.cfgObj.rsvpUrl||'';$('#cfgGive').value=S.cfgObj.giveUrl||'';$('#cfgTrailer').value=S.cfgObj.trailerInterestUrl||'';$('#cfgDecision').value=S.cfgObj.decisionUrl||'';$('#cfgConnect').value=S.cfgObj.connectUrl||'';$('#cfgHappening').value=S.cfgObj.happeningFormUrl||'';$('#cfgConnectSheet').value=S.cfgObj.connectSheetUrl||'';$('#cfgDecisionSheet').value=S.cfgObj.decisionSheetUrl||'';$('#cfgTrailerSheet').value=S.cfgObj.trailerSheetUrl||'';$('#cfgRsvpSheet').value=S.cfgObj.rsvpSheetUrl||'';$('#cfgSheet').value=S.cfgObj.subscriberSheetUrl||'';$('#cfgCount').value=S.cfgObj.subscriberCountUrl||'';$('#cfgGaMid').value=S.cfgObj.gaMeasurementId||'';$('#cfgGaProp').value=S.cfgObj.gaPropertyId||'';$('#cfgGaClient').value=S.cfgObj.gaClientId||'';showNl();checkSubscribers();checkHappenings();}
   }).catch(function(){});
 }
 ['#cfgCal','#cfgKey'].forEach(function(id){$(id).addEventListener('change',function(){if(!S.cfgObj)return;S.cfgObj.calendarId=$('#cfgCal').value.trim();S.cfgObj.apiKey=$('#cfgKey').value.trim()||'PASTE-YOUR-GOOGLE-API-KEY-HERE';S.cfgDirty=true;setStatus();});});
@@ -962,7 +983,7 @@ function openPublish(){
   var pages=Object.keys(S.pages).filter(function(k){return S.pages[k].dirty;});
   if(!pages.length&&!S.menuDirty&&!S.cfgDirty){toast('Nothing new to publish.');return;}
   var items=pages.map(function(p){return '<li>'+esc(S.pages[p].name||p)+(S.pages[p].isNew?' (new page)':'')+'</li>';});
-  if(S.menuDirty)items.push('<li>The menu</li>');if(S.cfgDirty)items.push('<li>Site settings (Google Calendar)</li>');
+  if(S.menuDirty)items.push('<li>The menu</li>');if(S.cfgDirty)items.push('<li>Site settings</li>');
   modal('<h2>Publish these changes?</h2><ul>'+items.join('')+'</ul><div class="field"><label for="pubNote">Note about what changed (optional)</label><input type="text" id="pubNote" placeholder="e.g. Added VBS dates"></div><div class="row"><button class="btn primary" id="pubGo">Publish now</button><button class="btn" data-close>Not yet</button></div><p class="small" id="pubMsg"></p>');
   $('#pubGo').addEventListener('click',function(){publish(pages,$('#pubNote').value.trim());});
 }
@@ -998,9 +1019,105 @@ function putPage(pg,html,message){
 }
 
 /* ============ modal ============ */
-function modal(html){$('#modalBody').innerHTML=html;$('#modal').hidden=false;$$('[data-close]',$('#modalBody')).forEach(function(b){b.addEventListener('click',closeModal);});}
+function modal(html){$('#modalBody').classList.remove('stats');$('#modalBody').innerHTML=html;$('#modal').hidden=false;$$('[data-close]',$('#modalBody')).forEach(function(b){b.addEventListener('click',closeModal);});}
 function closeModal(){$('#modal').hidden=true;}
 $('#modal').addEventListener('click',function(e){if(e.target.id==='modal')closeModal();});
+
+/* ============ site visits (Google Analytics) ============ */
+var GA_FIELDS={'#cfgGaMid':['gaMeasurementId',/^G-[A-Z0-9]{4,}$/i,'The Measurement ID starts with G- (for example G-AB12CD34EF).'],
+  '#cfgGaProp':['gaPropertyId',/^\d{5,}$/,'The Property ID is only numbers (for example 471234567).'],
+  '#cfgGaClient':['gaClientId',/^[\w-]+\.apps\.googleusercontent\.com$/,'The client ID ends with .apps.googleusercontent.com']};
+Object.keys(GA_FIELDS).forEach(function(id){$(id).addEventListener('change',function(){if(!S.cfgObj)return;var f=GA_FIELDS[id],v=$(id).value.trim();
+  if(id==='#cfgGaMid')v=v.toUpperCase();
+  if(v&&!f[1].test(v)){toast(f[2],true);return;}
+  $(id).value=v;S.cfgObj[f[0]]=v;S.cfgDirty=true;setStatus();ST.token=null;});});
+var ST={days:28,token:null,data:{}};
+var GA_SCOPE='https://www.googleapis.com/auth/analytics.readonly';
+function gaCfg(){var c=S.cfgObj||window.NRBA_CONFIG||{};return {prop:String(c.gaPropertyId||'').trim(),client:String(c.gaClientId||'').trim(),mid:String(c.gaMeasurementId||'').trim()};}
+function fmt(n){n=+n||0;return n>=10000?(n/1000).toFixed(n>=100000?0:1)+'k':n.toLocaleString();}
+function loadGis(){if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();
+  return new Promise(function(ok,bad){var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=function(){bad(new Error('Could not load Google sign-in. Check the internet connection.'));};document.head.appendChild(s);});}
+function savedToken(){try{var t=JSON.parse(sessionStorage.getItem('nrba-ga-token')||'null');if(t&&t.exp>Date.now()+60000)return t.tok;}catch(e){}return null;}
+function getToken(interactive){
+  if(ST.token)return Promise.resolve(ST.token);
+  var t=savedToken();if(t){ST.token=t;return Promise.resolve(t);}
+  if(!interactive)return Promise.reject(new Error('signin'));
+  var c=gaCfg();
+  return loadGis().then(function(){return new Promise(function(ok,bad){
+    var tc=google.accounts.oauth2.initTokenClient({client_id:c.client,scope:GA_SCOPE,
+      callback:function(r){if(r.error){bad(new Error(r.error_description||r.error));return;}
+        ST.token=r.access_token;try{sessionStorage.setItem('nrba-ga-token',JSON.stringify({tok:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1000}));}catch(e){}ok(r.access_token);},
+      error_callback:function(e){bad(new Error(e&&e.type==='popup_closed'?'The Google sign-in window was closed.':(e&&e.message)||'Google sign-in did not finish.'));}});
+    tc.requestAccessToken({prompt:''});});});
+}
+function gaPost(method,body){var c=gaCfg();
+  return fetch('https://analyticsdata.googleapis.com/v1beta/properties/'+encodeURIComponent(c.prop)+':'+method,{method:'POST',headers:{'Authorization':'Bearer '+ST.token,'Content-Type':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error((j.error&&j.error.message)||('Google Analytics error '+r.status));e.status=r.status;throw e;}return j;});});}
+function rows(rep){return (rep&&rep.rows||[]).map(function(r){return {d:(r.dimensionValues||[]).map(function(x){return x.value;}),m:(r.metricValues||[]).map(function(x){return +x.value||0;})};});}
+function fetchStats(days){
+  var dr=[{startDate:(days-1)+'daysAgo',endDate:'today'}];
+  function q(dims,mets,order,limit){var o={dateRanges:dr,metrics:mets.map(function(n){return {name:n};})};if(dims.length)o.dimensions=dims.map(function(n){return {name:n};});if(order)o.orderBys=[order];if(limit)o.limit=limit;return o;}
+  var byMetric=function(n){return {metric:{metricName:n},desc:true};};
+  return Promise.all([
+    gaPost('batchRunReports',{requests:[
+      q([],['activeUsers','sessions','screenPageViews','newUsers']),
+      q(['date'],['activeUsers'],{dimension:{dimensionName:'date'}}),
+      q(['pagePath'],['screenPageViews'],byMetric('screenPageViews'),10),
+      q(['sessionDefaultChannelGroup'],['sessions'],byMetric('sessions'),8),
+      q(['deviceCategory'],['activeUsers'],byMetric('activeUsers'),5)]}),
+    gaPost('runReport',q(['city'],['activeUsers'],byMetric('activeUsers'),8)),
+    gaPost('runRealtimeReport',{metrics:[{name:'activeUsers'}]}).catch(function(){return null;})
+  ]).then(function(r){var b=r[0].reports||[];return {totals:rows(b[0])[0],daily:rows(b[1]),pages:rows(b[2]),channels:rows(b[3]),devices:rows(b[4]),cities:rows(r[1]),live:r[2]?((rows(r[2])[0]||{m:[0]}).m[0]):null};});
+}
+var CHANNEL={'Direct':'Typed the address or used a bookmark','Organic Search':'Google and other searches','Organic Social':'Facebook and other social media','Paid Social':'Social media ads','Referral':'Links on other websites','Email':'Email links','Unassigned':'Other','Organic Video':'YouTube and other video','Paid Search':'Search ads'};
+var DEVICE={'mobile':'Phone','desktop':'Computer','tablet':'Tablet','smart tv':'TV'};
+function pageLabel(path){var f=(path||'/').split('?')[0].replace(/^.*\//,'')||'index.html';var pg=S.pages[f];if(pg&&pg.name)return pg.name;if(f==='index.html')return 'Home';if(f==='go.html')return 'Go (mission trips)';return f.replace(/\.html$/,'').replace(/-/g,' ');}
+function listBox(title,items,fmtLabel,unit){
+  if(!items.length)return '<div class="st-box"><h4>'+title+'</h4><div class="small">No visits yet.</div></div>';
+  var merged={},order=[];items.forEach(function(x){var l=fmtLabel(x.d[0]);if(!(l in merged)){merged[l]=0;order.push(l);}merged[l]+=x.m[0];});
+  order.sort(function(x,y){return merged[y]-merged[x];});var max=Math.max.apply(null,order.map(function(l){return merged[l];}))||1;
+  return '<div class="st-box"><h4>'+title+'</h4>'+order.map(function(l){return '<div class="st-row" title="'+esc(l)+'"><i style="width:'+Math.max(3,Math.round(merged[l]/max*100))+'%"></i><span>'+esc(l)+'</span><b>'+fmt(merged[l])+(unit||'')+'</b></div>';}).join('')+'</div>';}
+function statsShell(inner){var c=gaCfg();
+  return '<div class="st-head"><h2>Site visits</h2><div class="st-range" id="stRange">'+[7,28,90].map(function(d){return '<button data-d="'+d+'"'+(d===ST.days?' class="on"':'')+'>'+(d===7?'7 days':d===28?'4 weeks':'3 months')+'</button>';}).join('')+'</div>'+
+    (c.prop?'<a class="btn" href="https://analytics.google.com/analytics/web/#/p'+esc(c.prop)+'/reports/intelligenthome" target="_blank" rel="noopener">Full reports ↗</a>':'')+'<button class="btn" data-close>Close</button></div><div id="stBody">'+inner+'</div>';}
+function renderStats(d){
+  var t=d.totals||{m:[0,0,0,0]},days=ST.days;
+  var byDate={};d.daily.forEach(function(r){byDate[r.d[0]]=r.m[0];});
+  var series=[],now=new Date();for(var i=days-1;i>=0;i--){var x=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);var k=x.getFullYear()+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2);series.push({date:x,v:byDate[k]||0});}
+  var max=Math.max.apply(null,series.map(function(s){return s.v;}))||1;
+  function dl(x){return MONTHS[x.getMonth()].slice(0,3)+' '+x.getDate();}
+  var bars=series.map(function(s){return '<div style="height:'+Math.round(s.v/max*100)+'%" title="'+DAYS[s.date.getDay()]+', '+dl(s.date)+': '+s.v+' visitor'+(s.v===1?'':'s')+'"></div>';}).join('');
+  var devTotal=d.devices.reduce(function(a,r){return a+r.m[0];},0)||1;
+  var devs=d.devices.map(function(r){return {d:[r.d[0]],m:[Math.round(r.m[0]/devTotal*100)]};});
+  var empty=!t.m[0]&&!d.daily.length;
+  return '<div class="st-tiles">'+
+    '<div class="st-tile"><div class="lbl">Visitors</div><div class="num">'+fmt(t.m[0])+'</div><div class="sub">'+fmt(t.m[3])+' new</div></div>'+
+    '<div class="st-tile"><div class="lbl">Visits</div><div class="num">'+fmt(t.m[1])+'</div><div class="sub">times the site was opened</div></div>'+
+    '<div class="st-tile"><div class="lbl">Pages viewed</div><div class="num">'+fmt(t.m[2])+'</div><div class="sub">'+(t.m[1]?(t.m[2]/t.m[1]).toFixed(1):'0')+' per visit</div></div>'+
+    '<div class="st-tile live"><div class="lbl">Right now</div><div class="num">'+(d.live==null?'–':fmt(d.live))+'</div><div class="sub">on the site in the last 30 min</div></div></div>'+
+    (empty?'<div class="banner">No visits counted yet for this period. Counting starts once the Measurement ID is published, and new visits can take a day to show up here. Visits from computers signed in to this editor aren’t counted.</div>':'')+
+    '<div class="st-chart"><h4>Visitors each day</h4><div class="st-bars">'+bars+'</div><div class="st-axis"><span>'+dl(series[0].date)+'</span><span>'+dl(series[series.length-1].date)+'</span></div></div>'+
+    '<div class="st-grid">'+listBox('Most viewed pages',d.pages,pageLabel)+listBox('How people found the site',d.channels,function(c){return CHANNEL[c]||c;})+
+    listBox('Where visitors are',d.cities,function(c){return c==='(not set)'?'Unknown':c;})+listBox('Phone or computer',devs,function(c){return DEVICE[c]||c;},'%')+'</div>'+
+    '<p class="small" style="margin:12px 0 0">Numbers come from Google Analytics. Visits from computers signed in to this editor aren’t counted.</p>';}
+function wireStats(){$$('#stRange button').forEach(function(b){b.addEventListener('click',function(){ST.days=+b.getAttribute('data-d');$$('#stRange button').forEach(function(x){x.classList.toggle('on',x===b);});loadStats(false);});});}
+function loadStats(interactive){
+  var body=$('#stBody');if(!body)return;
+  var key=ST.days;if(ST.data[key]&&Date.now()-ST.data[key].at<5*60*1000){body.innerHTML=renderStats(ST.data[key].d);return;}
+  body.innerHTML='<div class="st-msg">Loading visits…</div>';
+  getToken(interactive).then(function(){return fetchStats(ST.days);}).then(function(d){ST.data[key]={at:Date.now(),d:d};if(ST.days===key&&$('#stBody'))$('#stBody').innerHTML=renderStats(d);})
+  .catch(function(err){
+    if(err.status===401){ST.token=null;try{sessionStorage.removeItem('nrba-ga-token');}catch(e){}}
+    if(err.message==='signin'||err.status===401){body.innerHTML='<div class="st-msg">Sign in with the Google account that has access to the NRBA website’s Google Analytics.<br><br><button class="btn primary" id="stSignin">Sign in with Google</button></div>';$('#stSignin').addEventListener('click',function(){loadStats(true);});return;}
+    var hint=err.status===403?'<br>This Google account doesn’t have access to the NRBA Google Analytics. Ask Derik to add it as a Viewer.':'';
+    body.innerHTML='<div class="st-msg"><b>Couldn’t load the visit numbers.</b><br>'+esc(err.message)+hint+'<br><br><button class="btn" id="stRetry">Try again</button></div>';$('#stRetry').addEventListener('click',function(){loadStats(true);});});
+}
+function openStats(){
+  var c=gaCfg();
+  if(!c.prop||!c.client){modal(statsShell('<div class="st-msg"><b>Visit numbers aren’t connected yet.</b><br>Open the <b>Site</b> tab on the left and fill in the three <b>Site visits</b> settings, then press Publish.</div>'));$('#modalBody').classList.add('stats');return;}
+  modal(statsShell(''));$('#modalBody').classList.add('stats');wireStats();loadStats(false);
+}
+$('#statsBtn').addEventListener('click',openStats);
 
 /* ============ top bar ============ */
 function fillPageSelect(){

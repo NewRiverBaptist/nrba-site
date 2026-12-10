@@ -21,3 +21,23 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)close();});
   menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.hidden=true;document.body.classList.remove('menu-open');}});
 })();
+
+/* Visitor counting (Google Analytics). The ID is set in the editor's Site tab.
+   Not counted: the editor's own preview, test copies on this computer, and
+   browsers where someone has signed in to the website editor (staff visits). */
+(function(){
+  try{if(window.top!==window.self)return;}catch(e){return;}
+  if(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:')return;
+  try{if(localStorage.getItem('nrba-editor-auth'))return;}catch(e){}
+  function init(){
+    if(window.__nrbaGa)return;
+    var id=String((window.NRBA_CONFIG||{}).gaMeasurementId||'').trim();
+    if(!/^G-[A-Z0-9]{4,}$/i.test(id))return;
+    window.__nrbaGa=true;
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
+    window.gtag('js',new Date());window.gtag('config',id);
+  }
+  function go(){if(window.NRBA_CONFIG){init();return;}var s=document.createElement('script');s.src='site-config.js';s.onload=init;document.head.appendChild(s);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
