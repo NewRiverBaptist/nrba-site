@@ -1095,7 +1095,7 @@ function renderStats(d){
     '<div class="st-tile"><div class="lbl">Visits</div><div class="num">'+fmt(t.m[1])+'</div><div class="sub">times the site was opened</div></div>'+
     '<div class="st-tile"><div class="lbl">Pages viewed</div><div class="num">'+fmt(t.m[2])+'</div><div class="sub">'+(t.m[1]?(t.m[2]/t.m[1]).toFixed(1):'0')+' per visit</div></div>'+
     '<div class="st-tile live"><div class="lbl">Right now</div><div class="num">'+(d.live==null?'–':fmt(d.live))+'</div><div class="sub">on the site in the last 30 min</div></div></div>'+
-    (empty?'<div class="banner">No visits counted yet for this period. Counting starts once the Measurement ID is published, and new visits can take a day to show up here. Visits from computers signed in to this editor aren’t counted.</div>':'')+
+    (empty?'<div class="banner">Counting is on. Google takes up to a day to add new visits to these totals, so they may look empty for now. The <b>Right now</b> number updates live.</div>':'')+
     '<div class="st-chart"><h4>Visitors each day</h4><div class="st-bars">'+bars+'</div><div class="st-axis"><span>'+dl(series[0].date)+'</span><span>'+dl(series[series.length-1].date)+'</span></div></div>'+
     '<div class="st-grid">'+listBox('Most viewed pages',d.pages,pageLabel)+listBox('How people found the site',d.channels,function(c){return CHANNEL[c]||c;})+
     listBox('Where visitors are',d.cities,function(c){return c==='(not set)'?'Unknown':c;})+listBox('Phone or computer',devs,function(c){return DEVICE[c]||c;},'%')+'</div>'+
