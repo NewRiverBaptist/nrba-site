@@ -352,7 +352,7 @@ function listPages(){
     S.order=files;
   });
 }
-function isEditorFile(n){var me=(location.pathname.split('/').pop()||'').toLowerCase();n=n.toLowerCase();return n===me||n==='editor.html'||n==='go.html'||/^nrba-update-[a-z0-9]+\.html$/.test(n);}
+function isEditorFile(n){var me=(location.pathname.split('/').pop()||'').toLowerCase();n=n.toLowerCase();return n===me||n==='editor.html'||n==='go.html'||n==='404.html'||/^nrba-update-[a-z0-9]+\.html$/.test(n);}
 function draftKey(p){return 'nrba-draft:'+auth.owner+'/'+auth.repo+':'+p;}
 function loadPage(path){
   var pg=S.pages[path];
@@ -965,6 +965,24 @@ $('#newPageBtn').addEventListener('click',function(){
 });
 
 /* ============ publish ============ */
+/* Search and share tags: kept in step with each page's title and description. */
+var SITE_URL='https://www.newriverbaptist.com/';
+function seoTags(out,pg){
+  var url=SITE_URL+(pg.path==='index.html'?'':pg.path);
+  var title=(pg.title||out.title||'').trim(),short=pg.path==='index.html'?title:title.replace(/\s*\|\s*New River Baptist Association\s*$/i,'');
+  var desc=(pg.desc||'').trim()||'New River Baptist Association: 33 Southern Baptist churches in Onslow, Duplin, Jones and Pender counties, North Carolina.';
+  function meta(attr,key,val,keep){var el=out.head.querySelector('meta['+attr+'="'+key+'"]');if(el&&keep)return;if(!el){el=out.createElement('meta');el.setAttribute(attr,key);out.head.appendChild(el);}el.setAttribute('content',val);}
+  var c=out.head.querySelector('link[rel="canonical"]');if(!c){c=out.createElement('link');c.setAttribute('rel','canonical');out.head.appendChild(c);}c.setAttribute('href',url);
+  meta('property','og:type','website',true);meta('property','og:site_name','New River Baptist Association',true);
+  meta('property','og:title',short);meta('property','og:description',desc);meta('property','og:url',url);meta('property','og:image',SITE_URL+'share-image.jpg',true);
+  meta('name','twitter:card','summary_large_image',true);meta('name','twitter:title',short);meta('name','twitter:description',desc);meta('name','twitter:image',SITE_URL+'share-image.jpg',true);
+  if(pg.isNew){$$('meta[property="og:image"],meta[name="twitter:image"]',out.head).forEach(function(x){x.setAttribute('content',SITE_URL+'share-image.jpg');});}
+  if(pg.path!=='index.html')$$('script[type="application/ld+json"]',out.head).forEach(function(x){x.remove();});
+}
+function sitemapXml(){
+  var urls=S.order.filter(function(p){return !isEditorFile(p);}).map(function(p){return '  <url><loc>'+SITE_URL+(p==='index.html'?'':p)+'</loc></url>\n';});
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.join('')+'</urlset>\n';
+}
 function serializePage(pg,bodyHtml){
   var doc=pg.doc;
   var tmp=doc.createElement('body');tmp.innerHTML=bodyHtml;
@@ -976,6 +994,7 @@ function serializePage(pg,bodyHtml){
   out.body.innerHTML=tmp.innerHTML+'\n'+scripts.join('\n')+'\n';
   out.title=pg.title||out.title;
   var m=out.querySelector('meta[name="description"]');if(!m&&pg.desc){m=out.createElement('meta');m.setAttribute('name','description');out.head.appendChild(m);}if(m)m.setAttribute('content',pg.desc||'');
+  seoTags(out,pg);
   return {html:'<!doctype html>\n'+out.documentElement.outerHTML+'\n',uploads:uploads};
 }
 function openPublish(){
@@ -995,6 +1014,7 @@ function publish(pages,note){
   Object.keys(needed).forEach(function(n){var im=S.pendingImages[n];if(im)jobs.push({label:'picture '+n,run:function(){return ghPut('uploads/'+n,im.b64,null,'Add picture '+n+who);},done:function(){delete S.pendingImages[n];}});});
   built.forEach(function(b){jobs.push({label:b.pg.name||b.pg.path,run:function(){return putPage(b.pg,b.html,'Update '+(b.pg.name||b.pg.path)+who);},done:function(res){
     b.pg.sha=res.content.sha;b.pg.dirty=false;b.pg.isNew=false;b.pg.originalHtml=b.html;parsePage(b.pg,b.html);store.del(draftKey(b.pg.path));}});});
+  if(built.some(function(b){return b.pg.isNew;}))jobs.push({label:'sitemap',run:function(){var xml=b64encodeText(sitemapXml());return ghGet('sitemap.xml').then(function(f){return f.sha;},function(e){if(e.status===404)return null;throw e;}).then(function(sha){return ghPut('sitemap.xml',xml,sha,'Update sitemap'+who);});},done:function(){}});
   if(S.menuDirty&&S.menu)jobs.push({label:'menu',run:function(){var txt=(S.menuHeader||'')+'window.NRBA_MENU = '+JSON.stringify(S.menu,null,2)+';\n';return ghPut('menu-data.js',b64encodeText(txt),S.menuSha,'Update menu'+who);},done:function(res){S.menuSha=res.content.sha;S.menuDirty=false;store.del('nrba-menu-draft:'+auth.owner+'/'+auth.repo);}});
   if(S.cfgDirty&&S.cfgObj)jobs.push({label:'settings',run:function(){var txt=S.cfgText.replace(/window\.NRBA_CONFIG\s*=\s*\{[\s\S]*?\}\s*;/,'window.NRBA_CONFIG = '+JSON.stringify(S.cfgObj,null,2)+';');return ghPut('site-config.js',b64encodeText(txt),S.cfgSha,'Update site settings'+who);},done:function(res){S.cfgSha=res.content.sha;S.cfgDirty=false;showNl();}});
   var i=0;

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | New River Baptist Association</title>
+<link rel="icon" href="/favicon.png">
+<script>
+/* Addresses from the old newriverba.com site, sent to the matching new page. */
+(function(){
+  var p=location.pathname.toLowerCase().replace(/\/+$/,'')||'/';
+  var map={
+    '/about':'about.html','/about/futuring-process':'about.html','/about/employment':'contact.html',
+    '/churches':'our-churches.html','/find-a-church':'our-churches.html',
+    '/ministries':'around-the-association.html','/nrba-womens-ministry-group':'around-the-association.html','/ministries/healingourcommunity':'around-the-association.html',
+    '/training-and-education':'church-health.html',
+    '/updates':'events.html','/events':'events.html','/news':'events.html','/calendar':'calendar.html',
+    '/local-resources':'resources.html','/nc-resources':'resources.html','/national-resources':'resources.html','/local-resources/ndop':'resources.html','/resources':'resources.html',
+    '/contact':'contact.html','/contact-us':'contact.html','/home':''
+  };
+  var to=map[p];
+  if(to===undefined&&/^\/(category|tag|author|feed|wp-|\?p=|page\/)/.test(p))to='';
+  if(to!==undefined)location.replace('/'+to);
+})();
+</script>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F1E33;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+main{max-width:560px}
+img{height:56px;margin-bottom:28px}
+h1{font-size:34px;margin:0 0 12px}
+p{color:#C7D0DC;line-height:1.6;font-size:18px;margin:0 0 26px}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+a{display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid #34465F;color:#fff;text-decoration:none;font-weight:600}
+a.main{background:#DB4430;border-color:#DB4430}
+a:hover{background:#1F3655}a.main:hover{background:#C9361F}
+</style>
+</head>
+<body>
+<main>
+<img src="/logo-white.png" alt="New River Baptist Association">
+<h1>We couldn’t find that page</h1>
+<p>The New River Baptist Association has a new website, so some old links have moved. Try one of these:</p>
+<div class="links">
+<a class="main" href="/">Home</a>
+<a href="/our-churches.html">Find a church</a>
+<a href="/events.html">Events &amp; News</a>
+<a href="/calendar.html">Calendar</a>
+<a href="/contact.html">Contact us</a>
+</div>
+</main>
+</body>
+</html>
