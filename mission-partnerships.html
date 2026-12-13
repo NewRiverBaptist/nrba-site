@@ -23,7 +23,40 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="site.css">
-
+<style>
+.mp-cta{background:#C9361F;color:#FFFFFF;padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap}
+.mp-ring{display:flex;flex-direction:column;gap:20px}
+.mp-ring-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mp-ring-head h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;line-height:1.05;font-weight:800}
+.mp-pill{font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.mp-trip{display:flex;flex-direction:column;border-radius:28px;background:#FBF8F3;border:1px solid #ECE5D8;overflow:hidden}
+.mp-trip>img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#F2ECE1}
+.mp-photo-credit{position:relative;margin:0;flex:1 1 420px;min-width:0}
+.mp-photo-credit img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.mp-photo-credit figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;color:#FFFFFF;background:rgba(15,30,51,.7);padding:3px 8px;border-radius:6px}
+.mp-noimg-gold{background:#FBEFD3!important;color:#6B4700!important}
+.mp-wide>.mp-noimg{flex:1 1 420px;min-width:0}
+.mp-noimg{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#FBE3DF;color:#8A2414;font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:800}
+.mp-trip-text{display:flex;flex-direction:column;gap:8px;padding:22px 24px 26px}
+.mp-trip h4{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;line-height:1.15;font-weight:700}
+.mp-trip p{margin:0;font-size:16px;line-height:1.6;color:#4A5568}
+p.mp-where{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9A6500}
+.mp-wide{flex-direction:row;flex-wrap:wrap}
+.mp-wide>img{flex:1 1 420px;min-width:0;width:auto;aspect-ratio:4/3}
+.mp-wide .mp-trip-text{flex:1 1 360px;min-width:0;justify-content:center;padding:32px 36px}
+.mp-wide h4{font-size:30px}
+.mp-occ{display:flex;flex-wrap:wrap;border-radius:28px;overflow:hidden;background:#0F1E33;color:#FFFFFF;scroll-margin-top:80px}
+.mp-occ>img{flex:1 1 300px;min-width:0;max-width:440px;width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.mp-occ-text{flex:1 1 420px;min-width:0;padding:40px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.mp-occ p.mp-big{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(56px,7vw,96px);line-height:.9;font-weight:800;color:#F2C25E}
+.mp-occ h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;line-height:1.1;font-weight:800}
+.mp-occ p{margin:0;font-size:17px;line-height:1.65;color:#C7D0DC}
+.mp-occ b{color:#FFFFFF}
+.mp-occ-grid{margin-top:-28px}
+.mp-occ-grid .mp-trip>img{aspect-ratio:4/3}
+@media (max-width:640px){.mp-occ>img{max-width:none;aspect-ratio:4/3}.mp-occ-text,.mp-wide .mp-trip-text{padding:26px}}
+</style>
 </head>
 <body>
 
@@ -134,10 +167,11 @@
           <svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="20" fill="#E8A317"></circle><circle cx="26" cy="26" r="9" fill="none" stroke="#FFFFFF" stroke-width="2"></circle><circle cx="26" cy="26" r="15" fill="none" stroke="#FFFFFF" stroke-width="2"></circle><circle cx="26" cy="26" r="25" fill="none" stroke="#F3E6C8" stroke-width="2"></circle></svg>
         </div>
         <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.05; font-weight: 800">North America</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5568">A church-planting vision trip for our pastors to Chicago, a NAMB Send City.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5568">A church-planting vision trip for our pastors to Chicago, a NAMB Send City, and mission teams to Booneville, Kentucky, and to Kurdish refugees in Nashville, Tennessee.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
           <span style="font-size: 12px; font-weight: 600; color: #6B4700; background: #FBEFD3; padding: 5px 10px; border-radius: 999px">Chicago vision trip</span>
           <span style="font-size: 12px; font-weight: 600; color: #6B4700; background: #FBEFD3; padding: 5px 10px; border-radius: 999px">NAMB Send Cities</span>
+          <a href="#sent-out" style="font-size: 12px; font-weight: 600; color: #6B4700; background: #FBEFD3; padding: 5px 10px; border-radius: 999px; text-decoration: none">Kentucky &amp; Nashville teams</a>
         </div>
       </article>
       <article style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 28px; background: #FFFFFF; border: 1px solid #ECE5D8">
@@ -146,10 +180,12 @@
           <svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#DB4430"></circle><circle cx="26" cy="26" r="9" fill="none" stroke="#FFFFFF" stroke-width="2"></circle><circle cx="26" cy="26" r="15" fill="none" stroke="#FFFFFF" stroke-width="2"></circle><circle cx="26" cy="26" r="20" fill="none" stroke="#FFFFFF" stroke-width="2"></circle></svg>
         </div>
         <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.05; font-weight: 800">The World</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5568">Moldova Vision Trip, July 21–31, 2027, and a Missions Conference with IMB missionaries, May 21–25, 2027.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5568">Moldova Vision Trip, July 21–31, 2027, a Missions Conference with IMB missionaries, May 21–25, 2027, and church teams sent to Uruguay, Honduras, Peru, Kenya, Malaysia and Zimbabwe.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
           <span style="font-size: 12px; font-weight: 600; color: #8A2414; background: #FBE3DF; padding: 5px 10px; border-radius: 999px">Moldova</span>
           <span style="font-size: 12px; font-weight: 600; color: #8A2414; background: #FBE3DF; padding: 5px 10px; border-radius: 999px">IMB</span>
+          <a href="#sent-out" style="font-size: 12px; font-weight: 600; color: #8A2414; background: #FBE3DF; padding: 5px 10px; border-radius: 999px; text-decoration: none">Teams we’ve sent</a>
+          <a href="#occ" style="font-size: 12px; font-weight: 600; color: #8A2414; background: #FBE3DF; padding: 5px 10px; border-radius: 999px; text-decoration: none">Operation Christmas Child</a>
         </div>
       </article>
     </div>
@@ -160,6 +196,114 @@
         <span style="font-size: 17px; font-weight: 600; line-height: 1.4">Set a daily alarm and pray Acts 1:8 for New River at 1:08 PM.</span>
       </div>
       <a href="contact.html" style="background: #0F1E33; color: #FFFFFF; padding: 14px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; white-space: nowrap">Get involved</a>
+    </div>
+  </div>
+</section>
+<section id="sent-out" style="background: #FFFFFF; scroll-margin-top: 80px">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 48px">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between">
+      <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C9361F">Send Me! · Acts 1:8 in action</p>
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(36px, 4.2vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.02em">Sent out together</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #33435A; max-width: 640px">Through our Send Me! mission trip funding, the churches of New River are helping one another send people to serve, from Kentucky and Tennessee to South America, Africa and Asia. Please pray for these teams and the people they serve.</p>
+      </div>
+      <a href="resources.html#mission-trips" class="mp-cta">Apply for Send Me! funding</a>
+    </div>
+
+    <div class="mp-ring">
+      <div class="mp-ring-head"><span class="mp-pill" style="background: #E8A317; color: #0F1E33">Samaria</span><h3>North America</h3></div>
+      <article class="mp-trip mp-wide">
+        <img src="mission-bethel-kentucky.jpg" alt="Bethel Missionary Baptist Church's mission team with Derik Davis before leaving for Booneville, Kentucky">
+        <div class="mp-trip-text">
+          <p class="mp-where">Booneville, Kentucky · November 2026</p>
+          <h4>Bethel Missionary Baptist Church</h4>
+          <p>Bethel’s team served in Booneville through construction and mercy ministries. NRBA helped fund the trip, and our AMS, Derik Davis, prayed with the team and sent them off on November 9. Pray for Pastor Tom McLean and for the gospel conversations that began there.</p>
+        </div>
+      </article>
+      <article class="mp-trip mp-wide">
+        <figure class="mp-photo-credit"><img src="mission-nashville-skyline.jpg" alt="The downtown Nashville, Tennessee, skyline at dusk" style="object-position: 2% center"><figcaption>Nashville skyline · Photo: Ryan Kaldari, public domain (CC0), via Wikimedia Commons</figcaption></figure>
+        <div class="mp-trip-text">
+          <p class="mp-where">Nashville, Tennessee · December 7–11, 2026</p>
+          <h4>Blue Creek Baptist Church</h4>
+          <p>A team of six from Blue Creek served Kurdish refugees in Nashville through the Global Gates Nashville project. Nashville is home to the largest Kurdish community in the United States, and very few Kurds have heard and believed the gospel. NRBA helped fund the trip. Pray for the friendships the team began and for Kurdish families to come to Christ.</p>
+          <div class="cp-links"><a href="https://globalgates.info/gateway-city/nashville/" target="_blank" rel="noopener" style="font-weight: 700; color: #0A6A99; text-decoration: none">About Global Gates Nashville ↗</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mp-ring">
+      <div class="mp-ring-head"><span class="mp-pill" style="background: #C9361F; color: #FFFFFF">Ends of the earth</span><h3>The World</h3></div>
+      <div class="mp-grid">
+        <article class="mp-trip">
+          <img src="mission-kellum-check.jpg" alt="Derik Davis presenting NRBA's mission trip funding check to Kellum Baptist Church staff" style="object-position: center 70%">
+          <div class="mp-trip-text">
+            <p class="mp-where">Uruguay · Honduras · Peru</p>
+            <h4>Kellum Baptist Church</h4>
+            <p>Kellum is sending three short-term mission teams to South and Central America. Derik delivered NRBA’s funding check for all three trips to the Kellum staff in November.</p>
+          </div>
+        </article>
+        <article class="mp-trip">
+          <img src="mission-galilee-kenya.jpg" alt="Rhonda McKay of Galilee Missionary Baptist Church holding NRBA's gift for her trip to Kenya" style="object-position: center 25%">
+          <div class="mp-trip-text">
+            <p class="mp-where">Kenya</p>
+            <h4>Rhonda McKay · Galilee Missionary Baptist</h4>
+            <p>NRBA helped send Rhonda McKay of Galilee Missionary Baptist Church to Kenya on a short-term mission trip.</p>
+          </div>
+        </article>
+        <article class="mp-trip">
+          <img src="team-cathy.jpg" alt="Cathy Haynes" style="object-position: center 25%">
+          <div class="mp-trip-text">
+            <p class="mp-where">Malaysia · December 2026</p>
+            <h4>Cathy Haynes · Galilee Missionary Baptist</h4>
+            <p>Cathy Haynes of Galilee Missionary Baptist Church is serving in Malaysia right now, with help from NRBA. Please pray for her this month.</p>
+          </div>
+        </article>
+        <article class="mp-trip">
+          <div class="mp-noimg" aria-hidden="true">Zimbabwe</div>
+          <div class="mp-trip-text">
+            <p class="mp-where">Zimbabwe · February–May 2027</p>
+            <h4>Hope Church</h4>
+            <p>Our newest church is already sending. NRBA is helping a Hope Church member serve in Zimbabwe this spring.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <article id="occ" class="mp-occ">
+      <img src="occ-loading-truck.jpg" alt="Volunteers loading Operation Christmas Child shoebox cartons onto a truck at the drop-off site">
+      <div class="mp-occ-text">
+        <span class="mp-pill" style="background: #2E9A4E; color: #FFFFFF; align-self: flex-start">Operation Christmas Child</span>
+        <p class="mp-big">16,291</p>
+        <h3>shoeboxes sent to the ends of the earth</h3>
+        <p>Our churches packed more than 16,000 Operation Christmas Child shoebox gifts this year, each one carrying the gospel to a child somewhere in the world. Thank you to our OCC coordinators, <b>Rhonda McKay</b> of Galilee Missionary Baptist Church and <b>Rebecca (Becky) Hoffman</b> of Kellum Baptist Church, and to the drop-off volunteers, including the team from First Baptist Church of Richlands, who served at the central drop-off hub during collection week.</p>
+      </div>
+    </article>
+
+    <div class="mp-grid mp-occ-grid">
+      <article class="mp-trip">
+        <img src="occ-bethlehem-dedication.jpg" alt="Bethlehem Baptist Church members carrying stacks of shoebox gifts down the aisle during the dedication service">
+        <div class="mp-trip-text">
+          <p class="mp-where">786 shoeboxes</p>
+          <h4>Bethlehem Baptist Church</h4>
+          <p>On November 22, Bethlehem dedicated 786 shoebox gifts in morning worship, carrying them to the front of the sanctuary. Pastor Damon Williamson then preached on being on mission with God.</p>
+        </div>
+      </article>
+      <article class="mp-trip">
+        <img src="occ-kellum-pyramid.jpg" alt="A pyramid of Operation Christmas Child shoebox gifts on the platform at Kellum Baptist Church" style="object-position: center 60%">
+        <div class="mp-trip-text">
+          <p class="mp-where">A pyramid of shoeboxes</p>
+          <h4>Kellum Baptist Church</h4>
+          <p>Kellum stacked its shoebox gifts into a pyramid on the platform before sending them out. Kellum member Rebecca (Becky) Hoffman serves as one of our area OCC coordinators.</p>
+        </div>
+      </article>
+      <article class="mp-trip">
+        <img src="occ-galilee-boxes.jpg" alt="Shoebox gifts and green totes lined up across the front of Galilee Missionary Baptist Church">
+        <div class="mp-trip-text">
+          <p class="mp-where">177 shoeboxes and counting</p>
+          <h4>Galilee Missionary Baptist Church</h4>
+          <p>Galilee lined the front of its sanctuary with 177 shoebox gifts, with more on the way. Galilee’s Rhonda McKay helped coordinate OCC across the association.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>

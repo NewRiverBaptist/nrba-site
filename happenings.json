@@ -25,6 +25,17 @@
       "link": "church-planting.html"
     },
     {
+      "title": "Sent out together",
+      "church": "Bethel · Blue Creek · Kellum · Galilee · Hope Church",
+      "summary": "Through Send Me! funding, NRBA is helping our churches send mission teams to Booneville, Kentucky; to Kurdish refugees in Nashville; and to Uruguay, Honduras, Peru, Kenya, Malaysia and Zimbabwe. Our churches also packed 16,291 Operation Christmas Child shoeboxes, led by Bethlehem, Kellum and Galilee.",
+      "tag": "Missions",
+      "color": "red",
+      "image": "mission-kellum-check.jpg",
+      "date": "2026-12-13",
+      "expires": "2027-02-28",
+      "link": "mission-partnerships.html#sent-out"
+    },
+    {
       "title": "Welcome, Rev. Will Argenbright",
       "church": "Victory Baptist Church",
       "summary": "Victory Baptist Church welcomed Rev. Will Argenbright as its new pastor. A 20-year Marine Corps veteran, Pastor Will brings a heart for teaching God’s Word and helping others grow in their faith.",
@@ -237,6 +248,20 @@
       "when": "Hope Church · Eastview · Pillar Havelock",
       "link": "church-planting.html",
       "ends": "2027-01-31"
+    },
+    {
+      "church": "NRBA",
+      "text": "Our churches packed 16,291 Operation Christmas Child shoeboxes, including 786 at Bethlehem. Thank you!",
+      "when": "",
+      "link": "mission-partnerships.html#occ",
+      "ends": "2027-01-15"
+    },
+    {
+      "church": "NRBA",
+      "text": "Pray for teams sent from Bethel, Blue Creek, Kellum, Galilee and Hope Church",
+      "when": "Kentucky · Nashville · Uruguay · Honduras · Peru · Kenya · Malaysia · Zimbabwe",
+      "link": "mission-partnerships.html#sent-out",
+      "ends": "2027-02-28"
     }
   ],
   "reviewed": [
