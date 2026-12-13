@@ -15,7 +15,7 @@
     items.sort(function (a, b) { return (a.ends || '9999').localeCompare(b.ends || '9999'); }); // soonest first
     grid.innerHTML = items.map(function (i) {
       var ext = /^https?:/.test(i.link || '');
-      return '<article class="hl-card"><p class="hl-church">' + esc(i.church) + '</p><h3>' + esc(i.text) + '</h3>' +
+      return '<article class="hl-card">' + (i.image ? '<img class="hl-img" src="' + esc(i.image) + '" alt="' + esc(i.church) + '" loading="lazy"' + (i.imagePos ? ' style="object-position:center ' + esc(i.imagePos) + '"' : '') + '>' : '') + '<p class="hl-church">' + esc(i.church) + '</p><h3>' + esc(i.text) + '</h3>' +
         (i.when ? '<p class="hl-when">' + esc(i.when) + '</p>' : '') +
         (i.link ? '<a class="hl-btn" href="' + esc(i.link) + '"' + (ext ? ' target="_blank" rel="noopener">Details ↗' : '>Details →') + '</a>' : '') + '</article>';
     }).join('');
