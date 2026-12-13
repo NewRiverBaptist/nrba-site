@@ -1,17 +1,28 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-13",
   "note": "Church spotlights for Around the Association. Updated every two weeks from the church happenings search. Each item hides itself after its expires date (event end, or 4 weeks after it was added).",
   "items": [
     {
-      "title": "Hope Church commissioned",
-      "church": "Brookwood Baptist Church & Hope Church",
-      "summary": "Brookwood Baptist Church held a commissioning service, opening service and covenant ceremony for Hope Church, a new church plant now meeting Saturdays at 4 PM.",
-      "tag": "New church",
+      "title": "Eastview burns the note on its land",
+      "church": "Eastview Baptist Church",
+      "summary": "On September 20, Eastview Baptist Church, Centerview’s church plant, held a note burning to celebrate paying off its property at 139 Pittman Rd. in Hubert, where the church plans to build its new home.",
+      "tag": "Celebration",
       "color": "green",
-      "image": "spotlight-hope-church.jpg",
-      "date": "2026-11-19",
-      "expires": "2027-01-03",
-      "link": ""
+      "image": "eastview-note-burning.jpg",
+      "date": "2026-09-20",
+      "expires": "2027-01-31",
+      "link": "church-planting.html#eastview"
+    },
+    {
+      "title": "Helping new churches start",
+      "church": "Hope Church · Eastview Baptist · Pillar Havelock",
+      "summary": "NRBA gave start-up gifts to three new churches this year: Hope Church (Pastor Michael Daly) and Eastview Baptist (Dr. Stan Budd) here in New River, and Pillar Church of Havelock (Pastor Eddie Benjamin) in our Judea.",
+      "tag": "Church planting",
+      "color": "gold",
+      "image": "plant-hope-gift.jpg",
+      "date": "2026-12-13",
+      "expires": "2027-01-31",
+      "link": "church-planting.html"
     },
     {
       "title": "Welcome, Rev. Will Argenbright",
@@ -39,18 +50,60 @@
   "ticker_note": "Scrolling \"Church happenings\" ticker on Around the Association. Each item shows until its \"ends\" date (YYYY-MM-DD). Keep text short. Updated with the church happenings check every two weeks.",
   "ticker": [
     {
-      "church": "NRBA",
-      "text": "Senior adults are in Myrtle Beach for two Christmas shows and two dinners",
-      "when": "Dec 7–9",
-      "link": "",
-      "ends": "2026-12-09"
+      "church": "Blue Creek Baptist",
+      "text": "Christmas potluck and cake auction for international missions",
+      "when": "Sun, Dec 13, after morning worship",
+      "link": "https://www.facebook.com/bluecreek.baptistchurch",
+      "ends": "2026-12-13"
     },
     {
       "church": "Enon Chapel Baptist",
       "text": "“Jesus, Light of the World,” a Christmas worship experience",
-      "when": "Sat, Dec 12, 6 PM · Sun, Dec 13, 11 AM & 6 PM",
+      "when": "Sun, Dec 13, 11 AM & 6 PM",
       "link": "https://www.facebook.com/EnonChapelJax/upcoming_hosted_events",
       "ends": "2026-12-13"
+    },
+    {
+      "church": "North Topsail Shores Baptist",
+      "text": "Christmas cantata",
+      "when": "Sun, Dec 13, during worship",
+      "link": "https://www.facebook.com/ntsbcfam",
+      "ends": "2026-12-13"
+    },
+    {
+      "church": "Victory Baptist",
+      "text": "Christmas dinner and fellowship",
+      "when": "Sun, Dec 13, 5 PM",
+      "link": "https://www.facebook.com/profile.php?id=61575007867407",
+      "ends": "2026-12-13"
+    },
+    {
+      "church": "First Baptist Maysville",
+      "text": "Children’s Christmas play",
+      "when": "Sun, Dec 13, 6 PM",
+      "link": "https://www.facebook.com/firstbaptistmaysville",
+      "ends": "2026-12-13"
+    },
+    {
+      "church": "Eastview Baptist",
+      "text": "Serving lunch at Onslow County Outreach (soup kitchen)",
+      "when": "Mon, Dec 14, 8 AM–1 PM",
+      "link": "https://eastviewbaptistchurch.churchtrac.com/upcoming_events",
+      "ends": "2026-12-14"
+    },
+    {
+      "church": "Providence Baptist",
+      "text": "White elephant gift exchange and Christmas dinner",
+      "when": "Tue, Dec 15, 6–8 PM · Holly Ridge",
+      "link": "https://pbchr.churchcenter.com/calendar?view=list",
+      "ends": "2026-12-15"
+    },
+    {
+      "church": "Providence Baptist",
+      "text": "Preschool Christmas program",
+      "when": "Wed, Dec 16, 6 PM",
+      "link": "https://pbchr.churchcenter.com/calendar?view=list",
+      "ends": "2026-12-16"
     },
     {
       "church": "Brookwood Baptist",
@@ -60,13 +113,6 @@
       "ends": "2026-12-18"
     },
     {
-      "church": "Brookwood Baptist",
-      "text": "Christmas care boxes for the Baptist Children’s Home",
-      "when": "Pick up a box on Sunday",
-      "link": "https://www.facebook.com/BrookwoodNC",
-      "ends": "2026-12-20"
-    },
-    {
       "church": "NRBA",
       "text": "Ministers & Wives Christmas steak dinner and gift exchange",
       "when": "Fri, Dec 18, 6:30 PM · Calvary Baptist",
@@ -74,8 +120,29 @@
       "ends": "2026-12-18"
     },
     {
+      "church": "Living Hope Community Church",
+      "text": "Advent series: “Why Did God Become Man?”",
+      "when": "Sundays through Dec 20",
+      "link": "https://www.facebook.com/livinghopejacksonville",
+      "ends": "2026-12-20"
+    },
+    {
+      "church": "Victory Baptist",
+      "text": "Wassail Sunday",
+      "when": "Sun, Dec 20, 9 AM",
+      "link": "https://www.facebook.com/profile.php?id=61575007867407",
+      "ends": "2026-12-20"
+    },
+    {
+      "church": "Brookwood Baptist",
+      "text": "Christmas care boxes for the Baptist Children’s Home",
+      "when": "Pick up a box on Sunday",
+      "link": "https://www.facebook.com/BrookwoodNC",
+      "ends": "2026-12-20"
+    },
+    {
       "church": "Bethlehem Baptist",
-      "text": "Children’s Christmas Play",
+      "text": "Children’s Christmas play",
       "when": "Sun, Dec 20, 6 PM",
       "link": "https://www.facebook.com/bethlehembaptistnc/upcoming_hosted_events",
       "ends": "2026-12-20"
@@ -88,11 +155,11 @@
       "ends": "2026-12-20"
     },
     {
-      "church": "Blue Creek Baptist",
-      "text": "Christmas Eve service",
-      "when": "Thu, Dec 24, 4 PM · Onslow Pines Park",
-      "link": "https://www.facebook.com/bluecreek.baptistchurch/upcoming_hosted_events",
-      "ends": "2026-12-24"
+      "church": "Tar Landing Baptist",
+      "text": "Church social after evening worship",
+      "when": "Sun, Dec 20",
+      "link": "https://www.facebook.com/TLBCJacksonvilleNC",
+      "ends": "2026-12-20"
     },
     {
       "church": "Bethlehem Baptist",
@@ -100,6 +167,76 @@
       "when": "Dec 4–6",
       "link": "https://www.facebook.com/bethlehembaptistnc",
       "ends": "2026-12-20"
+    },
+    {
+      "church": "Salem Baptist",
+      "text": "Christmas candlelight service",
+      "when": "Wed, Dec 23, 6:30 PM · Sneads Ferry",
+      "link": "https://salembaptistsf.com/events",
+      "ends": "2026-12-23"
+    },
+    {
+      "church": "Blue Creek Baptist",
+      "text": "Christmas Eve service",
+      "when": "Thu, Dec 24, 4 PM · Onslow Pines Park",
+      "link": "https://www.facebook.com/bluecreek.baptistchurch/upcoming_hosted_events",
+      "ends": "2026-12-24"
+    },
+    {
+      "church": "Hope Church",
+      "text": "Christmas Eve service, with Galilee Missionary Baptist joining in worship",
+      "when": "Thu, Dec 24, 5 PM · 1522 Burgaw Hwy",
+      "link": "https://www.hopechurchjacksonville.org/calendar",
+      "ends": "2026-12-24"
+    },
+    {
+      "church": "Pillar Church of Jacksonville",
+      "text": "Christmas Eve candlelight service",
+      "when": "Thu, Dec 24, 6 PM",
+      "link": "https://pillarjax.churchcenter.com/calendar?view=list",
+      "ends": "2026-12-24"
+    },
+    {
+      "church": "Providence Baptist",
+      "text": "Christmas Eve service",
+      "when": "Thu, Dec 24, 6 PM · Holly Ridge",
+      "link": "https://pbchr.churchcenter.com/calendar?view=list",
+      "ends": "2026-12-24"
+    },
+    {
+      "church": "Victory Baptist",
+      "text": "Christmas Eve candlelight service",
+      "when": "Thu, Dec 24, 6 PM",
+      "link": "https://www.facebook.com/profile.php?id=61575007867407",
+      "ends": "2026-12-24"
+    },
+    {
+      "church": "Bethlehem Baptist",
+      "text": "Christmas Eve service",
+      "when": "Thu, Dec 24, 7 PM",
+      "link": "https://www.facebook.com/bethlehembaptistnc",
+      "ends": "2026-12-24"
+    },
+    {
+      "church": "Providence Baptist",
+      "text": "New Year’s celebration, game night and youth lock-in",
+      "when": "Thu, Dec 31",
+      "link": "https://pbchr.churchcenter.com/calendar?view=list",
+      "ends": "2027-01-01"
+    },
+    {
+      "church": "Memorial Baptist",
+      "text": "Upward Basketball and Cheer season is underway",
+      "when": "Practices began Dec 8 · Maysville",
+      "link": "https://memorialbaptistchurchmaysville.com/",
+      "ends": "2027-01-31"
+    },
+    {
+      "church": "NRBA",
+      "text": "Three new churches got start-up help this year. Read their stories",
+      "when": "Hope Church · Eastview · Pillar Havelock",
+      "link": "church-planting.html",
+      "ends": "2027-01-31"
     }
   ],
   "reviewed": [

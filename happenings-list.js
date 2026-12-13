@@ -12,6 +12,7 @@
   if (!window.fetch) return;
   fetch('happenings.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
     var items = (data.ticker || []).filter(function (i) { return i && i.text && (!i.ends || i.ends >= t); });
+    items.sort(function (a, b) { return (a.ends || '9999').localeCompare(b.ends || '9999'); }); // soonest first
     grid.innerHTML = items.map(function (i) {
       var ext = /^https?:/.test(i.link || '');
       return '<article class="hl-card"><p class="hl-church">' + esc(i.church) + '</p><h3>' + esc(i.text) + '</h3>' +

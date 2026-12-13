@@ -13,6 +13,7 @@ window.NRBA_MENU = [
     { "title": "Counseling & Life Support", "link": "carenet.html", "description": "CareNet counseling at our office, and help with the cost of Christian counseling." },
     { "title": "Shared Tools & Resources", "link": "resources.html", "description": "Scholarships, mission trip and church planting applications, and the Mission Trip Atlas." } ] },
   { "title": "Mission Partnerships", "link": "mission-partnerships.html", "description": "Our Acts 1:8 strategy: New River, North Carolina, North America and the world.", "color": "#E8A317", "subs": [
+    { "title": "Helping New Churches Start", "link": "church-planting.html", "description": "Hope Church, Eastview Baptist and Pillar Havelock: new churches we helped start." },
     { "title": "Block Party Trailer", "link": "resources.html#block-party-trailer", "description": "Help build it, and borrow it for your church’s next outreach." } ] },
   { "title": "Around the Association", "link": "around-the-association.html", "description": "Stories, ministries and good news from our churches.", "color": "#FBF8F3", "subs": [
     { "title": "Church Happenings", "link": "happenings.html", "description": "Special events at churches across the association." } ] },

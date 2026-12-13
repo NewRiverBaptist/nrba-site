@@ -8,6 +8,7 @@
   fetch('happenings.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
     var t = today();
     var items = (data.ticker || []).filter(function (i) { return i && i.text && (!i.ends || i.ends >= t); });
+    items.sort(function (a, b) { return (a.ends || '9999').localeCompare(b.ends || '9999'); }); // soonest first
     if (!items.length) return;
     var html = items.map(function (i) {
       var ext = /^https?:/.test(i.link || '');
