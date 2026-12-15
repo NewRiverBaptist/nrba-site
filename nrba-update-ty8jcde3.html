@@ -243,6 +243,7 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
 <div class="toast" id="toast" hidden></div>
 <input type="file" id="fileIn" accept="image/*" hidden>
 <input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden>
+<input type="file" id="docIn" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" hidden>
 
 <script src="site-config.js"></script>
 <script>
@@ -658,7 +659,7 @@ function pageOptions(){return S.order.map(function(p){return '<option value="'+e
 function renderProps(){
   var box=$('#propsBody');var el=S.sel;
   if(!el||!fdoc||!fdoc.body.contains(el)){
-    box.innerHTML='<div class="empty-sel"><div class="sel-name" style="margin-bottom:8px">How to edit</div><ol><li><b>Change text:</b> click any words on the page and type.</li><li><b>Add things:</b> drag a section or item from the left onto the page.</li><li><b>Change a picture, link or color:</b> click it, then use this panel.</li><li><b>Done?</b> Press <b>Publish</b> at the top. The live site updates in about a minute.</li></ol><p class="small">Tip: Ctrl+Z (⌘Z on Mac) undoes a change.</p></div>';
+    box.innerHTML='<div class="empty-sel"><div class="sel-name" style="margin-bottom:8px">How to edit</div><ol><li><b>Change text:</b> click any words on the page and type.</li><li><b>Add things:</b> drag a section or item from the left onto the page.</li><li><b>Change a picture, link or color:</b> click it, then use this panel.</li><li><b>Attach a PDF or Word file:</b> click a button or link, then <b>Attach a document</b>.</li><li><b>Done?</b> Press <b>Publish</b> at the top. The live site updates in about a minute.</li></ol><p class="small">Tip: Ctrl+Z (⌘Z on Mac) undoes a change.</p></div>';
     return;
   }
   var name=friendly(el),t=el.tagName,editing=el.getAttribute('contenteditable')==='true';
@@ -686,9 +687,10 @@ function renderProps(){
       var dl='<datalist id="pagesList">'+S.order.map(function(p){return '<option value="'+esc(p)+'">'+esc(S.pages[p].name||p)+'</option>';}).join('')+'</datalist>';
       pp.insertAdjacentHTML('beforeend',field('Goes to','<input type="text" id="pHref" list="pagesList" value="'+esc(el.getAttribute('href')||'')+'">'+dl+'<span class="small">Pick a page, or paste a web address, email (mailto:name@site.com) or phone (tel:9103473146).</span>')+
         '<div class="field"><label><input type="checkbox" id="pBlank"'+(el.getAttribute('target')==='_blank'?' checked':'')+'> Open in a new tab</label></div>');
-      $('#pHref').addEventListener('change',function(e){change(function(){el.setAttribute('href',e.target.value.trim());});});
+      $('#pHref').addEventListener('change',function(e){change(function(){var v=e.target.value.trim();el.setAttribute('href',v);if(!docName(v))el.removeAttribute('download');});renderProps();});
       $('#pBlank').addEventListener('change',function(e){change(function(){if(e.target.checked){el.setAttribute('target','_blank');el.setAttribute('rel','noopener');}else{el.removeAttribute('target');el.removeAttribute('rel');}});});
     }
+    if(t==='A')docPanel(pp,el);
     var looksBtn=isButtonish(el)||t==='BUTTON';
     pp.insertAdjacentHTML('beforeend','<div class="field"><label>Style</label><div class="row"><button class="btn" id="asBtn">Button</button><button class="btn" id="asLink">Plain link</button></div></div>');
     $('#asBtn').addEventListener('click',function(){change(function(){el.style.display='inline-block';el.style.background=el.style.background&&!/transparent/.test(el.style.background)?el.style.background:'#0F1E33';el.style.color=el.style.color&&rgbToHex(el.style.color)!=='#0a6a99'?el.style.color:'#FFFFFF';el.style.padding='15px 26px';el.style.borderRadius='999px';el.style.fontWeight='700';el.style.textDecoration='none';});renderProps();});
@@ -749,6 +751,8 @@ function renderProps(){
     addColor(pp,'Background color',el.style.background||el.style.backgroundColor||frame.contentWindow.getComputedStyle(el).backgroundColor,function(c){el.style.background=c||'';},true);
     if(t==='SECTION'||el.parentElement===pageRoot())pp.insertAdjacentHTML('beforeend','<p class="hint">Tip: if text is hard to read on a dark background, click the text and change its color.</p>');
   }
+  var inLink=t!=='A'&&el.parentElement&&el.parentElement.closest('a');
+  if(inLink&&!isLocked(inLink))docPanel(pp,inLink);
   // arrange actions
   $$('[data-act]',box).forEach(function(b){b.addEventListener('click',function(){act(b.getAttribute('data-act'));});});
   var dh=$('#dragHandle');
@@ -766,6 +770,70 @@ function act(a){
   if(a==='dup'){var c;change(function(){c=el.cloneNode(true);c.classList.remove('ed-sel');c.removeAttribute('contenteditable');if(c.id)c.removeAttribute('id');el.parentElement.insertBefore(c,el.nextSibling);});select(c,false);return;}
   if(a==='del'){var big=el.parentElement===pageRoot()||el.querySelectorAll('*').length>12;if(big&&!confirm('Delete this whole '+friendly(el).toLowerCase()+'? (You can undo.)'))return;
     change(function(){el.remove();});S.sel=null;renderProps();placeTag();}
+}
+
+/* ============ documents on buttons and links ============ */
+var DOC_RE=/\.(pdf|docx?|xlsx?|pptx?)$/i,DOC_MAX=25*1024*1024,docTarget=null,docBusy=false,freshDocs={};
+function cleanHref(h){return String(h||'').trim().replace(/[?#].*$/,'');}
+/* File name if the address is a document, otherwise ''. */
+function docName(h){h=cleanHref(h);if(!DOC_RE.test(h))return '';var n=h.split('/').pop();try{n=decodeURIComponent(n);}catch(e){}return n;}
+/* Path within this site for a document we host, otherwise ''. */
+function sitePath(h){h=cleanHref(h);if(!DOC_RE.test(h))return '';var m=h.match(/^https?:\/\/(?:www\.)?newriverbaptist\.com\/(.+)$/i);if(m)h=m[1];if(/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(h))return '';return h.replace(/^(\.?\/)+/,'');}
+function docPanel(pp,a){
+  var href=a.getAttribute('href')||'',n=docName(href),shown=n?(a.getAttribute('download')||n):'';
+  var h='<div class="field" id="docField"><label>Document</label>';
+  if(n)h+='<div style="padding:10px 12px;border:1px solid #CFC6B5;border-radius:10px;font-size:13px;overflow-wrap:anywhere"><b>'+esc(shown)+'</b><br><a href="'+esc(new URL(href,new URL('.',location.href)).href)+'" target="_blank" rel="noopener">Open it to check</a>'+(freshDocs[cleanHref(href)]?' (ready about a minute after uploading)':'')+'</div>';
+  h+='<button type="button" class="btn primary full" id="docPick"'+(docBusy?' disabled':'')+'>'+(docBusy?'Uploading…':n?'Replace document…':'Attach a document…')+'</button>';
+  if(n)h+='<label style="font-weight:400"><input type="checkbox" id="docDl"'+(a.hasAttribute('download')?' checked':'')+'> Download it instead of opening it</label>';
+  h+='<span class="small">PDF, Word, Excel or PowerPoint, up to 25 MB. Anyone can open files on the website, so don’t attach anything private.</span></div>';
+  pp.insertAdjacentHTML('beforeend',h);
+  $('#docPick').addEventListener('click',function(){docTarget={a:a,page:S.current};$('#docIn').value='';$('#docIn').click();});
+  if(n)$('#docDl').addEventListener('change',function(e){change(function(){if(e.target.checked)a.setAttribute('download',shown);else a.removeAttribute('download');});});
+}
+function pointLink(a,path,name){
+  a.setAttribute('href',path);
+  if(a.hasAttribute('download')||!/\.pdf$/i.test(name))a.setAttribute('download',name);
+  else{a.setAttribute('target','_blank');a.setAttribute('rel','noopener');}
+}
+function linksTo(root,old){return $$('a[href]',root).filter(function(x){return sitePath(x.getAttribute('href'))===old;});}
+$('#docIn').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0],tg=docTarget;docTarget=null;if(!f||!tg)return;
+  var m=f.name.match(DOC_RE);
+  if(!m){toast('Please choose a PDF, Word, Excel or PowerPoint file.',true);return;}
+  if(!f.size){toast('That file is empty. Please check it and try again.',true);return;}
+  if(f.size>DOC_MAX){toast('That file is larger than 25 MB. Please save a smaller copy and try again.',true);return;}
+  var ext=m[0].toLowerCase(),stem=f.name.slice(0,-ext.length).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/\s*\(\d+\)$/,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'document';
+  var name=stem+ext,path='documents/'+stem+'-'+Date.now().toString(36)+ext;
+  docBusy=true;renderProps();toast('Uploading '+f.name+'…',false,60000);
+  new Promise(function(ok,bad){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]);};r.onerror=function(){bad(new Error('the file could not be read'));};r.readAsDataURL(f);})
+  .then(function(b64){return ghPut(path,b64,null,'Add document '+name);})
+  .then(function(){
+    docBusy=false;freshDocs[path]=1;
+    if(S.current!==tg.page||!fdoc||!fdoc.body.contains(tg.a)){renderProps();toast('The page changed while the file was uploading, so the button was not updated. Select the button and attach the document again.',true,9000);return;}
+    var old=sitePath(tg.a.getAttribute('href')),same=old?linksTo(fdoc.body,old).filter(function(x){return x!==tg.a&&!isLocked(x);}):[];
+    change(function(){pointLink(tg.a,path,name);same.forEach(function(x){pointLink(x,path,name);});});
+    renderProps();
+    toast('Document attached'+(same.length?' (and updated on '+same.length+' other link'+(same.length>1?'s':'')+' on this page)':'')+'. Press Publish to put it on the live site.',false,7000);
+    if(old)return updateOtherPages(tg.page,old,path,name);
+  }).catch(function(err){docBusy=false;renderProps();toast('Could not attach the document: '+err.message,true);});
+});
+/* The same form is often linked from two pages. Offer to update the others too. */
+function updateOtherPages(page,old,path,name){
+  var others=S.order.filter(function(p){return p!==page;});
+  return Promise.all(others.map(function(p){return loadPage(S.pages[p].path||p).then(function(pg){
+    var d=new DOMParser().parseFromString('<body>'+pg.workBody+'</body>','text/html');return linksTo(d.body,old).length?pg:null;});}))
+  .then(function(r){
+    var hit=r.filter(Boolean);if(!hit.length)return;
+    if(!confirm('The old document is also linked on: '+hit.map(function(pg){return pg.name||pg.path;}).join(', ')+'.\n\nUse the new document there too?'))return;
+    hit.forEach(function(pg){
+      if(pg.path===S.current){change(function(){linksTo(fdoc.body,old).forEach(function(x){pointLink(x,path,name);});});return;}
+      var d=new DOMParser().parseFromString('<body>'+pg.workBody+'</body>','text/html');
+      linksTo(d.body,old).forEach(function(x){pointLink(x,path,name);});
+      pg.workBody=d.body.innerHTML;pg.dirty=true;
+      store.set(draftKey(pg.path),{sha:pg.sha||null,body:pg.workBody,title:pg.title,desc:pg.desc,ts:Date.now()});
+    });
+    setStatus();toast('Updated on '+(hit.length+1)+' pages. Press Publish to put them on the live site.',false,7000);
+  },function(){toast('Document attached, but the other pages could not be checked for the old one.',true);});
 }
 
 /* ============ images ============ */
