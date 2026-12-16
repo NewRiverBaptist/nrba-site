@@ -300,6 +300,28 @@
       "ends": "2026-12-24",
       "image": "hl-centerview-crosstalk.jpg",
       "imagePos": "top"
+    },
+    {
+      "church": "Salem Baptist",
+      "text": "Ark Encounter & Creation Museum trip: sign up now",
+      "when": "Oct 11–16, 2027 · $750 per person",
+      "link": "ark-trip.html",
+      "ends": "2027-07-11",
+      "image": "ark-trip-1.jpg",
+      "images": [
+        {
+          "src": "ark-trip-1.jpg"
+        },
+        {
+          "src": "ark-trip-2.jpg"
+        },
+        {
+          "src": "ark-trip-3.jpg"
+        },
+        {
+          "src": "ark-trip-4.jpg"
+        }
+      ]
     }
   ],
   "reviewed": [
