@@ -24,12 +24,17 @@ a{color:#0A6A99}a:hover{color:#0F1E33}
 .header-actions{display:flex;gap:12px;align-items:center;flex:0 0 auto}
 .btn-give{background:#DB4430;color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
 .btn-give:hover{color:#fff;background:#C9361F}
+.btn-happen{background:#E8A317;color:#0F1E33;white-space:nowrap}
+.btn-happen:hover{background:#F2B93B;color:#0F1E33}
 .btn-gospel{background:#0F1E33;color:#F2C25E;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
 .btn-gospel:hover{color:#fff;background:#1E3150}
 .btn-menu,.btn-close{display:flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;border:2px solid #0F1E33;background:#fff;color:#0F1E33;font:700 15px 'Instrument Sans',sans-serif;cursor:pointer}
 .btn-close{border-color:#FBF8F3;background:transparent;color:#FBF8F3}
 @media (max-width:520px){.brand img{height:auto;width:100%;max-width:190px}.header-actions{gap:8px}.btn-give{padding:11px 16px}.btn-gospel{padding:11px 14px}.btn-menu{padding:0 14px;height:44px}}
-@media (max-width:660px){.header-inner{flex-wrap:wrap;row-gap:10px;padding-top:12px;padding-bottom:12px}.header-actions{flex:1 1 100%;justify-content:flex-end}.brand{flex:0 1 auto}.brand img{max-width:210px}}
+@media (max-width:820px){.header-inner{flex-wrap:wrap;row-gap:10px;padding-top:12px;padding-bottom:12px}.header-actions{flex:1 1 100%;justify-content:flex-end}.brand{flex:0 1 auto}.brand img{max-width:210px;height:auto}}
+@media (max-width:520px){.header-actions{gap:6px;justify-content:space-between}.header-actions>*{font-size:14px}.btn-give{padding:12px 13px}.btn-gospel{padding:12px 11px}.btn-menu{padding:0 12px;gap:6px}}
+@media (max-width:400px){.header-actions>*{font-size:13.5px}.btn-give{padding:12px 11px}.btn-gospel{padding:12px 9px}.btn-menu{padding:0 11px}.btn-menu svg{display:none}}
+@media (max-width:345px){.header-actions{gap:4px}.header-actions>*{font-size:12.5px}.btn-give,.btn-gospel{padding:12px 8px}.btn-menu{padding:0 9px}}
 .menu-overlay{position:fixed;inset:0;z-index:100;background:#0F1E33;color:#FBF8F3;overflow-y:auto}
 .menu-overlay[hidden]{display:none}
 body.menu-open{overflow:hidden}
