@@ -1515,7 +1515,7 @@ function listBox(title,items,fmtLabel,unit){
   return '<div class="st-box"><h4>'+title+'</h4>'+order.map(function(l){return '<div class="st-row" title="'+esc(l)+'"><i style="width:'+Math.max(3,Math.round(merged[l]/max*100))+'%"></i><span>'+esc(l)+'</span><b>'+fmt(merged[l])+(unit||'')+'</b></div>';}).join('')+'</div>';}
 function statsShell(inner){var c=gaCfg();
   return '<div class="st-head"><h2>Site visits</h2><div class="st-range" id="stRange">'+[7,28,90].map(function(d){return '<button data-d="'+d+'"'+(d===ST.days?' class="on"':'')+'>'+(d===7?'7 days':d===28?'4 weeks':'3 months')+'</button>';}).join('')+'</div>'+
-    (c.prop?'<a class="btn" href="https://analytics.google.com/analytics/web/#/p'+esc(c.prop)+'/reports/intelligenthome" target="_blank" rel="noopener">Full reports ↗</a>':'')+'<button class="btn" data-close>Close</button></div><div id="stBody">'+inner+'</div>';}
+    (c.prop?'<a class="btn" href="https://analytics.google.com/analytics/web/?authuser=nrbaptist3146@gmail.com#/p'+esc(c.prop)+'/reports/intelligenthome" target="_blank" rel="noopener">Full reports ↗</a>':'')+'<button class="btn" data-close>Close</button></div><div id="stBody">'+inner+'</div>';}
 function renderStats(d){
   var t=d.totals||{m:[0,0,0,0]},days=ST.days;
   var byDate={};d.daily.forEach(function(r){byDate[r.d[0]]=r.m[0];});
