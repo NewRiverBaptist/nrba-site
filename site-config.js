@@ -6,6 +6,7 @@
   newsletterUrl: the current newsletter (a PDF uploaded in the editor, or a link).
   trailerInterestUrl: the Block Party Trailer church interest form.
   decisionUrl: the "I prayed to receive Christ" response form on The Gospel page.
+  contactFormUrl: the script that receives the "Send us a message" form on the Contact page.
   giveUrl: the online giving page used by the Give buttons (for example the Block Party Trailer).
   newsletterSignupUrl / rsvpUrl: the Google Forms for newsletter sign-ups and the Christmas dinner RSVP.
   subscriberCountUrl / subscriberSheetUrl: used by the editor's "New subscriber!" tab.
@@ -30,6 +31,7 @@ window.NRBA_CONFIG = {
   "connectUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd0V-lWsHOqtrsYH-nD8bdivmjCxLchxgRuqfBrAiA-RuZdYw/viewform",
   "connectSheetUrl": "https://docs.google.com/spreadsheets/d/1mUsQQJ8XDNb7QJmPlkMgb2zx2ZeC4bZ5APTLPS86zm0/edit",
   "happeningFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf6p9FPT-hmvgo3yZosyd6zilsplycwMu-aGlfj6C-3BBnEYQ/viewform",
+  "contactFormUrl": "https://script.google.com/macros/s/AKfycbzqaXYhjIMT3NdDznpWuPs5ToXDlPyCq9Ozt7XCt5C69nZR0tHAlc6cjkW8gA7K6537/exec",
   "gaMeasurementId": "G-CBJZZF0NW8",
   "gaPropertyId": "568893414",
   "gaClientId": "476422204835-41569cqb4hfrjdiq6q8ausqa7gvqtr55.apps.googleusercontent.com",
