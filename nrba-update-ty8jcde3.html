@@ -28,6 +28,8 @@ button{cursor:pointer}
 .hap-item{border:1px solid #E5E7EB;border-radius:14px;padding:14px;margin:0 0 12px}.hap-item h4{margin:0 0 4px;font-size:16px}.hap-item p{margin:0 0 6px;font-size:14px;color:#4A5568}.hap-item .row{gap:8px;margin-top:8px}.hap-item input{width:100%;margin:4px 0}
 .tb-btn.subtab b{background:#fff;color:#C9361F;border-radius:999px;padding:1px 8px;font-size:12px}
 .modal.jobs{width:min(720px,100%)}.job-row{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}.job-row>div:first-child{flex:1;min-width:0}.job-row b{display:block;font-size:15px}.job-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.job-grid .wide{grid-column:1/-1}.job-grid input[type=date]{width:100%;padding:9px 11px;border:1px solid #CFC6B5;border-radius:10px;background:#fff}
+.hp-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 10px}.hp-pic{border:1px solid var(--line);border-radius:12px;padding:8px}.hp-pic img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:8px;background:#F2ECE1}.hp-pic select{width:100%;margin:6px 0;padding:5px;font-size:13px}.hp-pic .row{gap:4px;flex-wrap:nowrap}.hp-pic .btn{flex:1;padding:5px 4px;font-size:13px}.job-row>img+div{flex:1;min-width:0}.job-row img{width:72px;height:44px;object-fit:cover;border-radius:8px;flex:none;background:#F2ECE1}
+@media (min-width:1300px) and (max-width:1560px){.topbar{gap:6px}.topbar .tb-btn,.topbar .seg button{padding-left:8px;padding-right:8px;font-size:13px}.topbar .tb-select{min-width:0;width:165px}}
 .modal.back{width:min(760px,100%)}.gb-row{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 8px}.gb-row>div{flex:1;min-width:0}.gb-row b{display:block;font-size:15px}.gb-row.now{background:#E9F4EC;border-color:#B9DCC2}.gb-row .btn{flex:none}.gb-warn{background:#FBE3DF;border:1px solid #EBC0B8;border-radius:12px;padding:14px 16px;margin:0 0 14px;line-height:1.5}.gb-cols ul{margin:4px 0 14px;max-height:170px;overflow:auto}.gb-frame{width:100%;height:46vh;border:1px solid var(--line);border-radius:10px;background:#fff}
 @keyframes nrbaPulse{50%{box-shadow:0 0 0 6px rgba(219,68,48,.35)}}
 .tb-btn.publish{background:#DB4430;border-color:#DB4430;font-weight:700}
@@ -150,6 +152,7 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
     <div class="seg" role="group" aria-label="Preview size"><button id="deskBtn" class="on">Computer</button><button id="phoneBtn">Phone</button></div>
     <button class="tb-btn" id="backBtn" title="Go back to an earlier version of the website">Go back</button>
     <button class="tb-btn" id="jobsBtn" title="Add, change or remove job board listings">Job board</button>
+    <button class="tb-btn" id="hapsBtn" title="Add, change or remove church happenings and their pictures">Happenings</button>
     <button class="tb-btn" id="statsBtn" title="See how many people are visiting the website">Site visits</button>
     <button class="tb-btn" id="liveBtn" title="Open the live website in a new tab">View site ↗</button>
     <button class="tb-btn publish" id="publishBtn">Publish</button>
@@ -258,6 +261,7 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
 <div class="overlay" id="modal" hidden><div class="modal" id="modalBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 <input type="file" id="fileIn" accept="image/*" hidden>
+<input type="file" id="hapFiles" accept="image/*" multiple hidden>
 <input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden>
 <input type="file" id="docIn" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" hidden>
 
@@ -420,14 +424,14 @@ function selectable(el){
   if(!el||el.nodeType!==1)return null;
   if(el===fdoc.body||el===fdoc.documentElement)return null;
   if(el.closest('[data-ed-ui]'))return null;
-  var ev=el.closest('[data-events],[data-spotlights],[data-ticker],[data-jobs]');if(ev)return ev;
+  var ev=el.closest('[data-events],[data-spotlights],[data-ticker],[data-jobs],[data-happenings]');if(ev)return ev;
   var emb=el.closest('[data-embed]');if(emb)return emb;
   if(el.tagName==='svg'||el.closest('svg')){var s=el.closest('svg');return s.parentElement;}
   return el;
 }
 function isTextEditable(el){
   if(!el||!TEXT_TAGS[el.tagName])return false;
-  if(el.closest('[data-events],[data-spotlights],[data-ticker],[data-jobs]')||el.closest('[data-embed]'))return false;
+  if(el.closest('[data-events],[data-spotlights],[data-ticker],[data-jobs],[data-happenings]')||el.closest('[data-embed]'))return false;
   var bad=el.querySelector('img,svg,iframe,div,section,article,table,form,input,video,h1,h2,h3,h4,h5,h6,p');
   if(bad)return false;
   return (el.textContent||'').trim().length>0||el.tagName==='LI';
@@ -490,7 +494,7 @@ function friendly(el){
   if(!el)return '';
   if(el.hasAttribute('data-events'))return 'Live events list';
   if(el.hasAttribute('data-spotlights'))return 'Church spotlights';
-  if(el.hasAttribute('data-ticker'))return 'Church happenings ticker (updates automatically)';if(el.hasAttribute('data-jobs'))return 'Job listings (use the Job board button)';
+  if(el.hasAttribute('data-ticker'))return 'Church happenings ticker (updates automatically)';if(el.hasAttribute('data-jobs'))return 'Job listings (use the Job board button)';if(el.hasAttribute('data-happenings'))return 'Church happenings (use the Happenings button)';
   var em=el.getAttribute('data-embed');if(em==='video')return 'YouTube video';if(em==='map')return 'Map';
   if(el.hasAttribute('data-ed-spacer'))return 'Space';
   if(el.querySelector&&el.querySelector(':scope > iframe'))return 'Embedded window';
@@ -530,7 +534,7 @@ function pageRoot(d){d=d||fdoc;var f=d.querySelector('footer')||d.querySelector(
 function bodyLevel(el){var b=pageRoot();while(el&&el.parentElement!==b){if(el===fdoc.body||!el.parentElement)return null;el=el.parentElement;}return el;}
 function isContainer(el){
   if(!el||el.nodeType!==1||isLocked(el))return false;
-  if(el.closest('[data-events],[data-spotlights],[data-ticker],[data-jobs]')||el.closest('[data-embed]'))return false;
+  if(el.closest('[data-events],[data-spotlights],[data-ticker],[data-jobs],[data-happenings]')||el.closest('[data-embed]'))return false;
   if(!/^(DIV|SECTION|ARTICLE|ASIDE|MAIN|FORM|HEADER|NAV|FIGURE)$/.test(el.tagName))return false;
   if(el.hasAttribute('data-ed-spacer')||el.hasAttribute('data-ed-ui'))return false;
   var cs=frame.contentWindow.getComputedStyle(el);
@@ -761,6 +765,10 @@ function renderProps(){
   else if(el.hasAttribute('data-jobs')){
     pp.insertAdjacentHTML('beforeend','<p class="hint">To add, change or remove a job, press the <b>Job board</b> button at the top.</p>');
   }
+  else if(el.hasAttribute('data-happenings')){
+    pp.insertAdjacentHTML('beforeend','<p class="hint">These cards fill in by themselves on the live site, so the ones you see here may be older. To add, change or remove one, or to give it pictures, open the Happenings window.</p><button class="btn primary full" id="pHaps">Edit happenings…</button>');
+    $('#pHaps').addEventListener('click',openHaps);
+  }
   else if(el.hasAttribute('data-ticker')){
     pp.insertAdjacentHTML('beforeend','<p class="hint">The scrolling church happenings fill in by themselves on the live site from happenings.json, and each item disappears after its date. It is refreshed with the church happenings check every two weeks.</p>');
   }
@@ -801,7 +809,7 @@ function renderProps(){
     $$('[data-al]',pp).forEach(function(b){b.addEventListener('click',function(){change(function(){el.style.textAlign=b.getAttribute('data-al');});});});
     addColor(pp,'Text color',el.style.color||frame.contentWindow.getComputedStyle(el).color,function(c){el.style.color=c;});
   }
-  if(/^(SECTION|ARTICLE|ASIDE|DIV|BLOCKQUOTE)$/.test(t)&&!el.hasAttribute('data-ed-spacer')&&!el.hasAttribute('data-events')&&!el.hasAttribute('data-spotlights')&&!el.hasAttribute('data-ticker')&&!el.hasAttribute('data-jobs')&&!el.hasAttribute('data-embed')){
+  if(/^(SECTION|ARTICLE|ASIDE|DIV|BLOCKQUOTE)$/.test(t)&&!el.hasAttribute('data-ed-spacer')&&!el.hasAttribute('data-events')&&!el.hasAttribute('data-spotlights')&&!el.hasAttribute('data-ticker')&&!el.hasAttribute('data-jobs')&&!el.hasAttribute('data-happenings')&&!el.hasAttribute('data-embed')){
     addColor(pp,'Background color',el.style.background||el.style.backgroundColor||frame.contentWindow.getComputedStyle(el).backgroundColor,function(c){el.style.background=c||'';},true);
     if(t==='SECTION'||el.parentElement===pageRoot())pp.insertAdjacentHTML('beforeend','<p class="hint">Tip: if text is hard to read on a dark background, click the text and change its color.</p>');
   }
@@ -894,13 +902,13 @@ function updateOtherPages(page,old,path,name){
 var pickCb=null;
 function pickImage(cb){pickCb=cb;$('#fileIn').value='';$('#fileIn').click();}
 $('#fileIn').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f||!pickCb)return;var cb=pickCb;pickCb=null;prepImage(f).then(cb).catch(function(err){toast('Could not use that picture: '+err.message,true);});});
-function prepImage(file){
+function prepImage(file,small){
   return new Promise(function(res,rej){
     if(!/^image\//.test(file.type))return rej(new Error('please choose a picture file'));
     var url=URL.createObjectURL(file),img=new Image();
     img.onload=function(){
-      var max=1800,w=img.naturalWidth,h=img.naturalHeight,sc=Math.min(1,max/Math.max(w,h));
-      var keepPng=file.type==='image/png'&&file.size<900000;
+      var max=small||1800,w=img.naturalWidth,h=img.naturalHeight,sc=Math.min(1,max/Math.max(w,h));
+      var keepPng=!small&&file.type==='image/png'&&file.size<900000;
       var c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);var x=c.getContext('2d');
       if(!keepPng){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);}
       x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
@@ -1095,7 +1103,7 @@ function gbDate(d){d=new Date(d);return d.toLocaleDateString([],{weekday:'short'
 function gbLoose(m){return /^(Add document|Add event picture|Upload newsletter) /.test(m);} /* files sent up before the publish that uses them */
 function gbGroup(commits){
   var out=[],g=null;
-  commits.forEach(function(c){var full=c.commit.message,m=full.split('\n')[0],id=(full.match(/\nBuild: (\w+)\s*$/)||[])[1]||'',t=Date.parse(c.commit.committer.date),pub=/^(Update|Add picture) /.test(m)&&!/ job: /.test(m);
+  commits.forEach(function(c){var full=c.commit.message,m=full.split('\n')[0],id=(full.match(/\nBuild: (\w+)\s*$/)||[])[1]||'',t=Date.parse(c.commit.committer.date),pub=/^(Update|Add picture) /.test(m)&&!/ (job|happening): /.test(m);
     var loose=gbLoose(m),same=g&&(loose||(id||g.id?id===g.id:(pub&&g.pub&&g.oldest-t<=30000)));
     if(g&&same){if(!loose)g.oldest=t;g.msgs.push(m);return;}
     g={sha:c.sha,tree:c.commit.tree.sha,date:c.commit.committer.date,oldest:t,id:id,pub:pub,msgs:[m],who:(c.commit.author||{}).name||''};out.push(g);});
@@ -1230,6 +1238,93 @@ function editJob(j,jobs){
 }
 $('#jobsBtn').addEventListener('click',openJobs);
 
+/* ============ church happenings window (the "ticker" list in happenings.json) ============ */
+var HAP_MAX=8,HAP_POS=[['center','Middle'],['top','Top'],['bottom','Bottom'],['fit','Whole picture']],hapThumbs={};
+function hapKey(h){return JSON.stringify([h.church,h.text,h.when,h.link,h.ends]);}
+function hapPics(h){
+  var l=(Array.isArray(h.images)?h.images:[]).map(function(p){return typeof p==='string'?{src:p}:p||{};}).filter(function(p){return p.src;});
+  if(!l.length&&h.image)l=[{src:h.image,pos:h.imagePos}];
+  return l.map(function(p){return {src:p.src,pos:p.pos||'center'};});
+}
+function hapSetPics(h,l){
+  delete h.image;delete h.imagePos;delete h.images;if(!l.length)return;
+  h.image=l[0].src;if(l[0].pos!=='center')h.imagePos=l[0].pos;
+  if(l.length>1)h.images=l.map(function(p){return p.pos==='center'?{src:p.src}:{src:p.src,pos:p.pos};});
+}
+function hapSrc(p){return p.info?p.info.dataUrl:hapThumbs[p.src]||p.src;}
+/* Saves the list and any new pictures together, as one update on top of the newest version. */
+function changeHaps(fn,note,pics){
+  var ups=(pics||[]).filter(function(p){return p.info;}),tries=0;
+  function sendPics(i){if(i>=ups.length)return Promise.resolve();if(ups[i].blob)return sendPics(i+1);
+    return gh('POST','/git/blobs',{content:ups[i].info.b64,encoding:'base64'}).then(function(r){ups[i].blob=r.sha;return sendPics(i+1);});}
+  function save(){
+    var head,base,list;tries++;
+    return gh('GET','/git/ref/heads/'+auth.branch+'?t='+Date.now()).then(function(r){head=r.object.sha;return gh('GET','/git/commits/'+head);}).then(function(c){base=c.tree.sha;
+      return gh('GET','/contents/happenings.json?ref='+head);}).then(function(r){
+      var d=JSON.parse(b64decodeText(r.content));list=d.ticker=d.ticker||[];fn(list);
+      list.sort(function(a,b){return (a.ends||'9999').localeCompare(b.ends||'9999');});
+      return gh('POST','/git/trees',{base_tree:base,tree:[{path:'happenings.json',mode:'100644',type:'blob',content:JSON.stringify(d,null,2)+'\n'}].concat(ups.map(function(p){return {path:p.src,mode:'100644',type:'blob',sha:p.blob};}))});
+    }).then(function(t){return gh('POST','/git/commits',{message:note,tree:t.sha,parents:[head]});})
+    .then(function(c){return gh('PATCH','/git/refs/heads/'+auth.branch,{sha:c.sha,force:false}).catch(function(e){if((e.status===422||e.status===409)&&tries<3)return save();throw e;});})
+    .then(function(r){return Array.isArray(r)?r:list;});
+  }
+  return sendPics(0).then(save).then(function(l){ups.forEach(function(p){hapThumbs[p.src]=p.info.dataUrl;delete S.pendingImages[p.info.name];delete p.info;});return l;});
+}
+function hapModal(h){modal(h);$('#modalBody').classList.add('jobs');$('#modalBody').scrollTop=0;}
+function openHaps(){hapModal('<h2>Church happenings</h2><p>Loading…</p>');loadHappeningsFile().then(function(f){showHaps(f.data.ticker||[]);}).catch(function(e){closeModal();toast('Could not open the happenings: '+e.message,true);});}
+function showHaps(list,msg){
+  var now=jobToday(),l=list.slice().sort(function(a,b){var x=a.ends&&a.ends<now?1:0,y=b.ends&&b.ends<now?1:0;return x-y||(a.church||'').localeCompare(b.church||'')||(a.ends||'9999').localeCompare(b.ends||'9999');});
+  hapModal('<h2>Church happenings</h2><p>These are the cards on the Church Happenings page. They also scroll across Around the Association. Changes here go live in a minute or two. You don’t need to press Publish.</p>'+(msg?'<div class="banner">'+esc(msg)+'</div>':'')+
+    '<div class="row" style="justify-content:space-between;margin:0 0 12px"><button class="btn primary" id="hpAdd">+ Add a happening</button><button class="btn" data-close>Close</button></div>'+
+    (l.length?l.map(function(h,i){var p=hapPics(h),old=h.ends&&h.ends<now;return '<div class="job-row" data-i="'+i+'">'+(p.length?'<img src="'+esc(hapSrc(p[0]))+'" alt="">':'')+'<div><b>'+esc(h.text)+'</b><span class="small">'+esc(h.church)+(h.when?' · '+esc(h.when):'')+' · '+(p.length?p.length+' picture'+(p.length>1?'s':''):'No picture')+(old?' · Past, not showing':'')+'</span></div><button class="btn" data-h="edit">Edit</button><button class="btn danger" data-h="del">Delete</button></div>';}).join(''):'<p>No happenings are listed right now.</p>'));
+  $('#hpAdd').addEventListener('click',function(){editHap(null,list);});
+  $$('.job-row',$('#modalBody')).forEach(function(r){var h=l[+r.getAttribute('data-i')];
+    $('[data-h=edit]',r).addEventListener('click',function(){editHap(h,list);});
+    $('[data-h=del]',r).addEventListener('click',function(){
+      if(!confirm('Delete “'+h.text+'” at '+h.church+'?'))return;
+      $$('button',$('#modalBody')).forEach(function(x){x.disabled=true;});var k=hapKey(h);
+      changeHaps(function(a){for(var i=0;i<a.length;i++)if(hapKey(a[i])===k){a.splice(i,1);return;}},'Delete happening: '+h.text+' – '+h.church)
+        .then(function(a){showHaps(a,'Deleted.');}).catch(function(e){showHaps(list);toast('Could not save: '+e.message,true);});
+    });});
+}
+function editHap(h,list){
+  var v=h||{},pics=hapPics(v),busy=0;
+  function f(id,label,val,type,ph,wide){return '<div class="field'+(wide?' wide':'')+'"><label for="hp_'+id+'">'+label+'</label><input type="'+type+'" id="hp_'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'"></div>';}
+  hapModal('<h2>'+(h?'Edit happening':'Add a happening')+'</h2><div class="job-grid">'+f('church','Church *',v.church,'text','e.g. Enon Chapel Baptist')+f('ends','Take it down after *',v.ends,'date')+
+    f('text','What is happening *',v.text,'text','e.g. Christmas cantata',1)+f('when','When',v.when,'text','e.g. Sun, Dec 20, 6 PM')+f('link','Link for details',v.link,'text','https://…')+'</div>'+
+    '<div class="field"><label>Pictures</label><p class="small" style="margin:2px 0 0">Add up to '+HAP_MAX+'. With two or more, visitors can slide through them. The first one shows first. The menu under each picture picks which part shows when it is cropped.</p><div class="hp-pics" id="hpPics"></div><button class="btn" id="hpPick">+ Add pictures</button></div>'+
+    '<p class="small" id="hpMsg" role="alert" style="color:#C9361F"></p><div class="row"><button class="btn primary" id="hpSave">'+(h?'Save changes':'Post this happening')+'</button><button class="btn" id="hpBack">Cancel</button></div>');
+  function draw(){
+    $('#hpPics').innerHTML=pics.map(function(p,i){var known=HAP_POS.some(function(o){return o[0]===p.pos;});
+      return '<div class="hp-pic" data-i="'+i+'"><img src="'+esc(hapSrc(p))+'" alt="Picture '+(i+1)+'" style="'+(p.pos==='fit'?'object-fit:contain':'object-position:center '+esc(p.pos))+'"><select aria-label="How to show picture '+(i+1)+'">'+(known?'':'<option value="'+esc(p.pos)+'" selected>Keep as it is</option>')+HAP_POS.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===p.pos?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select><div class="row"><button class="btn" data-m="-1" aria-label="Move picture '+(i+1)+' earlier"'+(i?'':' disabled')+'>←</button><button class="btn" data-m="1" aria-label="Move picture '+(i+1)+' later"'+(i<pics.length-1?'':' disabled')+'>→</button><button class="btn danger" data-m="0" aria-label="Remove picture '+(i+1)+'">Remove</button></div></div>';}).join('');
+    $('#hpPick').disabled=pics.length>=HAP_MAX;
+    $$('.hp-pic',$('#hpPics')).forEach(function(b){var i=+b.getAttribute('data-i');
+      $('select',b).addEventListener('change',function(e){pics[i].pos=e.target.value;draw();});
+      $$('[data-m]',b).forEach(function(x){x.addEventListener('click',function(){var m=+x.getAttribute('data-m'),p=pics.splice(i,1)[0];if(m)pics.splice(i+m,0,p);else if(p.info)delete S.pendingImages[p.info.name];draw();});});});
+  }
+  draw();
+  $('#hpBack').addEventListener('click',function(){showHaps(list);});
+  $('#hpPick').addEventListener('click',function(){var inp=$('#hapFiles');inp.value='';inp.onchange=function(){
+    var all=[].slice.call(inp.files||[]),take=all.slice(0,HAP_MAX-pics.length),bad=[],box=$('#hpPics');busy++;$('#hpMsg').textContent=take.length?'Getting the pictures ready…':'';$('#hpSave').disabled=true;
+    take.reduce(function(p,file){return p.then(function(){return prepImage(file,1200).then(function(info){pics.push({src:'uploads/'+info.name,pos:'center',info:info});},function(){bad.push(file.name);});});},Promise.resolve()).then(function(){
+      busy--;if(!document.body.contains(box)||box!==$('#hpPics'))return;draw();$('#hpSave').disabled=busy>0;
+      $('#hpMsg').textContent=bad.length?'Could not use '+bad.join(', ')+'. Please choose JPG or PNG pictures.':all.length>take.length?'Only '+HAP_MAX+' pictures fit on a card, so the rest were left out.':'';});};inp.click();});
+  $('#hpSave').addEventListener('click',function(){
+    var n={};['church','text','when','link','ends'].forEach(function(k){n[k]=$('#hp_'+k).value.trim();});
+    var bad=!n.church||!n.text?'Please fill in the church and what is happening.':!n.ends?'Please choose the date to take it down after. The last day of the event works well.':
+      n.link&&!/^https?:\/\/\S+$/i.test(n.link)&&!/^[\w-]+\.html(#[\w-]*)?$/.test(n.link)?'The link needs to start with https://':'';
+    if(bad){$('#hpMsg').textContent=bad;return;}
+    $$('button,input,select',$('#modalBody')).forEach(function(x){x.disabled=true;});$('#hpMsg').textContent='Saving…';
+    var k=h&&hapKey(h);
+    changeHaps(function(a){var it;
+      if(h){it=a.filter(function(x){return hapKey(x)===k;})[0];if(!it)throw new Error('someone else changed or deleted this happening. Close this window and open it again.');}else{it={};a.push(it);}
+      Object.assign(it,n);hapSetPics(it,pics);
+    },(h?'Update':'Add')+' happening: '+n.text+' – '+n.church,pics).then(function(a){showHaps(a,(h?'Changes saved.':'Posted.')+' It will show on the site in a minute or two.'+(n.ends<jobToday()?' Its date has already passed, so it won’t show.':''));})
+    .catch(function(e){if(!$('#hpMsg'))return;$$('button,input,select',$('#modalBody')).forEach(function(x){x.disabled=false;});draw();$('#hpMsg').textContent='Could not save: '+e.message;});
+  });
+}
+$('#hapsBtn').addEventListener('click',openHaps);
+
 $('#signOutBtn').addEventListener('click',function(){if(anyDirty()&&!confirm('You have unpublished changes. Sign out anyway? (Your page changes stay saved on this computer.)'))return;store.del('nrba-editor-auth');location.reload();});
 
 /* ============ new page ============ */
@@ -1290,13 +1385,13 @@ function serializePage(pg,bodyHtml){
   return {html:'<!doctype html>\n'+out.documentElement.outerHTML+'\n',uploads:uploads};
 }
 /* ---- what changed, in plain words ---- */
-var UNIT_STOP='[data-events],[data-spotlights],[data-ticker],[data-jobs],[data-embed],[data-ed-spacer]';
+var UNIT_STOP='[data-events],[data-spotlights],[data-ticker],[data-jobs],[data-happenings],[data-embed],[data-ed-spacer]';
 function squash(t){return String(t||'').replace(/\s+/g,' ').trim();}
 function short(t,n){t=squash(t);n=n||160;return t.length>n?t.slice(0,n-1)+'…':t;}
 function kindOf(el){
   var t=el.tagName;
   if(el.hasAttribute('data-ed-spacer'))return 'Space';if(el.hasAttribute('data-events'))return 'Live events list';
-  if(el.hasAttribute('data-spotlights'))return 'Church spotlights';if(el.hasAttribute('data-ticker'))return 'Happenings ticker';if(el.hasAttribute('data-jobs'))return 'Job listings';
+  if(el.hasAttribute('data-spotlights'))return 'Church spotlights';if(el.hasAttribute('data-ticker'))return 'Happenings ticker';if(el.hasAttribute('data-jobs'))return 'Job listings';if(el.hasAttribute('data-happenings'))return 'Church happenings list';
   if(el.getAttribute('data-embed')==='video')return 'YouTube video';if(el.getAttribute('data-embed')==='map')return 'Map';
   if(t==='A')return isButtonish(el)?'Button':'Link';if(t==='BUTTON')return 'Button';if(t==='IMG')return 'Picture';if(t==='IFRAME')return 'Embedded window';
   if(/^H[1-6]$/.test(t))return 'Heading';if(t==='P')return 'Paragraph';if(t==='LI')return 'List item';if(t==='BLOCKQUOTE')return 'Quote';if(t==='HR')return 'Divider line';

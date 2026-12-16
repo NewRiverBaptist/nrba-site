@@ -58,7 +58,7 @@
       "link": "mission-partnerships.html"
     }
   ],
-  "ticker_note": "Scrolling \"Church happenings\" ticker on Around the Association. Each item shows until its \"ends\" date (YYYY-MM-DD). Keep text short. Updated with the church happenings check every two weeks.",
+  "ticker_note": "Scrolling \"Church happenings\" ticker on Around the Association. Each item shows until its \"ends\" date (YYYY-MM-DD). Keep text short. An item can have one picture (image, imagePos) or several that slide (images: a list of {src, pos}); keep both when refreshing, along with items added in the editor. Updated with the church happenings check every two weeks.",
   "ticker": [
     {
       "church": "Blue Creek Baptist",
