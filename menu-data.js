@@ -16,7 +16,8 @@ window.NRBA_MENU = [
     { "title": "Helping New Churches Start", "link": "church-planting.html", "description": "Hope Church, Eastview Baptist and Pillar Havelock: new churches we helped start." },
     { "title": "Block Party Trailer", "link": "resources.html#block-party-trailer", "description": "Help build it, and borrow it for your church’s next outreach." } ] },
   { "title": "Around the Association", "link": "around-the-association.html", "description": "Stories, ministries and good news from our churches.", "color": "#FBF8F3", "subs": [
-    { "title": "Church Happenings", "link": "happenings.html", "description": "Special events at churches across the association." } ] },
+    { "title": "Church Happenings", "link": "happenings.html", "description": "Special events at churches across the association." },
+    { "title": "Job Board", "link": "jobs.html", "description": "Pastor, ministry staff and other job openings at our churches." } ] },
   { "title": "Events & News", "link": "events.html", "description": "Gatherings, trainings, mission trips and the latest updates.", "color": "#DB4430", "subs": [
     { "title": "Calendar", "link": "calendar.html", "description": "Every association date on our shared Google Calendar." },
     { "title": "Current Newsletter", "link": "go.html?to=newsletter", "description": "Read or download the latest association newsletter." } ] },

@@ -87,3 +87,19 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 .tk-actions a{padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
 .tk-actions .tk-all{background:#0F1E33;color:#FFFFFF}
 .tk-actions .tk-submit{border:2px solid #0F1E33;color:#0F1E33;padding:8px 18px}
+
+/* ---- Job board ---- */
+.jb-list{display:flex;flex-direction:column;gap:20px}
+.jb-card{display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:24px;background:#FFFFFF;border:1px solid #ECE5D8;scroll-margin-top:24px}
+.jb-card h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;line-height:1.1;font-weight:800;color:#0F1E33}
+.jb-church{margin:0;font-size:15px;font-weight:700;color:#0A6A99}.is-other .jb-church{color:#23753A}
+.jb-facts{margin:0;display:flex;flex-wrap:wrap;gap:12px 36px}.jb-facts dt{font-size:13px;font-weight:700;color:#5A6678}.jb-facts dd{margin:2px 0 0;font-size:16px;font-weight:600;color:#0F1E33}
+.jb-text,.jb-how p,.jb-more li{margin:0;font-size:17px;line-height:1.6;color:#33435A;max-width:820px}
+.jb-card details{border-top:1px solid #ECE5D8;border-bottom:1px solid #ECE5D8;padding:14px 0}.jb-card summary{cursor:pointer;font-weight:700;font-size:16px;color:#0F1E33}
+.jb-more{padding-top:6px}.jb-more ul{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.jb-card h4{margin:14px 0 0;font-size:16px;font-weight:700;color:#0F1E33}.jb-how h4{margin:0 0 4px}.jb-how .jb-contact{margin-top:6px;font-weight:700}
+.jb-actions{display:flex;flex-wrap:wrap;gap:12px}.jb-actions:empty{display:none}
+.jb-btn{display:inline-block;border:2px solid #0F1E33;background:#0F1E33;color:#FFFFFF;padding:13px 24px;border-radius:999px;font:700 16px 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer}.jb-btn:hover{background:#1E3150;color:#FFFFFF}.jb-btn:disabled{opacity:.5;cursor:default}
+.jb-btn.alt{background:transparent;color:#0F1E33}.jb-btn.alt:hover{background:#F2ECE1}
+.jb-empty{margin:0;font-size:17px;color:#4A5568}
+@media (max-width:640px){.jb-card{padding:24px 20px}}
