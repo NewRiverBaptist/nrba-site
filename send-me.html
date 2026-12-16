@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send Me! Mission Trip Funding Application | New River Baptist Association</title>
+<meta name="description" content="Apply online for NRBA’s Send Me! mission trip funding. Fill it out right on your phone. Applications are due 30 days before the trip.">
+<link rel="canonical" href="https://www.newriverbaptist.com/send-me.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="New River Baptist Association">
+<meta property="og:title" content="Send Me! Mission Trip Funding Application">
+<meta property="og:description" content="Apply online for NRBA’s Send Me! mission trip funding. Fill it out right on your phone. Applications are due 30 days before the trip.">
+<meta property="og:url" content="https://www.newriverbaptist.com/send-me.html">
+<meta property="og:image" content="https://www.newriverbaptist.com/send-me-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A New River mission team beside the words Send Me! mission trip funding">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Send Me! Mission Trip Funding Application">
+<meta name="twitter:description" content="Apply online for NRBA’s Send Me! mission trip funding. Fill it out right on your phone. Applications are due 30 days before the trip.">
+<meta name="twitter:image" content="https://www.newriverbaptist.com/send-me-share.jpg">
+<meta name="theme-color" content="#0F1E33">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.sm-wrap{max-width:1180px;margin:0 auto;padding:40px 32px 96px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.sm-form,.sm-done{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:26px;padding:32px;border-radius:28px;background:#FFFFFF;border:1px solid #ECE5D8;position:relative}
+.sm-done{gap:16px;overflow-wrap:anywhere;font-size:18px;line-height:1.6;color:#33435A}.sm-done p,.sm-done ul{margin:0}.sm-done ul{padding-left:22px}.sm-done:focus{outline:none}.sm-done{scroll-margin-top:100px}
+.sm-form[hidden],.sm-done[hidden],.sm-warn[hidden],.sm-f[hidden],.sm-side[hidden]{display:none}
+.sm-form fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.sm-form fieldset+fieldset{border-top:1px solid #ECE5D8;padding-top:26px}
+.sm-form legend,.sm-done h2{float:left;width:100%;margin:0 0 2px;padding:0;font-family:'Bricolage Grotesque',sans-serif;font-size:26px;line-height:1.15;font-weight:700;color:#0F1E33;grid-column:1/-1}
+.sm-done h2{font-size:34px}
+.sm-f{display:flex;flex-direction:column;gap:6px;min-width:0}.sm-wide{grid-column:1/-1}
+.sm-f>label,.sm-q{font-size:15px;font-weight:700;margin:0}.sm-hint{margin:0;font-size:14px;line-height:1.45;color:#4A5568;font-weight:400}
+.sm-f input,.sm-f textarea{width:100%;min-width:0;height:54px;padding:0 16px;border-radius:14px;border:1px solid #A89F90;background:#FFFFFF;color:#0F1E33;font:500 17px 'Instrument Sans',sans-serif;-webkit-appearance:none;appearance:none}
+.sm-f textarea{height:auto;padding:14px 16px;line-height:1.5;resize:vertical}
+.sm-f input:focus,.sm-f textarea:focus{outline:3px solid #E8A317;outline-offset:1px}
+.sm-pick{display:flex;flex-wrap:wrap;gap:10px}
+.sm-pick label,.sm-agree{display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 18px;border-radius:14px;border:1px solid #A89F90;font-size:17px;font-weight:600;cursor:pointer}
+.sm-f .sm-pick input,.sm-agree input{padding:0;border-radius:0;-webkit-appearance:auto;appearance:auto;width:22px;height:22px;margin:0;flex:none;accent-color:#0A6A99}
+.sm-pick label:has(input:checked),.sm-agree:has(input:checked){border-color:#0A6A99;background:#E3F1FA}
+.sm-agree{align-items:flex-start;font-weight:500;line-height:1.5;padding:16px 18px}
+.sm-warn{margin:0;padding:14px 16px;border-radius:14px;background:#FBEFD3;color:#6B4700;font-size:15px;line-height:1.5;font-weight:600;grid-column:1/-1}
+.sm-send{align-self:flex-start;background:#C9361F;color:#FFFFFF;border:0;padding:18px 34px;border-radius:999px;font:700 18px 'Instrument Sans',sans-serif;cursor:pointer}.sm-send:disabled{opacity:.6;cursor:default}
+#sm-msg{margin:0;font-size:16px;line-height:1.5;font-weight:600;color:#B42B17}#sm-msg:empty{display:none}
+.sm-side{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:28px;background:#F2ECE1}
+.sm-side h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;line-height:1.15}.sm-side ul{margin:0;padding-left:20px;font-size:16px;line-height:1.55;color:#33435A;display:grid;gap:8px}.sm-side p{margin:0;font-size:16px;line-height:1.55;color:#33435A}.sm-side a{font-weight:700}
+@media (max-width:600px){.sm-wrap{padding:24px 16px 64px}.sm-form,.sm-done,.sm-side{padding:24px 20px;border-radius:22px}.sm-send{align-self:stretch}}
+</style>
+
+</head>
+<body>
+
+
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #0F1E33; background: #FBF8F3; min-width: 320px">
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="topbar-contact"><a href="tel:9103473146">910-347-3146</a><a href="mailto:ministryassistant@newriverbaptist.com">ministryassistant@newriverbaptist.com</a></div>
+    <nav class="stripes" aria-label="Ministry areas"><a href="pastoring-together.html" data-label="Pastoring Together" aria-label="Pastoring Together" style="background:#1E8BC8"></a><a href="church-health.html" data-label="Church Health" aria-label="Church Health" style="background:#2E9A4E"></a><a href="mission-partnerships.html" data-label="Mission Partnerships" aria-label="Mission Partnerships" style="background:#E8A317"></a><a href="events.html" data-label="Events &amp; News" aria-label="Events and News" style="background:#DB4430"></a></nav>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand" aria-label="New River Baptist Association home"><img src="logo.png" alt="New River Baptist Association — Connecting Churches, Changing the World"></a>
+    <div class="header-actions">
+      <a href="gospel.html" class="btn-gospel">The Gospel</a>
+      <a href="index.html#give" class="btn-give">Give</a>
+      <button type="button" class="btn-menu" id="menu-open" aria-expanded="false" aria-controls="site-menu">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+<div class="menu-overlay" id="site-menu" hidden>
+  <div class="wrap menu-inner">
+    <div class="menu-top">
+      <img src="logo-white.png" alt="New River Baptist Association">
+      <button type="button" class="btn-close" id="menu-close">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        Close
+      </button>
+    </div>
+    <nav class="menu-grid" aria-label="Main menu"></nav>
+  </div>
+</div>
+<section style="background: #0F1E33; color: #FFFFFF">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 56px 32px; display: flex; flex-direction: column; gap: 14px">
+    <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #F2C25E">Send Me! · Mission Partnerships</p>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(38px, 5vw, 66px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Apply for mission trip funding</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #C7D0DC; max-width: 640px">Tell us about your trip and how we can help send you. You can fill this out right on your phone.</p>
+  </div>
+</section>
+<section style="background: #FBF8F3"><div class="sm-wrap">
+  <form id="sm-form" class="sm-form">
+    <noscript><p class="sm-warn">This form needs JavaScript. You can download the Word or PDF application on this page instead.</p></noscript>
+    <fieldset><legend>Who is applying</legend>
+      <div class="sm-f sm-wide"><label for="m-church">Church</label><input id="m-church" name="church" type="text" autocomplete="organization" maxlength="100" required></div><div class="sm-f sm-wide"><label for="m-contact">Point of contact for the trip</label><input id="m-contact" name="contact" type="text" autocomplete="name" maxlength="80" required></div><div class="sm-f"><label for="m-phone">Your phone</label><input id="m-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required></div><div class="sm-f"><label for="m-email">Your email (optional)</label><input id="m-email" name="email" type="email" autocomplete="email" maxlength="120"></div><div class="sm-f"><label for="m-pastor">Pastor’s name</label><input id="m-pastor" name="pastor" type="text" maxlength="60" autocomplete="off" required></div><div class="sm-f"><label for="m-pastorPhone">Pastor’s phone</label><input id="m-pastorPhone" name="pastorPhone" type="tel" autocomplete="off" maxlength="40" required></div>
+    </fieldset>
+    <fieldset><legend>About the trip</legend>
+      <div class="sm-f sm-wide" role="radiogroup" aria-labelledby="q-sp"><p class="sm-q" id="q-sp">Is this trip sponsored by the Church, NRBA, Baptist State Convention or SBC?</p><div class="sm-pick"><label><input type="radio" name="sponsored" value="yes" required> Yes</label><label><input type="radio" name="sponsored" value="no"> No</label></div></div>
+      <div class="sm-f"><label for="m-start">First day of the trip</label><input id="m-start" name="start" type="date" required></div><div class="sm-f"><label for="m-end">Last day of the trip</label><input id="m-end" name="end" type="date" required></div>
+      <p class="sm-warn" id="sm-late" role="status" hidden></p>
+      <div class="sm-f sm-wide"><label for="m-partner">Mission partner or location</label><input id="m-partner" name="partner" type="text" maxlength="120" autocomplete="off" required></div>
+      <div class="sm-f sm-wide"><label for="m-description">Describe the mission trip</label><p class="sm-hint" id="h-description">Include the place, purpose and goals.</p><textarea id="m-description" name="description" rows="6" maxlength="4000" required aria-describedby="h-description"></textarea></div>
+      <div class="sm-f"><label for="m-days">Number of days</label><input id="m-days" name="days" type="text" inputmode="numeric" pattern="[0-9]{1,3}" title="Numbers only" maxlength="3" autocomplete="off" required></div><div class="sm-f"><label for="m-people">Number of people going</label><input id="m-people" name="people" type="text" inputmode="numeric" pattern="[0-9]{1,4}" title="Numbers only" maxlength="4" autocomplete="off" required></div><div class="sm-f sm-wide"><label for="m-travel">How you will travel</label><input id="m-travel" name="travel" type="text" maxlength="80" placeholder="e.g. church van, plane" autocomplete="off" required></div>
+    </fieldset>
+    <fieldset><legend>Cost</legend>
+      <div class="sm-f"><label for="m-cost">Estimated cost of the trip</label><input id="m-cost" name="cost" type="text" inputmode="decimal" maxlength="14" placeholder="$" autocomplete="off" required></div><div class="sm-f"><label for="m-amount">Amount you are requesting</label><input id="m-amount" name="amount" type="text" inputmode="decimal" maxlength="14" placeholder="$" autocomplete="off" required></div>
+      <div class="sm-f sm-wide" role="group" aria-labelledby="q-as"><p class="sm-q" id="q-as">Who is helping you with the expense? (choose any)</p><div class="sm-pick"><label><input type="checkbox" name="helpChurch" value="1"> Your church</label><label><input type="checkbox" name="helpOther" value="1"> Another church</label><label><input type="checkbox" name="helpSources" value="1" id="m-hs"> Other sources</label></div></div>
+      <div class="sm-f sm-wide" id="sm-src" hidden><label for="m-sources">What other sources?</label><input id="m-sources" name="sources" type="text" maxlength="90" autocomplete="off"></div>
+    </fieldset>
+    <fieldset><legend>Approval and signature</legend>
+      <div class="sm-f sm-wide"><label for="m-approved">Date your church approved this trip</label><p class="sm-hint" id="h-approved">Your church must approve the trip before you apply.</p><input id="m-approved" name="approved" type="date" required aria-describedby="h-approved"></div>
+      <label class="sm-agree sm-wide"><input type="checkbox" name="agree" value="1" required><span>If for some reason I/we are unable to go on this mission trip, we will reimburse the New River Baptist Association the full amount of the check written.</span></label>
+      <div class="sm-f sm-wide"><label for="m-signature">Signature</label><p class="sm-hint" id="h-signature">Type your full name. This counts as your signature.</p><input id="m-signature" name="signature" type="text" maxlength="60" autocomplete="off" required aria-describedby="h-signature"></div>
+    </fieldset>
+    <div aria-hidden="true" style="position: absolute; left: -9999px"><label>Leave this blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p id="sm-msg" role="alert"></p>
+    <button type="submit" class="sm-send">Send application</button>
+    <p class="sm-hint">Your application goes to the New River Baptist Association office and is shared with the Senior Leadership Team. It is not posted on this website.</p>
+  </form>
+  <div id="sm-done" class="sm-done" tabindex="-1" role="status" hidden>
+    <h2>Thank you for applying!</h2>
+    <p>We received your mission trip application. Thank you for saying, “Here I am. Send me!” We are grateful for your willingness to carry the Gospel, and we will be praying for your team.</p>
+    <p><strong>What happens next</strong></p>
+    <ul><li>Our Senior Leadership Team will review your application.</li><li>Someone from the association office will contact you.</li><li>If you receive funding, plan to share about your trip, in writing or in person, at our Spring or Fall meeting.</li></ul>
+    <p>Questions? Call <a href="tel:9103473146">910-347-3146</a> or email <a href="mailto:ministryassistant@newriverbaptist.com">ministryassistant@newriverbaptist.com</a>.</p>
+  </div>
+  <aside class="sm-side" id="sm-before">
+    <h2>Before you start</h2>
+    <ul><li>We must receive your application 30 days before the trip departs.</li><li>Your church must approve the trip.</li><li>The NRBA Senior Leadership Team processes all applications.</li><li>Everyone who receives funding must give a written or oral presentation about the trip at the Spring or Fall meeting.</li></ul>
+    <p>Rather use paper? Download the <a href="NRBA-Mission-Trip-Financial-Assistance-Application.docx" download>Word</a> or <a href="NRBA-Mission-Trip-Financial-Assistance-Application.pdf" target="_blank" rel="noopener">PDF</a> application.</p>
+  </aside>
+</div></section>
+
+<footer style="font-family: 'Instrument Sans', system-ui, sans-serif; background: #0F1E33; color: #C7D0DC">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 40px; display: flex; flex-direction: column; gap: 48px">
+    <div style="display: flex; flex-wrap: wrap; gap: 40px 64px; justify-content: space-between">
+      <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <img src="logo-white.png" alt="New River Baptist Association" style="width: 300px; max-width: 100%; height: auto">
+      </div>
+      <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+        <span style="color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.14em">EXPLORE</span>
+        <a href="pastoring-together.html" style="color: #C7D0DC; text-decoration: none">Pastoring Together</a>
+        <a href="church-health.html" style="color: #C7D0DC; text-decoration: none">Church Health</a>
+        <a href="mission-partnerships.html" style="color: #C7D0DC; text-decoration: none">Mission Partnerships</a>
+        <a href="around-the-association.html" style="color: #C7D0DC; text-decoration: none">Around the Association</a>
+        <a href="events.html" style="color: #C7D0DC; text-decoration: none">Events &amp; News</a>
+        <a href="our-churches.html" style="color: #C7D0DC; text-decoration: none">Our Churches</a>
+      </div>
+      <div style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+        <span style="color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.14em">ABOUT</span>
+        <a href="about.html" style="color: #C7D0DC; text-decoration: none">Who We Are</a>
+        <a href="about.html#team" style="color: #C7D0DC; text-decoration: none">Team</a>
+        <a href="contact.html" style="color: #C7D0DC; text-decoration: none">Contact Us</a>
+      </div>
+      <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+        <span style="color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.14em">CONTACT</span>
+        <span>122 Thompson St.<br>Jacksonville, NC 28540</span>
+        <span>910-347-3146</span>
+        <span>ministryassistant@newriverbaptist.com</span>
+        <div style="display: flex; gap: 12px; margin-top: 8px">
+          <a href="https://www.facebook.com/NewRiverBaptistAssoc/" aria-label="Facebook" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3A4C66; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+          <a href="https://www.youtube.com/@NewRiverBaptistAssociation" aria-label="YouTube" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3A4C66; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 9l5 3-5 3z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid #263852; padding-top: 24px; font-size: 14px">
+      <span>© 2026 New River Baptist Association</span>
+      <div aria-hidden="true" style="display: flex; gap: 6px">
+        <span style="width: 22px; height: 6px; border-radius: 3px; background: #1E8BC8"></span>
+        <span style="width: 22px; height: 6px; border-radius: 3px; background: #2E9A4E"></span>
+        <span style="width: 22px; height: 6px; border-radius: 3px; background: #E8A317"></span>
+        <span style="width: 22px; height: 6px; border-radius: 3px; background: #DB4430"></span>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="menu-data.js"></script>
+<script src="menu.js"></script>
+<script src="site-config.js"></script>
+<script src="send-me.js"></script>
+
+</body>
+</html>
