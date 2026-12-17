@@ -29,7 +29,7 @@ button{cursor:pointer}
 .tb-btn.subtab b{background:#fff;color:#C9361F;border-radius:999px;padding:1px 8px;font-size:12px}
 .modal.jobs{width:min(720px,100%)}.job-row{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}.job-row>div:first-child{flex:1;min-width:0}.job-row b{display:block;font-size:15px}.job-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.job-grid .wide{grid-column:1/-1}.job-grid input[type=date]{width:100%;padding:9px 11px;border:1px solid #CFC6B5;border-radius:10px;background:#fff}
 .hp-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 10px}.hp-pic{border:1px solid var(--line);border-radius:12px;padding:8px}.hp-pic img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:8px;background:#F2ECE1}.hp-pic select{width:100%;margin:6px 0;padding:5px;font-size:13px}.hp-pic .row{gap:4px;flex-wrap:nowrap}.hp-pic .btn{flex:1;padding:5px 4px;font-size:13px}.job-row>img+div{flex:1;min-width:0}.job-row img{width:72px;height:44px;object-fit:cover;border-radius:8px;flex:none;background:#F2ECE1}
-@media (min-width:1300px) and (max-width:1560px){.topbar{gap:6px}.topbar .tb-btn,.topbar .seg button{padding-left:8px;padding-right:8px;font-size:13px}.topbar .tb-select{min-width:0;width:165px}}
+@media (min-width:1300px) and (max-width:1760px){.topbar{gap:4px!important}.topbar .tb-btn,.topbar .seg button{padding-left:6px;padding-right:6px;font-size:13px}.topbar .tb-select{min-width:0;width:120px}}
 .modal.back{width:min(760px,100%)}.gb-row{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 8px}.gb-row>div{flex:1;min-width:0}.gb-row b{display:block;font-size:15px}.gb-row.now{background:#E9F4EC;border-color:#B9DCC2}.gb-row .btn{flex:none}.gb-warn{background:#FBE3DF;border:1px solid #EBC0B8;border-radius:12px;padding:14px 16px;margin:0 0 14px;line-height:1.5}.gb-cols ul{margin:4px 0 14px;max-height:170px;overflow:auto}.gb-frame{width:100%;height:46vh;border:1px solid var(--line);border-radius:10px;background:#fff}
 @keyframes nrbaPulse{50%{box-shadow:0 0 0 6px rgba(219,68,48,.35)}}
 .tb-btn.publish{background:#DB4430;border-color:#DB4430;font-weight:700}
@@ -153,6 +153,7 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
     <button class="tb-btn" id="backBtn" title="Go back to an earlier version of the website">Go back</button>
     <button class="tb-btn" id="jobsBtn" title="Add, change or remove job board listings">Job board</button>
     <button class="tb-btn" id="hapsBtn" title="Add, change or remove church happenings and their pictures">Happenings</button>
+    <button class="tb-btn" id="spotsBtn" title="Spotlight a church, event, ministry or something to praise God for">Spotlights</button>
     <button class="tb-btn" id="statsBtn" title="See how many people are visiting the website">Site visits</button>
     <button class="tb-btn" id="liveBtn" title="Open the live website in a new tab">View site ↗</button>
     <button class="tb-btn publish" id="publishBtn">Publish</button>
@@ -493,7 +494,7 @@ function finishTextEdit(t){
 function friendly(el){
   if(!el)return '';
   if(el.hasAttribute('data-events'))return 'Live events list';
-  if(el.hasAttribute('data-spotlights'))return 'Church spotlights';
+  if(el.hasAttribute('data-spotlights'))return 'Spotlights (use the Spotlights button)';
   if(el.hasAttribute('data-ticker'))return 'Church happenings ticker (updates automatically)';if(el.hasAttribute('data-jobs'))return 'Job listings (use the Job board button)';if(el.hasAttribute('data-happenings'))return 'Church happenings (use the Happenings button)';
   var em=el.getAttribute('data-embed');if(em==='video')return 'YouTube video';if(em==='map')return 'Map';
   if(el.hasAttribute('data-ed-spacer'))return 'Space';
@@ -773,7 +774,9 @@ function renderProps(){
     pp.insertAdjacentHTML('beforeend','<p class="hint">The scrolling church happenings fill in by themselves on the live site from happenings.json, and each item disappears after its date. It is refreshed with the church happenings check every two weeks.</p>');
   }
   else if(el.hasAttribute('data-spotlights')){
-    pp.insertAdjacentHTML('beforeend','<p class="hint">These spotlights fill in by themselves on the live site. Every two weeks they are refreshed from the church happenings search, each with a photo, and each one disappears when it expires. Nothing to do here.</p>');
+    pp.insertAdjacentHTML('beforeend','<p class="hint">Spotlight a church, an event, a ministry or something to praise God for. You can add, change, reorder or delete each card and give it pictures. These cards fill in by themselves on the live site, so the ones you see here may be older.</p><button class="btn primary full" id="pSpots">Edit spotlights…</button>');
+    $('#pSpots').addEventListener('click',openSpots);
+    $('[data-act=dup]',box).style.display='none';$('[data-act=del]',box).textContent='Remove the whole spotlight area';
   }
   else if(el.hasAttribute('data-events')){
     pp.insertAdjacentHTML('beforeend','<p class="hint">Shows upcoming events from the association’s Google Calendar on the live site. To change the events, edit them in Google Calendar.</p>'+field('How many events to show','<input type="number" id="pMax" min="1" max="20" value="'+esc(el.getAttribute('data-max')||'4')+'">'));
@@ -1103,7 +1106,7 @@ function gbDate(d){d=new Date(d);return d.toLocaleDateString([],{weekday:'short'
 function gbLoose(m){return /^(Add document|Add event picture|Upload newsletter) /.test(m);} /* files sent up before the publish that uses them */
 function gbGroup(commits){
   var out=[],g=null;
-  commits.forEach(function(c){var full=c.commit.message,m=full.split('\n')[0],id=(full.match(/\nBuild: (\w+)\s*$/)||[])[1]||'',t=Date.parse(c.commit.committer.date),pub=/^(Update|Add picture) /.test(m)&&!/ (job|happening): /.test(m);
+  commits.forEach(function(c){var full=c.commit.message,m=full.split('\n')[0],id=(full.match(/\nBuild: (\w+)\s*$/)||[])[1]||'',t=Date.parse(c.commit.committer.date),pub=/^(Update|Add picture) /.test(m)&&!/ (job|happening|spotlight): /.test(m);
     var loose=gbLoose(m),same=g&&(loose||(id||g.id?id===g.id:(pub&&g.pub&&g.oldest-t<=30000)));
     if(g&&same){if(!loose)g.oldest=t;g.msgs.push(m);return;}
     g={sha:c.sha,tree:c.commit.tree.sha,date:c.commit.committer.date,oldest:t,id:id,pub:pub,msgs:[m],who:(c.commit.author||{}).name||''};out.push(g);});
@@ -1238,7 +1241,7 @@ function editJob(j,jobs){
 }
 $('#jobsBtn').addEventListener('click',openJobs);
 
-/* ============ church happenings window (the "ticker" list in happenings.json) ============ */
+/* ============ church happenings window (the "ticker" list in happenings.json); the spotlights window below shares its pictures and saving ============ */
 var HAP_MAX=8,HAP_POS=[['center','Middle'],['top','Top'],['bottom','Bottom'],['fit','Whole picture']],hapThumbs={};
 function hapKey(h){return JSON.stringify([h.church,h.text,h.when,h.link,h.ends]);}
 function hapPics(h){
@@ -1253,7 +1256,8 @@ function hapSetPics(h,l){
 }
 function hapSrc(p){return p.info?p.info.dataUrl:hapThumbs[p.src]||p.src;}
 /* Saves the list and any new pictures together, as one update on top of the newest version. */
-function changeHaps(fn,note,pics){
+function changeHaps(fn,note,pics,part){
+  part=part||'ticker';
   var ups=(pics||[]).filter(function(p){return p.info;}),tries=0;
   function sendPics(i){if(i>=ups.length)return Promise.resolve();if(ups[i].blob)return sendPics(i+1);
     return gh('POST','/git/blobs',{content:ups[i].info.b64,encoding:'base64'}).then(function(r){ups[i].blob=r.sha;return sendPics(i+1);});}
@@ -1261,8 +1265,8 @@ function changeHaps(fn,note,pics){
     var head,base,list;tries++;
     return gh('GET','/git/ref/heads/'+auth.branch+'?t='+Date.now()).then(function(r){head=r.object.sha;return gh('GET','/git/commits/'+head);}).then(function(c){base=c.tree.sha;
       return gh('GET','/contents/happenings.json?ref='+head);}).then(function(r){
-      var d=JSON.parse(b64decodeText(r.content));list=d.ticker=d.ticker||[];fn(list);
-      list.sort(function(a,b){return (a.ends||'9999').localeCompare(b.ends||'9999');});
+      var d=JSON.parse(b64decodeText(r.content));list=d[part]=d[part]||[];fn(list);
+      if(part==='ticker')list.sort(function(a,b){return (a.ends||'9999').localeCompare(b.ends||'9999');});
       return gh('POST','/git/trees',{base_tree:base,tree:[{path:'happenings.json',mode:'100644',type:'blob',content:JSON.stringify(d,null,2)+'\n'}].concat(ups.map(function(p){return {path:p.src,mode:'100644',type:'blob',sha:p.blob};}))});
     }).then(function(t){return gh('POST','/git/commits',{message:note,tree:t.sha,parents:[head]});})
     .then(function(c){return gh('PATCH','/git/refs/heads/'+auth.branch,{sha:c.sha,force:false}).catch(function(e){if((e.status===422||e.status===409)&&tries<3)return save();throw e;});})
@@ -1287,13 +1291,10 @@ function showHaps(list,msg){
         .then(function(a){showHaps(a,'Deleted.');}).catch(function(e){showHaps(list);toast('Could not save: '+e.message,true);});
     });});
 }
-function editHap(h,list){
-  var v=h||{},pics=hapPics(v),busy=0;
-  function f(id,label,val,type,ph,wide){return '<div class="field'+(wide?' wide':'')+'"><label for="hp_'+id+'">'+label+'</label><input type="'+type+'" id="hp_'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'"></div>';}
-  hapModal('<h2>'+(h?'Edit happening':'Add a happening')+'</h2><div class="job-grid">'+f('church','Church *',v.church,'text','e.g. Enon Chapel Baptist')+f('ends','Take it down after *',v.ends,'date')+
-    f('text','What is happening *',v.text,'text','e.g. Christmas cantata',1)+f('when','When',v.when,'text','e.g. Sun, Dec 20, 6 PM')+f('link','Link for details',v.link,'text','https://…')+'</div>'+
-    '<div class="field"><label>Pictures</label><p class="small" style="margin:2px 0 0">Add up to '+HAP_MAX+'. With two or more, visitors can slide through them. The first one shows first. The menu under each picture picks which part shows when it is cropped.</p><div class="hp-pics" id="hpPics"></div><button class="btn" id="hpPick">+ Add pictures</button></div>'+
-    '<p class="small" id="hpMsg" role="alert" style="color:#C9361F"></p><div class="row"><button class="btn primary" id="hpSave">'+(h?'Save changes':'Post this happening')+'</button><button class="btn" id="hpBack">Cancel</button></div>');
+var HAP_PICBOX='<div class="field"><label>Pictures</label><p class="small" style="margin:2px 0 0">Add up to '+HAP_MAX+'. With two or more, visitors can slide through them. The first one shows first. The menu under each picture picks which part shows when it is cropped.</p><div class="hp-pics" id="hpPics"></div><button class="btn" id="hpPick">+ Add pictures</button></div>';
+/* Runs the picture box: add, order, crop and remove. Changes the pics list it is given. */
+function hapPicker(pics){
+  var busy=0;
   function draw(){
     $('#hpPics').innerHTML=pics.map(function(p,i){var known=HAP_POS.some(function(o){return o[0]===p.pos;});
       return '<div class="hp-pic" data-i="'+i+'"><img src="'+esc(hapSrc(p))+'" alt="Picture '+(i+1)+'" style="'+(p.pos==='fit'?'object-fit:contain':'object-position:center '+esc(p.pos))+'"><select aria-label="How to show picture '+(i+1)+'">'+(known?'':'<option value="'+esc(p.pos)+'" selected>Keep as it is</option>')+HAP_POS.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===p.pos?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select><div class="row"><button class="btn" data-m="-1" aria-label="Move picture '+(i+1)+' earlier"'+(i?'':' disabled')+'>←</button><button class="btn" data-m="1" aria-label="Move picture '+(i+1)+' later"'+(i<pics.length-1?'':' disabled')+'>→</button><button class="btn danger" data-m="0" aria-label="Remove picture '+(i+1)+'">Remove</button></div></div>';}).join('');
@@ -1303,12 +1304,22 @@ function editHap(h,list){
       $$('[data-m]',b).forEach(function(x){x.addEventListener('click',function(){var m=+x.getAttribute('data-m'),p=pics.splice(i,1)[0];if(m)pics.splice(i+m,0,p);else if(p.info)delete S.pendingImages[p.info.name];draw();});});});
   }
   draw();
-  $('#hpBack').addEventListener('click',function(){showHaps(list);});
   $('#hpPick').addEventListener('click',function(){var inp=$('#hapFiles');inp.value='';inp.onchange=function(){
     var all=[].slice.call(inp.files||[]),take=all.slice(0,HAP_MAX-pics.length),bad=[],box=$('#hpPics');busy++;$('#hpMsg').textContent=take.length?'Getting the pictures ready…':'';$('#hpSave').disabled=true;
     take.reduce(function(p,file){return p.then(function(){return prepImage(file,1200).then(function(info){pics.push({src:'uploads/'+info.name,pos:'center',info:info});},function(){bad.push(file.name);});});},Promise.resolve()).then(function(){
       busy--;if(!document.body.contains(box)||box!==$('#hpPics'))return;draw();$('#hpSave').disabled=busy>0;
       $('#hpMsg').textContent=bad.length?'Could not use '+bad.join(', ')+'. Please choose JPG or PNG pictures.':all.length>take.length?'Only '+HAP_MAX+' pictures fit on a card, so the rest were left out.':'';});};inp.click();});
+  return draw;
+}
+function editHap(h,list){
+  var v=h||{},pics=hapPics(v);
+  function f(id,label,val,type,ph,wide){return '<div class="field'+(wide?' wide':'')+'"><label for="hp_'+id+'">'+label+'</label><input type="'+type+'" id="hp_'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'"></div>';}
+  hapModal('<h2>'+(h?'Edit happening':'Add a happening')+'</h2><div class="job-grid">'+f('church','Church *',v.church,'text','e.g. Enon Chapel Baptist')+f('ends','Take it down after *',v.ends,'date')+
+    f('text','What is happening *',v.text,'text','e.g. Christmas cantata',1)+f('when','When',v.when,'text','e.g. Sun, Dec 20, 6 PM')+f('link','Link for details',v.link,'text','https://…')+'</div>'+
+    HAP_PICBOX+
+    '<p class="small" id="hpMsg" role="alert" style="color:#C9361F"></p><div class="row"><button class="btn primary" id="hpSave">'+(h?'Save changes':'Post this happening')+'</button><button class="btn" id="hpBack">Cancel</button></div>');
+  var draw=hapPicker(pics);
+  $('#hpBack').addEventListener('click',function(){showHaps(list);});
   $('#hpSave').addEventListener('click',function(){
     var n={};['church','text','when','link','ends'].forEach(function(k){n[k]=$('#hp_'+k).value.trim();});
     var bad=!n.church||!n.text?'Please fill in the church and what is happening.':!n.ends?'Please choose the date to take it down after. The last day of the event works well.':
@@ -1324,6 +1335,60 @@ function editHap(h,list){
   });
 }
 $('#hapsBtn').addEventListener('click',openHaps);
+
+/* ============ spotlights window (the "items" list in happenings.json; the order here is the order on the page) ============ */
+var SPOT_KINDS=[['Church','blue'],['Event','red'],['Ministry','gold'],['Praise','green']],SPOT_COLORS=[['blue','Blue'],['green','Green'],['gold','Gold'],['red','Red']];
+function spotKey(s){return JSON.stringify([s.title,s.church,s.summary,s.expires]);}
+function spotDate(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'}):'';}
+function spotAhead(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function openSpots(){hapModal('<h2>Spotlights</h2><p>Loading…</p>');loadHappeningsFile().then(function(f){showSpots(f.data.items||[]);}).catch(function(e){closeModal();toast('Could not open the spotlights: '+e.message,true);});}
+function showSpots(list,msg){
+  var now=jobToday();
+  hapModal('<h2>Spotlights</h2><p>These are the cards on Around the Association, in the order they show. Use them for a church, an event, a ministry or something to praise God for. Changes here go live in a minute or two. You don’t need to press Publish.</p>'+(msg?'<div class="banner">'+esc(msg)+'</div>':'')+
+    '<div class="row" style="justify-content:space-between;margin:0 0 12px"><button class="btn primary" id="spAdd">+ Add a spotlight</button><button class="btn" data-close>Close</button></div>'+
+    (list.length?list.map(function(s,i){var p=hapPics(s),old=s.expires&&s.expires<now;return '<div class="job-row" data-i="'+i+'">'+(p.length?'<img src="'+esc(hapSrc(p[0]))+'" alt="">':'')+'<div><b>'+esc(s.title)+'</b><span class="small">'+esc(s.tag||'Spotlight')+(s.church?' · '+esc(s.church):'')+(old?' · Past its date, not showing':s.expires?' · Until '+esc(spotDate(s.expires)):'')+'</span></div>'+
+      '<button class="btn" data-s="up" aria-label="Move “'+esc(s.title)+'” earlier" title="Move earlier"'+(i?'':' disabled')+'>↑</button><button class="btn" data-s="down" aria-label="Move “'+esc(s.title)+'” later" title="Move later"'+(i<list.length-1?'':' disabled')+'>↓</button><button class="btn" data-s="edit">Edit</button><button class="btn danger" data-s="del">Delete</button></div>';}).join(''):'<p>No spotlights are listed right now.</p>'));
+  $('#spAdd').addEventListener('click',function(){editSpot(null,list);});
+  $$('.job-row',$('#modalBody')).forEach(function(r){var s=list[+r.getAttribute('data-i')];
+    $$('[data-s]',r).forEach(function(b){b.addEventListener('click',function(){var a=b.getAttribute('data-s');
+      if(a==='edit'){editSpot(s,list);return;}
+      if(a==='del'&&!confirm('Delete the spotlight “'+s.title+'”?'))return;
+      $$('button',$('#modalBody')).forEach(function(x){x.disabled=true;});var k=spotKey(s);
+      changeHaps(function(l){for(var i=0;i<l.length;i++)if(spotKey(l[i])===k){var it=l.splice(i,1)[0];if(a!=='del')l.splice(Math.max(0,i+(a==='up'?-1:1)),0,it);return;}},(a==='del'?'Delete':'Move')+' spotlight: '+s.title,null,'items')
+        .then(function(l){showSpots(l,a==='del'?'Deleted.':'Moved.');}).catch(function(e){showSpots(list);toast('Could not save: '+e.message,true);});
+    });});});
+}
+function editSpot(s,list){
+  var v=s||{tag:'Church',color:'blue',expires:spotAhead(28)},pics=hapPics(v),kind=SPOT_KINDS.filter(function(k){return k[0]===v.tag&&k[1]===v.color;})[0];
+  function f(id,label,val,type,ph,wide){return '<div class="field'+(wide?' wide':'')+'"><label for="sp_'+id+'">'+label+'</label><input type="'+type+'" id="sp_'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'"></div>';}
+  function sel(id,label,opts,cur){return '<div class="field"><label for="sp_'+id+'">'+label+'</label><select id="sp_'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div>';}
+  hapModal('<h2>'+(s?'Edit spotlight':'Add a spotlight')+'</h2><div class="job-grid">'+
+    sel('kind','What are you spotlighting?',[['Church','A church'],['Event','An event'],['Ministry','A ministry'],['Praise','Something to praise God for'],['','Something else (my own label)']],kind?kind[0]:'')+f('expires','Take it down after *',v.expires,'date')+
+    '<div class="job-grid wide" id="spOwn">'+f('tag','Label on the card *',v.tag,'text','e.g. New pastor')+sel('color','Label color',SPOT_COLORS,v.color||'blue')+'</div>'+
+    f('title','Headline *',v.title,'text','e.g. Ten baptized at Harris Creek',1)+f('church','Church or ministry',v.church,'text','e.g. Harris Creek Baptist Church')+f('date','Date to show on the card',v.date,'date')+
+    '<div class="field wide"><label for="sp_summary">The story *</label><textarea id="sp_summary" rows="5" placeholder="Two or three sentences work best.">'+esc(v.summary||'')+'</textarea></div>'+f('link','“Read more” link',v.link,'text','https://…',1)+'</div>'+
+    HAP_PICBOX+'<p class="small" id="hpMsg" role="alert" style="color:#C9361F"></p><div class="row"><button class="btn primary" id="hpSave">'+(s?'Save changes':'Post this spotlight')+'</button><button class="btn" id="hpBack">Cancel</button></div>');
+  var draw=hapPicker(pics);
+  function own(){$('#spOwn').style.display=$('#sp_kind').value?'none':'';}
+  own();$('#sp_kind').addEventListener('change',function(){if(!this.value&&SPOT_KINDS.some(function(k){return k[0]===$('#sp_tag').value;}))$('#sp_tag').value='';own();});
+  $('#hpBack').addEventListener('click',function(){showSpots(list);});
+  $('#hpSave').addEventListener('click',function(){
+    var n={};['title','church','summary','tag','color','date','expires','link'].forEach(function(k){n[k]=$('#sp_'+k).value.trim();});
+    var pick=SPOT_KINDS.filter(function(k){return k[0]===$('#sp_kind').value;})[0];if(pick){n.tag=pick[0];n.color=pick[1];}
+    if(/^www\./i.test(n.link))n.link='https://'+n.link;
+    var bad=!n.title||!n.summary?'Please fill in the headline and the story.':!n.tag?'Please type the label to show on the card.':!n.expires?'Please choose the date to take it down after.':
+      n.link&&!/^https?:\/\/\S+$/i.test(n.link)&&!/^[\w-]+\.html(#[\w-]*)?$/.test(n.link)?'The link needs to start with https://':'';
+    if(bad){$('#hpMsg').textContent=bad;return;}
+    var lock=function(x){$$('button,input,select,textarea',$('#modalBody')).forEach(function(b){b.disabled=x;});};lock(true);$('#hpMsg').textContent='Saving…';
+    var k=s&&spotKey(s);
+    changeHaps(function(l){var it;
+      if(s){it=l.filter(function(x){return spotKey(x)===k;})[0];if(!it)throw new Error('someone else changed or deleted this spotlight. Close this window and open it again.');}else{it={};l.unshift(it);}
+      Object.assign(it,n);hapSetPics(it,pics);
+    },(s?'Update':'Add')+' spotlight: '+n.title,pics,'items').then(function(l){showSpots(l,(s?'Changes saved.':'Posted. New spotlights go first; use the arrows to move them.')+' It will show on the site in a minute or two.'+(n.expires<jobToday()?' Its date has already passed, so it won’t show.':''));})
+    .catch(function(e){if(!$('#hpMsg'))return;lock(false);draw();$('#hpMsg').textContent='Could not save: '+e.message;});
+  });
+}
+$('#spotsBtn').addEventListener('click',openSpots);
 
 $('#signOutBtn').addEventListener('click',function(){if(anyDirty()&&!confirm('You have unpublished changes. Sign out anyway? (Your page changes stay saved on this computer.)'))return;store.del('nrba-editor-auth');location.reload();});
 
@@ -1391,7 +1456,7 @@ function short(t,n){t=squash(t);n=n||160;return t.length>n?t.slice(0,n-1)+'…':
 function kindOf(el){
   var t=el.tagName;
   if(el.hasAttribute('data-ed-spacer'))return 'Space';if(el.hasAttribute('data-events'))return 'Live events list';
-  if(el.hasAttribute('data-spotlights'))return 'Church spotlights';if(el.hasAttribute('data-ticker'))return 'Happenings ticker';if(el.hasAttribute('data-jobs'))return 'Job listings';if(el.hasAttribute('data-happenings'))return 'Church happenings list';
+  if(el.hasAttribute('data-spotlights'))return 'Spotlights (use the Spotlights button)';if(el.hasAttribute('data-ticker'))return 'Happenings ticker';if(el.hasAttribute('data-jobs'))return 'Job listings';if(el.hasAttribute('data-happenings'))return 'Church happenings list';
   if(el.getAttribute('data-embed')==='video')return 'YouTube video';if(el.getAttribute('data-embed')==='map')return 'Map';
   if(t==='A')return isButtonish(el)?'Button':'Link';if(t==='BUTTON')return 'Button';if(t==='IMG')return 'Picture';if(t==='IFRAME')return 'Embedded window';
   if(/^H[1-6]$/.test(t))return 'Heading';if(t==='P')return 'Paragraph';if(t==='LI')return 'List item';if(t==='BLOCKQUOTE')return 'Quote';if(t==='HR')return 'Divider line';

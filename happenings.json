@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-13",
-  "note": "Church spotlights for Around the Association. Updated every two weeks from the church happenings search. Each item hides itself after its expires date (event end, or 4 weeks after it was added).",
+  "note": "Spotlights for Around the Association, in the order they show. Added and changed in the website editor (Spotlights button). Each item hides itself after its expires date. An item can have one picture (image, imagePos) or several that slide (images: a list of {src, pos}). When refreshing this file, keep every item that has not expired, along with its pictures.",
   "items": [
     {
       "title": "Eastview burns the note on its land",

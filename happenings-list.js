@@ -1,6 +1,7 @@
-/* Static list of church happenings (the same items as the scrolling ticker). */
+/* Static list of church happenings (the same items as the scrolling ticker). Also lends its sliding pictures to spotlights.js. */
 (function () {
   var grid = document.querySelector('[data-happenings]');
+  window.NRBA_PICTURES = { list: pics, html: picture, slide: slider };
   if (!grid) return;
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function safe(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) || !/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : ''; }
