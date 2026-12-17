@@ -141,6 +141,15 @@
       "image": "pastoring.jpg"
     },
     {
+      "church": "Bethany Baptist",
+      "text": "Nine Mile Christmas Parade",
+      "when": "Sat, Dec 19, 2 PM · Richlands",
+      "link": "https://www.facebook.com/the9mile",
+      "ends": "2026-12-19",
+      "image": "hl-bethany.jpg",
+      "imagePos": "bottom"
+    },
+    {
       "church": "Living Hope Community Church",
       "text": "Advent series: “Why Did God Become Man?”",
       "when": "Sundays through Dec 20",
@@ -197,6 +206,22 @@
       "image": "night-in-bethlehem.jpg"
     },
     {
+      "church": "Catalyst Church",
+      "text": "Christmas at Catalyst. Reserve your seats online",
+      "when": "Sun, Dec 20 · Jacksonville 8 AM, 10 AM, 12 PM & 2 PM · Richlands 9:30 & 11:15 AM",
+      "link": "https://www.catalystchurch.com/opportunities",
+      "ends": "2026-12-20",
+      "image": "hl-catalyst.jpg"
+    },
+    {
+      "church": "North Topsail Shores Baptist",
+      "text": "Youth Christmas program and evening caroling",
+      "when": "Sun, Dec 20, 10:30 AM · Caroling bus leaves at 5 PM",
+      "link": "https://ntsbcfamily.org/",
+      "ends": "2026-12-20",
+      "image": "hl-ntsbc.jpg"
+    },
+    {
       "church": "Salem Baptist",
       "text": "Christmas candlelight service",
       "when": "Wed, Dec 23, 6:30 PM · Sneads Ferry",
@@ -206,11 +231,19 @@
     },
     {
       "church": "Blue Creek Baptist",
-      "text": "Christmas Eve service",
-      "when": "Thu, Dec 24, 4 PM · Onslow Pines Park",
+      "text": "Christmas Eve service, held a day early this year",
+      "when": "Wed, Dec 23, 4 PM · Onslow Pines Park",
       "link": "https://www.facebook.com/bluecreek.baptistchurch/upcoming_hosted_events",
-      "ends": "2026-12-24",
+      "ends": "2026-12-23",
       "image": "hl-bluecreek.jpg"
+    },
+    {
+      "church": "Bear Creek Baptist",
+      "text": "Christmas candlelight service",
+      "when": "Wed, Dec 23, 7 PM · Hubert",
+      "link": "https://www.bcbaptistchurch.com/latest-news.html",
+      "ends": "2026-12-23",
+      "image": "hl-bearcreek.jpg"
     },
     {
       "church": "Hope Church",
@@ -246,11 +279,93 @@
     },
     {
       "church": "Bethlehem Baptist",
-      "text": "Christmas Eve service",
+      "text": "Christmas Eve candlelight service",
       "when": "Thu, Dec 24, 7 PM",
       "link": "https://www.facebook.com/bethlehembaptistnc",
       "ends": "2026-12-24",
       "image": "hl-bethlehem.jpg"
+    },
+    {
+      "church": "Centerview Baptist",
+      "text": "Sanctuary Choir Christmas cantata and a Christmas Eve candlelight service",
+      "when": "Dec 20 & Dec 24, 6:30 PM · More in the December CrossTalk",
+      "link": "https://centerviewbaptistchurch.com/files/2612-CrossTalk.pdf",
+      "ends": "2026-12-24",
+      "image": "hl-centerview-crosstalk.jpg",
+      "imagePos": "top"
+    },
+    {
+      "church": "Catalyst Church",
+      "text": "Christmas Eve services. Reserve your seats online",
+      "when": "Thu, Dec 24, 2 PM, 4 PM & 6 PM · Jacksonville",
+      "link": "https://www.catalystchurch.com/opportunities",
+      "ends": "2026-12-24",
+      "image": "hl-catalyst.jpg"
+    },
+    {
+      "church": "Eastview Baptist",
+      "text": "Christmas Eve service",
+      "when": "Thu, Dec 24, 4:30 PM · Swansboro High School",
+      "link": "https://www.facebook.com/EastviewBaptistCommunity",
+      "ends": "2026-12-24",
+      "image": "hl-eastview.jpg"
+    },
+    {
+      "church": "Enon Chapel Baptist",
+      "text": "Christmas Eve candlelight service",
+      "when": "Thu, Dec 24, 5 PM · Midway Park",
+      "link": "https://www.facebook.com/EnonChapelJax/upcoming_hosted_events",
+      "ends": "2026-12-24",
+      "image": "hl-enon.jpg"
+    },
+    {
+      "church": "First Baptist Maysville",
+      "text": "Christmas Eve service",
+      "when": "Thu, Dec 24, 5 PM",
+      "link": "https://www.firstbaptistmaysville.com/event/christmas-eve-service",
+      "ends": "2026-12-24",
+      "image": "hl-fbcmaysville.jpg"
+    },
+    {
+      "church": "Kellum Baptist",
+      "text": "Christmas Eve service",
+      "when": "Thu, Dec 24, 5 PM · Jacksonville",
+      "link": "https://www.facebook.com/kellumbaptistjacksonvillenc",
+      "ends": "2026-12-24",
+      "image": "hl-kellum.jpg",
+      "imagePos": "fit"
+    },
+    {
+      "church": "First Baptist Richlands",
+      "text": "Christmas Eve service",
+      "when": "Thu, Dec 24, 5:30 PM",
+      "link": "https://fbcr.churchtrac.com/upcoming_events",
+      "ends": "2026-12-24",
+      "image": "hl-fbcrichlands.jpg"
+    },
+    {
+      "church": "Living Hope Community Church",
+      "text": "Christmas Eve candlelight service",
+      "when": "Thu, Dec 24, 6 PM · Jacksonville",
+      "link": "https://livinghopejacksonville.org/calendar",
+      "ends": "2026-12-24",
+      "image": "hl-livinghope.jpg"
+    },
+    {
+      "church": "North Topsail Shores Baptist",
+      "text": "Christmas Eve service",
+      "when": "Thu, Dec 24, 7 PM · Sneads Ferry",
+      "link": "https://www.facebook.com/ntsbcfam",
+      "ends": "2026-12-24",
+      "image": "hl-ntsbc.jpg"
+    },
+    {
+      "church": "North Topsail Shores Baptist",
+      "text": "New Year’s Eve service",
+      "when": "Thu, Dec 31, 7 PM · Sneads Ferry",
+      "link": "https://www.facebook.com/ntsbcfam",
+      "ends": "2026-12-31",
+      "image": "hl-ntsbc.jpg"
     },
     {
       "church": "Providence Baptist",
@@ -259,6 +374,14 @@
       "link": "https://pbchr.churchcenter.com/calendar?view=list",
       "ends": "2027-01-01",
       "image": "small-group.jpg"
+    },
+    {
+      "church": "NRBA",
+      "text": "Our churches packed 16,291 Operation Christmas Child shoeboxes, including 786 at Bethlehem. Thank you!",
+      "when": "",
+      "link": "mission-partnerships.html#occ",
+      "ends": "2027-01-15",
+      "image": "occ-loading-truck.jpg"
     },
     {
       "church": "Memorial Baptist",
@@ -278,28 +401,11 @@
     },
     {
       "church": "NRBA",
-      "text": "Our churches packed 16,291 Operation Christmas Child shoeboxes, including 786 at Bethlehem. Thank you!",
-      "when": "",
-      "link": "mission-partnerships.html#occ",
-      "ends": "2027-01-15",
-      "image": "occ-loading-truck.jpg"
-    },
-    {
-      "church": "NRBA",
       "text": "Pray for teams sent from Bethel, Blue Creek, Kellum, Galilee and Hope Church",
       "when": "Kentucky · Nashville · Uruguay · Honduras · Peru · Kenya · Malaysia · Zimbabwe",
       "link": "mission-partnerships.html#sent-out",
       "ends": "2027-02-28",
       "image": "mission-bethel-kentucky.jpg"
-    },
-    {
-      "church": "Centerview Baptist",
-      "text": "Sanctuary Choir Christmas cantata and a Christmas Eve candlelight service",
-      "when": "Dec 20 & Dec 24, 6:30 PM · More in the December CrossTalk",
-      "link": "https://centerviewbaptistchurch.com/files/2612-CrossTalk.pdf",
-      "ends": "2026-12-24",
-      "image": "hl-centerview-crosstalk.jpg",
-      "imagePos": "top"
     },
     {
       "church": "Salem Baptist",
