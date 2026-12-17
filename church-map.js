@@ -1,4 +1,4 @@
-/* Our Churches map: pointing at a pin or name turns the name red and shows a small card; clicking goes to that church in the directory.
+/* Our Churches map: pointing at a pin or name turns the name blue and shows a small card; clicking goes to that church in the directory.
    SPOTS are positions on church-map.jpg (2000 x 1658): church number: [[name boxes: left, top, right, bottom], [pins: x, y]].
    If the map picture is replaced with a different one, this turns itself off until SPOTS and church-map-names.webp are redone. */
 (function () {
@@ -43,19 +43,19 @@
   dir.churches.forEach(function (c) { by[c.n] = c; });
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var css = document.createElement('style');
-  css.textContent = '.cm-box{position:relative}.cm-box.cm-on{cursor:pointer}.cm-names{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden}' +
-    '.cm-pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;box-sizing:border-box;border-radius:50%;background:#C9361F;border:3px solid #FFFFFF;box-shadow:0 0 0 2px #C9361F,0 4px 10px rgba(15,30,51,.35);pointer-events:none}' +
-    '.cm-host{position:relative}.cm-card{position:absolute;z-index:5;box-sizing:border-box;width:290px;max-width:calc(100% - 24px);padding:16px 18px;border-radius:18px;background:#FFFFFF;border:1px solid #ECE5D8;border-top:5px solid #C9361F;box-shadow:0 14px 34px rgba(15,30,51,.24);color:#33435A;font-size:14px;line-height:1.45;pointer-events:none}.cm-card[hidden]{display:none}.cm-card.cm-touch{pointer-events:auto}' +
+  css.textContent = '.cm-box{position:relative}.cm-box.cm-on{cursor:pointer}.cm-names{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden;filter:drop-shadow(0 0 1px #FFFFFF) drop-shadow(0 0 1px #FFFFFF) drop-shadow(0 0 1px #FFFFFF)}' +
+    '.cm-pin{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;box-sizing:border-box;border-radius:50%;background:#F5B62E;border:3px solid #0076C8;box-shadow:0 0 0 2px #FFFFFF,0 3px 8px rgba(15,30,51,.3);pointer-events:none}' +
+    '.cm-host{position:relative}.cm-card{position:absolute;z-index:5;box-sizing:border-box;width:290px;max-width:calc(100% - 24px);padding:16px 18px;border-radius:18px;background:#FFFFFF;border:1px solid #ECE5D8;border-top:5px solid #0076C8;box-shadow:0 14px 34px rgba(15,30,51,.24);color:#33435A;font-size:14px;line-height:1.45;pointer-events:none}.cm-card[hidden]{display:none}.cm-card.cm-touch{pointer-events:auto}' +
     '.cm-c{display:flex;gap:11px}.cm-c+.cm-c{margin-top:12px;padding-top:12px;border-top:1px solid #ECE5D8}.cm-n{flex:none;width:32px;height:32px;border-radius:50%;background:#E8A317;color:#0F1E33;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}' +
     '.cm-t{min-width:0;display:flex;flex-direction:column;gap:2px}.cm-t b{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;line-height:1.15;color:#0F1E33}.cm-t i{font-style:normal;font-weight:600;color:#23753A;font-size:13px}.cm-t em{font-style:normal;font-weight:600;color:#6B4700}' +
     '.cm-go{margin:10px 0 0;font-weight:700;font-size:13px;color:#0A6A99}.cm-card button{width:100%;min-height:44px;margin-top:10px;border:0;border-radius:999px;background:#0F1E33;color:#FFFFFF;font:700 15px "Instrument Sans",sans-serif;cursor:pointer}' +
-    '#church-list>article{scroll-margin-top:24px}#church-list>article:focus{outline:none}#church-list>article.cm-found{border-color:#C9361F!important;box-shadow:0 0 0 3px #C9361F}';
+    '#church-list>article{scroll-margin-top:24px}#church-list>article:focus{outline:none}#church-list>article.cm-found{border-color:#0076C8!important;box-shadow:0 0 0 3px #0076C8}';
   document.head.appendChild(css);
   var names = new Image(); names.alt = ''; names.className = 'cm-names'; names.setAttribute('aria-hidden', 'true');
   var card = document.createElement('div'); card.className = 'cm-card'; card.hidden = true;
   box.classList.add('cm-box'); host.classList.add('cm-host'); box.appendChild(names); host.appendChild(card);
   if (window.requestIdleCallback) requestIdleCallback(load); else setTimeout(load, 800);
-  function load() { if (!names.src) names.src = 'church-map-names.webp'; }
+  function load() { if (!names.src) names.src = 'church-map-names.webp?v=2'; }
 
   // Which church is at this point? Names first, then the nearest pin.
   function at(x, y, reach) {
@@ -80,7 +80,7 @@
     if (!list.length) { names.style.visibility = 'hidden'; card.hidden = true; return; }
     load(); names.style.clipPath = clip(list); names.style.visibility = 'visible';
     var pin = SPOTS[list[0]][1][0], small = img.clientWidth < 700;
-    var dot = document.createElement('span'); dot.className = 'cm-pin'; dot.style.left = pin[0] / W * 100 + '%'; dot.style.top = pin[1] / H * 100 + '%'; if (small) dot.style.transform = 'scale(.7)'; box.appendChild(dot);
+    var dot = document.createElement('span'); dot.className = 'cm-pin'; dot.style.left = pin[0] / W * 100 + '%'; dot.style.top = pin[1] / H * 100 + '%'; if (small) dot.style.transform = 'scale(.7)'; box.insertBefore(dot, names); // behind the name
     card.className = 'cm-card' + (touch ? ' cm-touch' : '');
     card.innerHTML = list.map(function (n) { return mini(by[n]) + (touch ? '<button type="button" data-go="' + n + '">See full details</button>' : ''); }).join('') + (touch ? '' : '<p class="cm-go">Click for full details ↓</p>');
     card.hidden = false;
