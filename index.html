@@ -24,6 +24,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="site.css">
 <style>.pillar{transition:transform .2s ease}.pillar:hover{transform:translateY(-6px)}
+.quads{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+.quads a{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:18px 8px;text-decoration:none}
+.quads a:nth-child(n+3){align-items:flex-start}
+.quads a::before{content:"";position:absolute;inset:0;background:var(--q);mix-blend-mode:screen;opacity:0;transition:opacity .25s ease}
+.quads span{position:relative;background:#FFFFFF;color:#0F1E33;font-size:15px;font-weight:700;line-height:1;padding:10px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(15,30,51,.3);opacity:0;transition:opacity .2s ease}
+.quads a:active::before,.quads a:focus-visible::before{opacity:.36}.quads a:focus-visible span{opacity:1}.quads a:focus-visible{outline:3px solid #FFFFFF;outline-offset:-6px}
+@media (hover:hover){.quads a:hover::before{opacity:.36}.quads a:hover span{opacity:1}}
 .card img{transition:transform .5s ease}.card:hover img{transform:scale(1.05)}</style>
 </head>
 <body>
@@ -80,6 +87,7 @@
         </div>
         <div aria-hidden="true" style="position: absolute; left: 50%; top: 0; bottom: 0; width: 10px; margin-left: -5px; background: #FBF8F3"></div>
         <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; height: 10px; margin-top: -5px; background: #FBF8F3" class=""></div>
+        <nav class="quads" aria-label="Ministry areas in the picture"><a href="pastoring-together.html" style="--q:#1E8BC8"><span>Pastoring Together</span></a><a href="church-health.html" style="--q:#2E9A4E"><span>Church Health</span></a><a href="mission-partnerships.html" style="--q:#E8A317"><span>Mission Partnerships</span></a><a href="events.html" style="--q:#DB4430"><span>Events &amp; News</span></a></nav>
       </div>
     </div>
   </div>
