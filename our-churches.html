@@ -67,7 +67,7 @@
     <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #23753A">Our Churches</p>
     <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 5.4vw, 76px); line-height: 0.98; font-weight: 800; letter-spacing: -0.03em">33 churches. Four counties. One Gospel.</h1>
   </div>
-  <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 18px; line-height: 1.6; color: #33435A">From Pink Hill to Swansboro and Maysville to Holly Ridge, find a church family near you. Every pin on the map matches a numbered church in the directory below.</p>
+  <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 18px; line-height: 1.6; color: #33435A">From Pink Hill to Swansboro and Maysville to Holly Ridge, find a church family near you. Point to or tap a church on the map to see its information.</p>
 </section>
 
 <section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 56px">
@@ -152,7 +152,7 @@ function renderFilters(){
   filters.innerHTML=towns.map(function(t){var on=t===town;return '<button type="button" data-town="'+esc(t)+'" aria-pressed="'+on+'" style="min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #0F1E33;font:600 14px \'Instrument Sans\',sans-serif;cursor:pointer;background:'+(on?'#0F1E33':'#FFFFFF')+';color:'+(on?'#FFFFFF':'#0F1E33')+'">'+(t==='All'?'All towns':esc(t))+'</button>';}).join('');
 }
 function card(c){
-  return '<article style="display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:24px;background:#FFFFFF;border:1px solid #ECE5D8">'+
+  return '<article id="church-'+c.n+'" style="display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:24px;background:#FFFFFF;border:1px solid #ECE5D8">'+
    '<div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#E8A317;color:#0F1E33;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center">'+c.n+'</span>'+
    '<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h3 style="margin:0;font-family:\'Bricolage Grotesque\',sans-serif;font-size:21px;line-height:1.15;font-weight:700">'+esc(c.name)+'</h3><span style="font-size:14px;font-weight:600;color:#23753A">'+esc(c.town)+'</span></div></div>'+
    '<div style="display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45;color:#33435A"><span><b style="color:#0F1E33">Pastor:</b> '+esc(c.pastor)+'</span>'+
@@ -172,7 +172,10 @@ function render(){
 filters.addEventListener('click',function(e){var b=e.target.closest('button[data-town]');if(!b)return;town=b.getAttribute('data-town');renderFilters();render();});
 input.addEventListener('input',render);
 renderFilters();render();
+// Used by church-map.js: shows every church again if a search or town filter hides the one wanted.
+window.NRBA_DIRECTORY={churches:CHURCHES,show:function(n){if(!document.getElementById('church-'+n)){town='All';input.value='';renderFilters();render();}return document.getElementById('church-'+n);}};
 })();
 </script>
+<script src="church-map.js"></script>
 </body>
 </html>
