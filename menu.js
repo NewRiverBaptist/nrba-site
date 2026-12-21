@@ -48,3 +48,10 @@
   if(!document.querySelector('.header-actions')||document.getElementById('search-js'))return;
   var s=document.createElement('script');s.id='search-js';s.src='search.js';document.body.appendChild(s);
 })();
+
+/* Pinned header: adds a soft shadow and a slimmer header on phones once the page scrolls. */
+(function(){
+  var on=false;
+  function check(){var s=window.scrollY>8;if(s!==on){on=s;document.body.classList.toggle('is-scrolled',s);}}
+  window.addEventListener('scroll',check,{passive:true});check();
+})();

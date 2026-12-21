@@ -52,6 +52,16 @@ button{cursor:pointer}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
 .tabs button{border:0;background:none;padding:12px 4px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
+.subm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;margin:4px 0 10px;padding-top:6px}
+.subm{position:relative;display:flex;align-items:center;gap:8px;padding:10px 9px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-width:0}
+.subm:hover{border-color:var(--ink)}
+.subm svg{flex:0 0 auto;color:var(--blue)}
+.subm .nm{font-weight:700;font-size:12.5px;line-height:1.25;min-width:0}
+.subm.fresh{border-color:#E0261B;background:#FFF6F5}
+.subm.fresh svg{color:#E0261B}
+.nbadge{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#E0261B;color:#fff;font-weight:800;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.tabs button{position:relative}
+.tabs button .nbadge{top:2px;right:6px;min-width:19px;height:19px;font-size:11px;padding:0 5px}
 .pane{padding:16px;display:none}
 .pane.on{display:block}
 .pane h3{margin:18px 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -189,6 +199,10 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
         <button class="btn full" id="discardBtn">Discard my unpublished changes to this page</button>
       </div>
       <div class="pane" id="pane-site">
+        <h3>New submissions</h3>
+        <p class="hint">A red number shows new form submissions since you last opened that list on this computer. Open a list to clear its number.</p>
+        <div class="subm-grid" id="submGrid"><p class="hint">Checking the forms…</p></div>
+        <button class="btn full" id="submRefresh" style="margin-bottom:6px">Check for new submissions</button>
         <h3>Live events</h3>
         <p class="hint">Events on the website come from the association's Google Calendar. Add or change events there and the website updates by itself.</p>
         <div class="field"><label for="cfgCal">Google Calendar address</label><input type="text" id="cfgCal"></div>
@@ -990,7 +1004,7 @@ function loadCfg(){
 }
 function fillCfg(){
     if(S.cfgObj){$('#cfgCal').value=S.cfgObj.calendarId||'';$('#cfgKey').value=/PASTE/i.test(S.cfgObj.apiKey||'')?'':(S.cfgObj.apiKey||'');
-      $('#cfgNl').value=/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||'')?'':(S.cfgObj.newsletterUrl||'');$('#cfgSignup').value=S.cfgObj.newsletterSignupUrl||'';$('#cfgRsvp').value=S.cfgObj.rsvpUrl||'';$('#cfgGive').value=S.cfgObj.giveUrl||'';$('#cfgTrailer').value=S.cfgObj.trailerInterestUrl||'';$('#cfgDecision').value=S.cfgObj.decisionUrl||'';$('#cfgConnect').value=S.cfgObj.connectUrl||'';$('#cfgHappening').value=S.cfgObj.happeningFormUrl||'';$('#cfgConnectSheet').value=S.cfgObj.connectSheetUrl||'';$('#cfgDecisionSheet').value=S.cfgObj.decisionSheetUrl||'';$('#cfgTrailerSheet').value=S.cfgObj.trailerSheetUrl||'';$('#cfgRsvpSheet').value=S.cfgObj.rsvpSheetUrl||'';$('#cfgSheet').value=S.cfgObj.subscriberSheetUrl||'';$('#cfgCount').value=S.cfgObj.subscriberCountUrl||'';$('#cfgContact').value=S.cfgObj.contactFormUrl||'';$('#cfgGaMid').value=S.cfgObj.gaMeasurementId||'';$('#cfgGaProp').value=S.cfgObj.gaPropertyId||'';$('#cfgGaClient').value=S.cfgObj.gaClientId||'';showNl();checkSubscribers();checkHappenings();checkMessages();}
+      $('#cfgNl').value=/^newsletter\.pdf/.test(S.cfgObj.newsletterUrl||'')?'':(S.cfgObj.newsletterUrl||'');$('#cfgSignup').value=S.cfgObj.newsletterSignupUrl||'';$('#cfgRsvp').value=S.cfgObj.rsvpUrl||'';$('#cfgGive').value=S.cfgObj.giveUrl||'';$('#cfgTrailer').value=S.cfgObj.trailerInterestUrl||'';$('#cfgDecision').value=S.cfgObj.decisionUrl||'';$('#cfgConnect').value=S.cfgObj.connectUrl||'';$('#cfgHappening').value=S.cfgObj.happeningFormUrl||'';$('#cfgConnectSheet').value=S.cfgObj.connectSheetUrl||'';$('#cfgDecisionSheet').value=S.cfgObj.decisionSheetUrl||'';$('#cfgTrailerSheet').value=S.cfgObj.trailerSheetUrl||'';$('#cfgRsvpSheet').value=S.cfgObj.rsvpSheetUrl||'';$('#cfgSheet').value=S.cfgObj.subscriberSheetUrl||'';$('#cfgCount').value=S.cfgObj.subscriberCountUrl||'';$('#cfgContact').value=S.cfgObj.contactFormUrl||'';$('#cfgGaMid').value=S.cfgObj.gaMeasurementId||'';$('#cfgGaProp').value=S.cfgObj.gaPropertyId||'';$('#cfgGaClient').value=S.cfgObj.gaClientId||'';showNl();checkSubscribers();checkHappenings();checkMessages();checkSubm();}
 }
 /* Settings changes are kept on this computer too, so a reload doesn't lose them. */
 function cfgTouched(){
@@ -1023,7 +1037,7 @@ $('#pdfIn').addEventListener('change',function(e){var f=e.target.files&&e.target
 [['#openDecisionSheet','decisionSheetUrl','Gospel responses'],['#openConnectSheet','connectSheetUrl','Get connected list'],['#openTrailerSheet','trailerSheetUrl','trailer interest list'],['#openRsvpSheet','rsvpSheetUrl','RSVP list']].forEach(function(x){$(x[0]).addEventListener('click',function(){var u=S.cfgObj&&S.cfgObj[x[1]];if(!u){toast('Paste the '+x[2]+' link above first.',true);return;}window.open(u,'_blank','noopener');});});
 $('#openSubs').addEventListener('click',function(){var u=S.cfgObj&&S.cfgObj.subscriberSheetUrl;if(!u){toast('Paste the subscriber list link above first.',true);return;}markSubsSeen();window.open(u,'_blank','noopener');});
 function subsKey(){return 'nrba-subs-seen:'+auth.owner+'/'+auth.repo;}
-function markSubsSeen(){if(S.subCount!=null)store.set(subsKey(),S.subCount);$('#subTab').hidden=true;}
+function markSubsSeen(){if(S.subCount!=null)store.set(subsKey(),S.subCount);$('#subTab').hidden=true;renderSubm();}
 function checkSubscribers(){
   var u=S.cfgObj&&S.cfgObj.subscriberCountUrl,sheet=S.cfgObj&&S.cfgObj.subscriberSheetUrl;
   if(!u||!/^https:\/\//.test(u))return;
@@ -1037,7 +1051,7 @@ $('#subTab').addEventListener('click',function(e){if(!(S.cfgObj&&S.cfgObj.subscr
 setInterval(function(){if(auth&&S.cfgObj)checkSubscribers();},10*60*1000);
 /* ============ contact form messages: the script shares only how many there are; the messages stay in the private Google Sheet ============ */
 function msgsKey(){return 'nrba-msgs-seen:'+auth.owner+'/'+auth.repo;}
-function markMsgsSeen(){if(S.msgCount!=null)store.set(msgsKey(),S.msgCount);$('#msgTab').hidden=true;}
+function markMsgsSeen(){if(S.msgCount!=null)store.set(msgsKey(),S.msgCount);$('#msgTab').hidden=true;renderSubm();}
 function checkMessages(){
   var u=S.cfgObj&&S.cfgObj.contactFormUrl;if(!auth||!u||!/^https:\/\/script\.google\.com\//.test(u))return;
   fetch(u,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -1063,7 +1077,7 @@ function checkHappenings(){
     var items=(res[0]&&res[0].items)||[],data=res[1].data,done=data.reviewed||[];
     var today=new Date().toISOString().slice(0,10);
     S.hapPending=items.filter(function(h){return done.indexOf(h.id)<0&&(h.end||h.date||today)>=today;});
-    var n=S.hapPending.length;$('#hapCount').textContent=n;$('#hapTab').hidden=!n;
+    var n=S.hapPending.length;$('#hapCount').textContent=n;$('#hapTab').hidden=!n;renderSubm();
   }).catch(function(){});
 }
 function hapRow(h,i){
@@ -1090,13 +1104,71 @@ function openHappenings(){
       }).then(function(){
         box.innerHTML='<p><b>'+esc(h.church)+'</b>: '+(ok?'approved. It will show on the site within a minute or two.':'dismissed.')+'</p>';
         S.hapPending=S.hapPending.filter(function(x){return x.id!==h.id;});
-        var n=S.hapPending.length;$('#hapCount').textContent=n;$('#hapTab').hidden=!n;
+        var n=S.hapPending.length;$('#hapCount').textContent=n;$('#hapTab').hidden=!n;renderSubm();
       }).catch(function(err){toast('Could not save: '+err.message,true);$$('button',box).forEach(function(x){x.disabled=false;});});
     });});
   });
 }
 $('#hapTab').addEventListener('click',openHappenings);
 setInterval(function(){if(auth&&S.cfgObj)checkHappenings();},10*60*1000);
+
+/* ============ red badges: new submissions on every form (numbers only; the answers stay in the private Google Sheets) ============ */
+var SUBM_FORMS=[
+  {k:'msgs',name:'Contact messages'},
+  {k:'signup',name:'Newsletter sign-ups'},
+  {k:'happening',name:'Church happenings to review'},
+  {k:'mission',name:'Send Me! mission trip applications'},
+  {k:'connect',name:'Pastoring Together “Get connected”'},
+  {k:'decision',name:'Gospel responses'},
+  {k:'rsvp',name:'Christmas dinner RSVPs'},
+  {k:'trailer',name:'Block Party Trailer interest'},
+  {k:'ark-trip',name:'Ark trip sign-ups'}];
+S.subm={counts:{},sheets:{}};
+var DOC_ICON='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6"/></svg>';
+function submKey(k){if(k==='msgs')return msgsKey();if(k==='signup')return subsKey();return 'nrba-seen:'+k+':'+auth.owner+'/'+auth.repo;}
+function submFresh(k){
+  if(!S.subm)return 0;
+  if(k==='happening')return (S.hapPending||[]).length;
+  var n=S.subm.counts[k];if(n==null||!auth)return 0;
+  var key=submKey(k),seen=store.get(key,null);
+  if(seen==null){store.set(key,n);return 0;}            // first time on this computer: start counting from now
+  if(seen>n){store.set(key,n);return 0;}                 // a row was deleted from the sheet
+  return n-seen;}
+function submSheet(k){
+  if(k==='msgs')return S.msgSheet||S.subm.sheets.msgs||'';
+  if(k==='signup')return (S.cfgObj&&S.cfgObj.subscriberSheetUrl)||S.subm.sheets.signup||'';
+  return S.subm.sheets[k]||'';}
+function renderSubm(){
+  var g=$('#submGrid');if(!g||!auth||!S.subm)return;var total=0;
+  g.innerHTML=SUBM_FORMS.map(function(f){
+    var n=submFresh(f.k);total+=n;
+    return '<button type="button" class="subm'+(n?' fresh':'')+'" data-k="'+f.k+'" title="'+(n?n+' new since you last looked':'Nothing new')+'">'+DOC_ICON+'<span class="nm">'+esc(f.name)+'</span>'+(n?'<span class="nbadge">'+(n>99?'99+':n)+'</span>':'')+'</button>';
+  }).join('');
+  var tb=document.querySelector('.tabs button[data-tab="site"]');
+  if(tb){var b=tb.querySelector('.nbadge');if(total){if(!b){b=document.createElement('span');b.className='nbadge';tb.appendChild(b);}b.textContent=total>99?'99+':total;tb.title=total+' new form submission'+(total>1?'s':'');}else if(b){b.remove();tb.title='';}}
+}
+function markSubmSeen(k){
+  var n=S.subm.counts[k];if(n!=null)store.set(submKey(k),n);
+  if(k==='msgs')$('#msgTab').hidden=true;if(k==='signup')$('#subTab').hidden=true;
+  renderSubm();}
+$('#submGrid').addEventListener('click',function(e){
+  var b=e.target.closest('.subm');if(!b)return;var k=b.dataset.k;
+  if(k==='happening'){if((S.hapPending||[]).length)openHappenings();else toast('No church happenings are waiting for review.');return;}
+  var u=submSheet(k);
+  if(!/^https:\/\/docs\.google\.com\//.test(u)){toast('That list isn’t connected yet.',true);return;}
+  markSubmSeen(k);window.open(u,'_blank','noopener');});
+function feedUrl(u){return u&&/^https:\/\/script\.google\.com\//.test(u)?u+(u.indexOf('?')<0?'?':'&')+'feed=counts':'';}
+function getJson(u){return u?fetch(u,{cache:'no-store'}).then(function(r){return r.json();}):Promise.reject();}
+function checkSubm(){
+  if(!auth||!S.cfgObj)return;var c=S.cfgObj;
+  var jobs=[
+    getJson(feedUrl(c.subscriberCountUrl)).then(function(j){Object.keys(j.counts||{}).forEach(function(k){S.subm.counts[k]=+j.counts[k]||0;});Object.keys(j.sheets||{}).forEach(function(k){S.subm.sheets[k]=j.sheets[k];});}),
+    getJson(feedUrl(c.missionFormUrl)).then(function(j){Object.keys(j.counts||{}).forEach(function(k){S.subm.counts[k]=+j.counts[k]||0;});Object.keys(j.sheets||{}).forEach(function(k){S.subm.sheets[k]=j.sheets[k];});}),
+    getJson(/^https:\/\/script\.google\.com\//.test(c.contactFormUrl||'')?c.contactFormUrl:'').then(function(j){var n=parseInt(j&&j.count,10);if(!isNaN(n))S.subm.counts.msgs=n;if(/^https:\/\/docs\.google\.com\//.test(j.sheet||''))S.subm.sheets.msgs=j.sheet;})];
+  jobs.forEach(function(p){p.then(renderSubm,function(){});});
+}
+$('#submRefresh').addEventListener('click',function(){checkSubm();checkHappenings();toast('Checking the forms…');});
+setInterval(function(){if(auth&&S.cfgObj)checkSubm();},5*60*1000);
 
 /* ============ go back to an earlier version ============ */
 /* A "version" is everything saved by one publish. Going back adds a new version on top, so nothing is erased and it can be undone. */
