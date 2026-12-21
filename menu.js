@@ -41,3 +41,10 @@
   function go(){if(window.NRBA_CONFIG){init();return;}var s=document.createElement('script');s.src='site-config.js';s.onload=init;document.head.appendChild(s);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+
+/* Site search: adds the magnifying glass to the header (search.js). */
+(function(){
+  try{if(window.top!==window.self)return;}catch(e){return;}
+  if(!document.querySelector('.header-actions')||document.getElementById('search-js'))return;
+  var s=document.createElement('script');s.id='search-js';s.src='search.js';document.body.appendChild(s);
+})();

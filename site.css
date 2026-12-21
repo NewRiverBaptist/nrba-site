@@ -117,3 +117,26 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 .jb-btn.alt{background:transparent;color:#0F1E33}.jb-btn.alt:hover{background:#F2ECE1}
 .jb-empty{margin:0;font-size:17px;color:#4A5568}
 @media (max-width:640px){.jb-card{padding:24px 20px}}
+
+/* Site search */
+.btn-search{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:48px;height:48px;padding:0;border-radius:999px;border:2px solid #0F1E33;background:#fff;color:#0F1E33;cursor:pointer}
+.btn-search:hover,.btn-search:focus-visible{background:#0F1E33;color:#fff}
+@media (max-width:820px){.header-inner{position:relative}.btn-search{position:absolute;top:14px;right:32px;width:46px;height:46px}}
+@media (max-width:600px){.btn-search{right:20px}}
+.search-overlay{position:fixed;inset:0;z-index:1000;background:rgba(15,30,51,.72);display:flex;justify-content:center;align-items:flex-start;padding:6vh 16px 16px;overflow-y:auto}
+.search-overlay[hidden]{display:none}
+.search-inner{width:100%;max-width:760px;background:#FBF8F3;border-radius:28px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.search-bar{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #0F1E33;border-radius:999px;padding:6px 6px 6px 18px;color:#0F1E33}
+.search-bar input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 18px 'Instrument Sans',sans-serif;color:#0F1E33;padding:10px 0}
+.search-bar input::-webkit-search-cancel-button{display:none}
+.search-close{flex:0 0 auto;border:0;border-radius:999px;background:#0F1E33;color:#fff;font:700 14px 'Instrument Sans',sans-serif;padding:11px 16px;cursor:pointer}
+.search-status{margin:14px 6px 6px;font-size:15px;color:#4A5568}
+.search-status a{color:#0A6A99}
+.search-results{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.search-results a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid #ECE5D8;text-decoration:none;color:#0F1E33}
+.search-results a:hover,.search-results a:focus-visible{border-color:#1E8BC8;box-shadow:0 0 0 2px #E3F1FA}
+.sr-where{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0A6A99}
+.sr-title{font:700 19px 'Bricolage Grotesque',sans-serif;line-height:1.2}
+.sr-snip{font-size:15px;line-height:1.5;color:#4A5568}
+.sr-snip mark{background:#FDE9B0;color:inherit;padding:0 2px;border-radius:3px}
+@media (max-width:520px){.search-overlay{padding:12px 10px}.search-inner{padding:14px;border-radius:22px}.search-bar input{font-size:16px}}
