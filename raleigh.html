@@ -9,6 +9,10 @@
 <meta property="og:image" content="https://media.ncbaptist.org/wp-content/uploads/2027-DMC-Raleigh-Web-Header_English-1024x576.jpg">
 <link rel="icon" href="favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F2ECE1,#101c26);--ink:light-dark(#14293a,#eef4f8);--btn:light-dark(#0F1E33,#F2C25E);--on:light-dark(#ffffff,#14293a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -32,7 +36,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetic
 .pick label:has(input:checked){background:#E3F1FA;font-weight:bold}
 .card .note{margin:24px 0 0;padding:16px;background:#FFF4D9;border:1px solid #E8A317}
 .card button{min-height:50px;margin:6px 0 14px;padding:12px 28px;border:0;border-radius:25px;background:#C9361F;color:#fff;font:bold 17px Arial,Helvetica,sans-serif;cursor:pointer}.card button:disabled{opacity:.6}
-#r-msg{margin:18px 0 8px;font-weight:bold;color:#B42B17}.card .small{font-size:14px;color:#4A5568;margin:0}.done:focus{outline:none}#register{scroll-margin-top:12px}
+#r-msg{margin:18px 0 8px;font-weight:bold;color:#B42B17}.card .small{font-size:14px;color:#4A5568;margin:0}.done:focus{outline:none}#register{scroll-margin-top:0}
 .row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid #E3DBCC}.row:last-child{border-bottom:0}.pick.one .row label{border-bottom:0}.pick.one:has(.row){overflow:visible}
 .row:has(input:checked){background:#E3F1FA}
 .card .ab{width:auto;min-height:44px;margin:0;padding:6px 14px;background:none;color:#0A6A99;font-size:14px;text-decoration:underline;border-radius:8px}
@@ -41,9 +45,42 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetic
 @media(hover:hover) and (pointer:fine){.hv{display:inline}.tp{display:none}
 .row:not(.open):hover .ds,.row:not(.open):has(:focus-visible) .ds{display:block;position:absolute;z-index:5;left:40px;right:14px;top:calc(100% - 4px);padding:12px 14px;background:#0F1E33;color:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(15,30,51,.3);pointer-events:none}}
 @media(max-width:480px){.card{padding:24px 18px}.card button{width:100%}}
+/* Site header, same as the other pages */
+.topbar,.site-header,.xmas-bar{color-scheme:light;font-family:'Instrument Sans',system-ui,sans-serif;line-height:normal}.site-header .brand{line-height:0}
 </style></head><body>
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="topbar-contact"><a href="tel:9103473146">910-347-3146</a><a href="mailto:ministryassistant@newriverbaptist.com">ministryassistant@newriverbaptist.com</a></div>
+    <nav class="stripes" aria-label="Ministry areas"><a href="pastoring-together.html" data-label="Pastoring Together" aria-label="Pastoring Together" style="background:#1E8BC8"></a><a href="church-health.html" data-label="Church Health" aria-label="Church Health" style="background:#2E9A4E"></a><a href="mission-partnerships.html" data-label="Mission Partnerships" aria-label="Mission Partnerships" style="background:#E8A317"></a><a href="events.html" data-label="Events &amp; News" aria-label="Events and News" style="background:#DB4430"></a></nav>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand" aria-label="New River Baptist Association home"><img src="logo.png" alt="New River Baptist Association — Connecting Churches, Changing the World"></a>
+    <div class="header-actions">
+      <a href="gospel.html" class="btn-gospel">The Gospel</a>
+      <a href="happenings.html" class="btn-give btn-happen">Happenings</a>
+      <a href="index.html#give" class="btn-give">Give</a>
+      <button type="button" class="btn-menu" id="menu-open" aria-expanded="false" aria-controls="site-menu">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+<div class="menu-overlay" id="site-menu" hidden>
+  <div class="wrap menu-inner">
+    <div class="menu-top">
+      <img src="logo-white.png" alt="New River Baptist Association">
+      <button type="button" class="btn-close" id="menu-close">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        Close
+      </button>
+    </div>
+    <nav class="menu-grid" aria-label="Main menu"></nav>
+  </div>
+</div>
 <div id="wrap"><div id="mail"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:600px;border-collapse:collapse;background-color:#ffffff;background-image:url('nrba-email-watermark.png');background-repeat:repeat-y;background-position:center top;background-size:100% auto;font-family:Arial,Helvetica,sans-serif;color:#0F1E33;">
-<tr><td align="center" bgcolor="#ffffff" style="background-color:#ffffff;padding:22px 24px 20px;text-align:center;"><img src="logo.png" width="380" alt="New River Baptist Association" style="display:block;margin:0 auto;width:380px;max-width:100%;height:auto;border:0;"></td></tr>
 <tr><td style="padding:0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td width="25%" height="8" bgcolor="#1E8BC8" style="background-color:#1E8BC8;height:8px;font-size:0;line-height:0;">&nbsp;</td><td width="25%" height="8" bgcolor="#2E9A4E" style="background-color:#2E9A4E;height:8px;font-size:0;line-height:0;">&nbsp;</td><td width="25%" height="8" bgcolor="#E8A317" style="background-color:#E8A317;height:8px;font-size:0;line-height:0;">&nbsp;</td><td width="25%" height="8" bgcolor="#DB4430" style="background-color:#DB4430;height:8px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
 <tr><td bgcolor="#3e4850" style="background-color:#3e4850;padding:0;font-size:22px;line-height:30px;"><a href="https://ncbaptist.org/disciple-making-conference/" style="color:#ffffff;text-decoration:none;"><img id="banner" src="https://media.ncbaptist.org/wp-content/uploads/2027-DMC-Raleigh-Web-Header_English-1024x576.jpg" width="600" alt="Disciple-Making Conference, February 18, 2027, Providence Church, Raleigh" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a></td></tr>
 <tr><td bgcolor="#0F1E33" style="background-color:#0F1E33;padding:18px 28px;text-align:center;">
@@ -127,6 +164,8 @@ If enough of us are going, I would like us to travel as a group. The time on the
 <button type="button" id="r-again">Register another person</button></div>
 </section>
 </div>
+<script src="menu-data.js"></script>
+<script src="menu.js"></script>
 <script src="site-config.js"></script>
 <script src="raleigh-form.js?v=3"></script>
 </body></html>
