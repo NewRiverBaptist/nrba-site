@@ -150,3 +150,11 @@ html{scroll-padding-top:96px}
   body.is-scrolled .site-header .header-inner{padding-top:8px;padding-bottom:8px;row-gap:8px}
   body.is-scrolled .site-header .brand img{max-width:150px}
   body.is-scrolled .btn-search{top:8px;width:40px;height:40px}}
+
+/* Christmas Eve button (added by menu.js until December 24, 2026): in the header on wide screens, its own bar above the header on smaller ones */
+.btn-xmas{display:inline-flex;align-items:center;justify-content:center;padding:4px;border-radius:999px;background:repeating-linear-gradient(115deg,#14693A 0 14px,#fff 14px 18px,#14693A 18px 32px);color:#fff;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap}
+.btn-xmas span{padding:10px 18px;border-radius:999px;background:#C4202B;color:#fff}
+.btn-xmas:hover span,.btn-xmas:focus-visible span{background:#9E1620}
+.xmas-bar{display:none;background:#0E4D2A;padding:9px 14px;text-align:center}
+@media (max-width:1240px){.header-actions .btn-xmas{display:none}.xmas-bar{display:block}.xmas-bar .btn-xmas{font-size:17px}.xmas-bar .btn-xmas span{padding:11px 22px}}
+@media (max-width:360px){.xmas-bar .btn-xmas{font-size:15px}.xmas-bar .btn-xmas span{padding:11px 14px}}

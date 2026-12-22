@@ -246,6 +246,15 @@
       "image": "hl-bearcreek.jpg"
     },
     {
+      "church": "Bethany Baptist",
+      "text": "Christmas candlelight service, with donuts and hot chocolate afterward",
+      "when": "Wed, Dec 23, 7 PM · Richlands",
+      "link": "https://www.facebook.com/the9mile",
+      "ends": "2026-12-23",
+      "image": "hl-bethany.jpg",
+      "imagePos": "bottom"
+    },
+    {
       "church": "Hope Church",
       "text": "Christmas Eve service, with Galilee Missionary Baptist joining in worship",
       "when": "Thu, Dec 24, 5 PM · 1522 Burgaw Hwy",
@@ -358,6 +367,22 @@
       "link": "https://www.facebook.com/ntsbcfam",
       "ends": "2026-12-24",
       "image": "hl-ntsbc.jpg"
+    },
+    {
+      "church": "Brookwood Baptist",
+      "text": "Christmas Eve candlelight service",
+      "when": "Thu, Dec 24, 5 PM · Jacksonville",
+      "link": "https://www.facebook.com/BrookwoodNC",
+      "ends": "2026-12-24",
+      "image": "hl-brookwood.jpg"
+    },
+    {
+      "church": "Tar Landing Baptist",
+      "text": "Christmas Eve Lord’s Supper service",
+      "when": "Thu, Dec 24, 6 PM · Jacksonville",
+      "link": "https://www.facebook.com/TLBCJacksonvilleNC",
+      "ends": "2026-12-24",
+      "image": "hl-tarlanding.jpg"
     },
     {
       "church": "North Topsail Shores Baptist",

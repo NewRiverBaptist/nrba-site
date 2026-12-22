@@ -55,3 +55,14 @@
   function check(){var s=window.scrollY>8;if(s!==on){on=s;document.body.classList.toggle('is-scrolled',s);}}
   window.addEventListener('scroll',check,{passive:true});check();
 })();
+
+/* Christmas Eve button: shows on every page and takes itself down after December 24, 2026. */
+(function(){
+  if(new Date()>=new Date(2026,11,25))return;
+  var header=document.querySelector('.site-header'),actions=document.querySelector('.header-actions');
+  if(!header||!actions||document.querySelector('.btn-xmas'))return;
+  var here=/christmas-eve(\.html)?$/.test(location.pathname);
+  function link(){var a=document.createElement('a');a.href='christmas-eve.html';a.className='btn-xmas';a.innerHTML='<span>Upcoming Christmas Eve Services</span>';if(here)a.setAttribute('aria-current','page');return a;}
+  actions.insertBefore(link(),actions.firstChild);
+  var bar=document.createElement('div');bar.className='xmas-bar';bar.appendChild(link());header.parentNode.insertBefore(bar,header);
+})();

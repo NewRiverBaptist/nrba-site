@@ -12,7 +12,7 @@
   // Pages that are always searched (menu pages are added automatically).
   var PAGES = ['index.html', 'gospel.html', 'about.html', 'contact.html', 'pastoring-together.html', 'church-health.html',
     'carenet.html', 'resources.html', 'mission-partnerships.html', 'church-planting.html', 'send-me.html', 'ark-trip.html',
-    'around-the-association.html', 'happenings.html', 'jobs.html', 'events.html', 'calendar.html', 'our-churches.html'];
+    'around-the-association.html', 'happenings.html', 'christmas-eve.html', 'jobs.html', 'events.html', 'calendar.html', 'our-churches.html'];
 
   // Best matches for common searches: title, link, short description, keywords people might type.
   var QUICK = [
