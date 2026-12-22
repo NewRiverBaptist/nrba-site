@@ -15,6 +15,10 @@
     $('r-spbox').hidden = !y; $('r-spouse').required = y;
   }
   form.addEventListener('change', function (e) { if (e.target.name === 'isspouse') spouse(); });
+  form.addEventListener('click', function (e) { // opens or closes a breakout summary
+    if (!e.target.classList.contains('ab')) return;
+    e.target.setAttribute('aria-expanded', String(e.target.parentNode.classList.toggle('open')));
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!/^https:\/\/script\.google\.com\//.test(url)) { msg.textContent = 'Online registration isn\u2019t ready yet. ' + HELP; return; }
