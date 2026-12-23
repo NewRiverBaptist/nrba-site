@@ -1,4 +1,6 @@
 *{box-sizing:border-box}
+/* Keep phones from forcing their own dark colors (it hid the logo) */
+html{color-scheme:only light}
 html{scroll-behavior:smooth}
 body{margin:0;background:#FBF8F3;color:#0F1E33;font-family:'Instrument Sans',system-ui,sans-serif}
 img{max-width:100%}
@@ -158,3 +160,5 @@ html{scroll-padding-top:96px}
 .xmas-bar{display:none;background:#0E4D2A;padding:9px 14px;text-align:center}
 @media (max-width:1240px){.header-actions .btn-xmas{display:none}.xmas-bar{display:block}.xmas-bar .btn-xmas{font-size:17px}.xmas-bar .btn-xmas span{padding:11px 22px}}
 @media (max-width:360px){.xmas-bar .btn-xmas{font-size:15px}.xmas-bar .btn-xmas span{padding:11px 14px}}
+/* Trip schedules: stack the day label above the details on narrow phones */
+@media (max-width:420px){#vision-trips article{padding:22px!important}#vision-trips article>div[style*="gap: 18px"]{flex-direction:column;gap:8px!important}}
