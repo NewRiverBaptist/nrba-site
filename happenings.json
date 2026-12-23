@@ -1,7 +1,38 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-22",
   "note": "Spotlights for Around the Association, in the order they show. Added and changed in the website editor (Spotlights button). Each item hides itself after its expires date. An item can have one picture (image, imagePos) or several that slide (images: a list of {src, pos}). When refreshing this file, keep every item that has not expired, along with its pictures.",
   "items": [
+    {
+      "title": "Ministers & wives celebrate Christmas",
+      "church": "New River Baptist Association",
+      "summary": "Ministers and wives from across our association gathered Friday, December 18, in the fellowship hall at Calvary Baptist Church for a steak dinner and a white elephant gift exchange.",
+      "tag": "Pastoring Together",
+      "color": "red",
+      "image": "christmas-dinner-room.jpg",
+      "images": [
+        {
+          "src": "christmas-dinner-room.jpg"
+        },
+        {
+          "src": "christmas-dinner-couple.jpg"
+        },
+        {
+          "src": "christmas-dinner-photo-frame.jpg"
+        },
+        {
+          "src": "christmas-dinner-buffet.jpg"
+        },
+        {
+          "src": "christmas-dinner-gifts.jpg"
+        },
+        {
+          "src": "christmas-dinner-smile.jpg"
+        }
+      ],
+      "date": "2026-12-18",
+      "expires": "2027-01-31",
+      "link": "events.html#christmas-dinner"
+    },
     {
       "title": "Eastview burns the note on its land",
       "church": "Eastview Baptist Church",
@@ -134,10 +165,38 @@
     },
     {
       "church": "NRBA",
-      "text": "Ministers & Wives Christmas steak dinner and gift exchange",
-      "when": "Fri, Dec 18, 6:30 PM · Calvary Baptist",
+      "text": "Ministers and wives celebrated Christmas together. See the photos",
+      "when": "Fri, Dec 18 · Calvary Baptist",
       "link": "events.html#christmas-dinner",
-      "ends": "2026-12-18",
+      "ends": "2027-01-15",
+      "image": "christmas-dinner-room.jpg",
+      "images": [
+        {
+          "src": "christmas-dinner-room.jpg"
+        },
+        {
+          "src": "christmas-dinner-couple.jpg"
+        },
+        {
+          "src": "christmas-dinner-photo-frame.jpg"
+        },
+        {
+          "src": "christmas-dinner-buffet.jpg"
+        },
+        {
+          "src": "christmas-dinner-gifts.jpg"
+        },
+        {
+          "src": "christmas-dinner-smile.jpg"
+        }
+      ]
+    },
+    {
+      "church": "NRBA",
+      "text": "Disciple-Making Conference in Raleigh for pastors and wives",
+      "when": "Thu, Feb 18, 2027 · Register by Dec 30",
+      "link": "raleigh.html",
+      "ends": "2027-02-18",
       "image": "pastoring.jpg"
     },
     {
