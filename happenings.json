@@ -380,17 +380,17 @@
     },
     {
       "church": "Enon Chapel Baptist",
-      "text": "CANCELLED: Christmas Eve candlelight service",
-      "when": "Thu, Dec 24 · Cancelled out of caution",
+      "text": "Christmas candlelight and Lord’s Supper service, moved from Christmas Eve to Sunday",
+      "when": "NEW DATE: Sun, Dec 27, 11 AM · Midway Park",
       "link": "https://www.facebook.com/EnonChapelJax",
-      "ends": "2026-12-24",
+      "ends": "2026-12-27",
       "image": "hl-enon.jpg"
     },
     {
       "church": "First Baptist Maysville",
-      "text": "Christmas Eve service",
-      "when": "Thu, Dec 24, 5 PM",
-      "link": "https://www.firstbaptistmaysville.com/event/christmas-eve-service",
+      "text": "CANCELLED: Christmas Eve service",
+      "when": "Thu, Dec 24 · Cancelled because of the weather",
+      "link": "https://www.facebook.com/firstbaptistmaysville",
       "ends": "2026-12-24",
       "image": "hl-fbcmaysville.jpg"
     },
