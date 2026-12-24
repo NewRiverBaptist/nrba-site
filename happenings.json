@@ -413,11 +413,18 @@
     },
     {
       "church": "Living Hope Community Church",
-      "text": "Christmas Eve candlelight service",
-      "when": "Thu, Dec 24, 6 PM · Jacksonville",
-      "link": "https://livinghopejacksonville.org/calendar",
+      "text": "CANCELLED: Christmas Eve candlelight service",
+      "when": "Thu, Dec 24 · Cancelled because of the weather",
+      "link": "https://www.facebook.com/livinghopejacksonville",
       "ends": "2026-12-24",
       "image": "hl-livinghope.jpg"
+    },
+    {
+      "church": "Pillar Church of Topsail",
+      "text": "CANCELLED: Christmas Eve candlelight service",
+      "when": "Thu, Dec 24 · Cancelled",
+      "link": "https://www.facebook.com/pillartopsail",
+      "ends": "2026-12-24"
     },
     {
       "church": "North Topsail Shores Baptist",
