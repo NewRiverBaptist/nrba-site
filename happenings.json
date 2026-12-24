@@ -355,9 +355,9 @@
     },
     {
       "church": "Centerview Baptist",
-      "text": "Sanctuary Choir Christmas cantata and a Christmas Eve candlelight service",
-      "when": "Dec 20 & Dec 24, 6:30 PM · More in the December CrossTalk",
-      "link": "https://centerviewbaptistchurch.com/files/2612-CrossTalk.pdf",
+      "text": "CANCELLED: Christmas Eve candlelight service",
+      "when": "Thu, Dec 24 · Cancelled because of the weather",
+      "link": "https://www.facebook.com/CenterviewBaptistChurch",
       "ends": "2026-12-24",
       "image": "hl-centerview-crosstalk.jpg",
       "imagePos": "top"
@@ -372,17 +372,17 @@
     },
     {
       "church": "Eastview Baptist",
-      "text": "Christmas Eve service",
-      "when": "Thu, Dec 24, 4:30 PM · Swansboro High School",
+      "text": "CANCELLED: Christmas Eve service",
+      "when": "Thu, Dec 24 · Cancelled because of the weather",
       "link": "https://www.facebook.com/EastviewBaptistCommunity",
       "ends": "2026-12-24",
       "image": "hl-eastview.jpg"
     },
     {
       "church": "Enon Chapel Baptist",
-      "text": "Christmas Eve candlelight service",
-      "when": "Thu, Dec 24, 5 PM · Midway Park",
-      "link": "https://www.facebook.com/EnonChapelJax/upcoming_hosted_events",
+      "text": "CANCELLED: Christmas Eve candlelight service",
+      "when": "Thu, Dec 24 · Cancelled out of caution",
+      "link": "https://www.facebook.com/EnonChapelJax",
       "ends": "2026-12-24",
       "image": "hl-enon.jpg"
     },
