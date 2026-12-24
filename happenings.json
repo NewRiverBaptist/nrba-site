@@ -347,8 +347,8 @@
     },
     {
       "church": "Bethlehem Baptist",
-      "text": "Christmas Eve candlelight service",
-      "when": "Thu, Dec 24, 7 PM",
+      "text": "CANCELLED: Christmas Eve candlelight service",
+      "when": "Thu, Dec 24 · Cancelled out of caution",
       "link": "https://www.facebook.com/bethlehembaptistnc",
       "ends": "2026-12-24",
       "image": "hl-bethlehem.jpg"
@@ -428,8 +428,8 @@
     },
     {
       "church": "North Topsail Shores Baptist",
-      "text": "Christmas Eve service",
-      "when": "Thu, Dec 24, 7 PM · Sneads Ferry",
+      "text": "CANCELLED: Christmas Eve service",
+      "when": "Thu, Dec 24 · Cancelled because of the weather",
       "link": "https://www.facebook.com/ntsbcfam",
       "ends": "2026-12-24",
       "image": "hl-ntsbc.jpg"
