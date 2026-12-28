@@ -76,7 +76,7 @@ a.btn{background:#0F1E33;color:#fff;padding:14px 24px;border-radius:999px;font-w
     m.innerHTML='Thank you for your generosity! Please make checks payable to <b>New River Baptist Association</b> and mail them to:'+
       '<span class="addr">New River Baptist Association<br>122 Thompson St.<br>Jacksonville, NC 28540</span>'+
       (forTrailer?'Write <b>Block Party Trailer</b>'+(item?' – <b class="memo-item"></b>':'')+' on the memo line so your gift goes to the trailer fund.':'To give to a specific ministry, write it on the memo line.')+
-      '<br><br>Online giving is coming soon. Questions? Call the office at 910-347-3146.';
+      '<br><br>Online giving is coming soon. Questions? <span style="display:inline-block">Call the office at <span style="white-space:nowrap">910-347-3146</span>.</span>';
     var mi=m.querySelector('.memo-item'); if(mi) mi.textContent=item;
     return;
   }
