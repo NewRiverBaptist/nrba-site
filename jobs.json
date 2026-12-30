@@ -2,26 +2,6 @@
   "note": "Job Board listings. Edited with the Job board button in the website editor. People apply directly to each church.",
   "jobs": [
     {
-      "type": "other",
-      "title": "Worship Leader",
-      "church": "My New River",
-      "location": "Jacksonville, NC",
-      "schedule": "Part-time",
-      "hours": "20 hours a week",
-      "pay": "",
-      "reportsTo": "Jesus",
-      "summary": "Test",
-      "duties": "Know what you're doing,",
-      "qualifications": "",
-      "apply": "",
-      "email": "nrbaptist@yahoo.com",
-      "phone": "",
-      "link": "",
-      "closes": "",
-      "id": "worship-leader-my-new-river",
-      "hidden": false
-    },
-    {
       "id": "pastor-memorial-baptist",
       "type": "ministry",
       "title": "Pastor",
