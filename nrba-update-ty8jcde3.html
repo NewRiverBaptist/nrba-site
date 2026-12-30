@@ -1124,6 +1124,7 @@ setInterval(function(){if(auth&&S.cfgObj)checkHappenings();},10*60*1000);
 
 /* ============ red badges: new submissions on every form (numbers only; the answers stay in the private Google Sheets) ============ */
 var SUBM_FORMS=[
+  {k:'raleigh-2027',name:'Disciple-Making Conference sign-ups',all:true}, // all: people already signed up count as new until the list is first opened
   {k:'msgs',name:'Contact messages'},
   {k:'signup',name:'Newsletter sign-ups'},
   {k:'happening',name:'Church happenings to review'},
@@ -1141,6 +1142,7 @@ function submFresh(k){
   if(k==='happening')return (S.hapPending||[]).length;
   var n=S.subm.counts[k];if(n==null||!auth)return 0;
   var key=submKey(k),seen=store.get(key,null);
+  if(seen==null&&SUBM_FORMS.some(function(f){return f.k===k&&f.all;}))return n;
   if(seen==null){store.set(key,n);return 0;}            // first time on this computer: start counting from now
   if(seen>n){store.set(key,n);return 0;}                 // a row was deleted from the sheet
   return n-seen;}
