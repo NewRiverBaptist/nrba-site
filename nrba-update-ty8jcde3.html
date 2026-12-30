@@ -31,6 +31,15 @@ button{cursor:pointer}
 .hp-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 10px}.hp-pic{border:1px solid var(--line);border-radius:12px;padding:8px}.hp-pic img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:8px;background:#F2ECE1}.hp-pic select{width:100%;margin:6px 0;padding:5px;font-size:13px}.hp-pic .row{gap:4px;flex-wrap:nowrap}.hp-pic .btn{flex:1;padding:5px 4px;font-size:13px}.job-row>img+div{flex:1;min-width:0}.job-row img{width:72px;height:44px;object-fit:cover;border-radius:8px;flex:none;background:#F2ECE1}
 @media (min-width:1300px) and (max-width:1760px){.topbar{gap:4px!important}.topbar .tb-btn,.topbar .seg button{padding-left:6px;padding-right:6px;font-size:13px}.topbar .tb-select{min-width:0;width:120px}}
 .modal.back{width:min(760px,100%)}.gb-row{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 8px}.gb-row>div{flex:1;min-width:0}.gb-row b{display:block;font-size:15px}.gb-row.now{background:#E9F4EC;border-color:#B9DCC2}.gb-row .btn{flex:none}.gb-warn{background:#FBE3DF;border:1px solid #EBC0B8;border-radius:12px;padding:14px 16px;margin:0 0 14px;line-height:1.5}.gb-cols ul{margin:4px 0 14px;max-height:170px;overflow:auto}.gb-frame{width:100%;height:46vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tb-btn.hapAdd{border-color:#E8A317;color:#FFD98A}
+.hf h3{margin:20px 0 8px;font-size:17px}.hf h3:first-child{margin-top:14px}.hf .field label{font-size:14px}.hf .field input,.hf .field select{min-height:44px;font-size:16px;width:100%;padding:9px 11px;border:1px solid #CFC6B5;border-radius:10px;background:#fff}.hf .field .bad{border-color:#C9361F;box-shadow:0 0 0 3px #FBE3DF}.hf .hint{margin:0}.hf [hidden]{display:none!important}
+.hf-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;border:0}.hf-seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #CFC6B5;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer}.hf-seg label:has(input:checked){border-color:var(--ink);background:var(--sand)}.hf-seg input{margin:0;width:18px;height:18px;accent-color:var(--ink)}
+.hf-down{margin:0 0 12px;font-size:14px}.hf-link{border:0;background:none;padding:4px;color:var(--blue);font-weight:700;text-decoration:underline}
+.hf-have{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.hf-have button{padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;line-height:0}.hf-have button:hover{border-color:var(--ink)}.hf-have img{width:116px;height:58px;object-fit:cover}
+.hf-card{width:min(320px,100%);padding:20px;border:1px solid #ECE5D8;border-top:6px solid #E8A317;border-radius:22px;background:#fff;display:flex;flex-direction:column;gap:7px;overflow:hidden;overflow-wrap:anywhere}.hf-card img{width:calc(100% + 40px);max-width:none;margin:-20px -20px 6px;aspect-ratio:2/1;object-fit:cover;background:#F2ECE1}.hf-card .c{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9A6500}.hf-card .t{font-family:'Bricolage Grotesque',sans-serif;font-size:21px;line-height:1.2;font-weight:700}.hf-card .w{font-size:15px;line-height:1.5;color:#4A5568}.hf-card .d{align-self:flex-start;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+.hf-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:84px;margin:4px 0 10px;border:2px dashed #BDB3A1;border-radius:14px;background:var(--cream)}.hf-drop b{font-size:16px}.hf-drop span{font-size:14px;color:var(--muted)}.hf-drop:hover,.hf-drop.over{border-color:var(--blue);background:#EEF6FB}.hf-drop:disabled{opacity:.4}@media (pointer:coarse){.hf-drop span{display:none}}
+.hf-go{margin-top:18px}.hf-go .btn{min-height:44px;padding:0 18px;font-size:15px}.hp-past{margin-top:14px}.hp-past summary{cursor:pointer;font-weight:700;padding:10px 0}
+@media (max-width:600px){.hf .job-grid{grid-template-columns:1fr}.job-row{flex-wrap:wrap}}
 @keyframes nrbaPulse{50%{box-shadow:0 0 0 6px rgba(219,68,48,.35)}}
 .tb-btn.publish{background:#DB4430;border-color:#DB4430;font-weight:700}
 .tb-btn.publish:hover{background:var(--red)}
@@ -162,7 +171,8 @@ details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;margin:6px
     <div class="seg" role="group" aria-label="Preview size"><button id="deskBtn" class="on">Computer</button><button id="phoneBtn">Phone</button></div>
     <button class="tb-btn" id="backBtn" title="Go back to an earlier version of the website">Go back</button>
     <button class="tb-btn" id="jobsBtn" title="Add, change or remove job board listings">Job board</button>
-    <button class="tb-btn" id="hapsBtn" title="Add, change or remove church happenings and their pictures">Happenings</button>
+    <button class="tb-btn hapAdd" id="hapAddBtn" title="Post something a church is doing">+ Add a happening</button>
+    <button class="tb-btn" id="hapsBtn" title="Change or remove church happenings and their pictures">Happenings</button>
     <button class="tb-btn" id="spotsBtn" title="Spotlight a church, event, ministry or something to praise God for">Spotlights</button>
     <button class="tb-btn" id="statsBtn" title="See how many people are visiting the website">Site visits</button>
     <button class="tb-btn" id="liveBtn" title="Open the live website in a new tab">View site ↗</button>
@@ -1349,10 +1359,11 @@ function changeHaps(fn,note,pics,part){
 function hapModal(h){modal(h);$('#modalBody').classList.add('jobs');$('#modalBody').scrollTop=0;}
 function openHaps(){hapModal('<h2>Church happenings</h2><p>Loading…</p>');loadHappeningsFile().then(function(f){showHaps(f.data.ticker||[]);}).catch(function(e){closeModal();toast('Could not open the happenings: '+e.message,true);});}
 function showHaps(list,msg){
-  var now=jobToday(),l=list.slice().sort(function(a,b){var x=a.ends&&a.ends<now?1:0,y=b.ends&&b.ends<now?1:0;return x-y||(a.church||'').localeCompare(b.church||'')||(a.ends||'9999').localeCompare(b.ends||'9999');});
+  var now=jobToday(),l=list.slice().sort(function(a,b){var x=a.ends&&a.ends<now?1:0,y=b.ends&&b.ends<now?1:0;return x-y||(a.church||'').localeCompare(b.church||'')||(a.ends||'9999').localeCompare(b.ends||'9999');}),past=l.filter(function(h){return h.ends&&h.ends<now;}).length,
+    rows=l.map(function(h,i){var p=hapPics(h),old=h.ends&&h.ends<now;return '<div class="job-row" data-i="'+i+'">'+(p.length?'<img src="'+esc(hapSrc(p[0]))+'" alt="">':'')+'<div><b>'+esc(h.text)+'</b><span class="small">'+esc(h.church)+(h.when?' · '+esc(h.when):'')+' · '+(p.length?p.length+' picture'+(p.length>1?'s':''):'No picture')+(old?' · Past, not showing':'')+'</span></div><button class="btn" data-h="edit">Edit</button><button class="btn danger" data-h="del">Delete</button></div>';});
   hapModal('<h2>Church happenings</h2><p>These are the cards on the Church Happenings page. They also scroll across Around the Association. Changes here go live in a minute or two. You don’t need to press Publish.</p>'+(msg?'<div class="banner">'+esc(msg)+'</div>':'')+
     '<div class="row" style="justify-content:space-between;margin:0 0 12px"><button class="btn primary" id="hpAdd">+ Add a happening</button><button class="btn" data-close>Close</button></div>'+
-    (l.length?l.map(function(h,i){var p=hapPics(h),old=h.ends&&h.ends<now;return '<div class="job-row" data-i="'+i+'">'+(p.length?'<img src="'+esc(hapSrc(p[0]))+'" alt="">':'')+'<div><b>'+esc(h.text)+'</b><span class="small">'+esc(h.church)+(h.when?' · '+esc(h.when):'')+' · '+(p.length?p.length+' picture'+(p.length>1?'s':''):'No picture')+(old?' · Past, not showing':'')+'</span></div><button class="btn" data-h="edit">Edit</button><button class="btn danger" data-h="del">Delete</button></div>';}).join(''):'<p>No happenings are listed right now.</p>'));
+    (l.length>past?rows.slice(0,l.length-past).join(''):'<p>No happenings are showing right now.</p>')+(past?'<details class="hp-past"><summary>Past happenings, no longer on the site ('+past+')</summary>'+rows.slice(l.length-past).join('')+'</details>':''));
   $('#hpAdd').addEventListener('click',function(){editHap(null,list);});
   $$('.job-row',$('#modalBody')).forEach(function(r){var h=l[+r.getAttribute('data-i')];
     $('[data-h=edit]',r).addEventListener('click',function(){editHap(h,list);});
@@ -1365,7 +1376,7 @@ function showHaps(list,msg){
 }
 var HAP_PICBOX='<div class="field"><label>Pictures</label><p class="small" style="margin:2px 0 0">Add up to '+HAP_MAX+'. With two or more, visitors can slide through them. The first one shows first. The menu under each picture picks which part shows when it is cropped.</p><div class="hp-pics" id="hpPics"></div><button class="btn" id="hpPick">+ Add pictures</button></div>';
 /* Runs the picture box: add, order, crop and remove. Changes the pics list it is given. */
-function hapPicker(pics){
+function hapPicker(pics,after){
   var busy=0;
   function draw(){
     $('#hpPics').innerHTML=pics.map(function(p,i){var known=HAP_POS.some(function(o){return o[0]===p.pos;});
@@ -1374,39 +1385,127 @@ function hapPicker(pics){
     $$('.hp-pic',$('#hpPics')).forEach(function(b){var i=+b.getAttribute('data-i');
       $('select',b).addEventListener('change',function(e){pics[i].pos=e.target.value;draw();});
       $$('[data-m]',b).forEach(function(x){x.addEventListener('click',function(){var m=+x.getAttribute('data-m'),p=pics.splice(i,1)[0];if(m)pics.splice(i+m,0,p);else if(p.info)delete S.pendingImages[p.info.name];draw();});});});
+    if(after)after();
   }
   draw();
-  $('#hpPick').addEventListener('click',function(){var inp=$('#hapFiles');inp.value='';inp.onchange=function(){
-    var all=[].slice.call(inp.files||[]),take=all.slice(0,HAP_MAX-pics.length),bad=[],box=$('#hpPics');busy++;$('#hpMsg').textContent=take.length?'Getting the pictures ready…':'';$('#hpSave').disabled=true;
+  function add(files){
+    var all=[].slice.call(files||[]),take=all.slice(0,HAP_MAX-pics.length),bad=[],box=$('#hpPics');busy++;$('#hpMsg').textContent=take.length?'Getting the pictures ready…':'';$('#hpSave').disabled=true;
     take.reduce(function(p,file){return p.then(function(){return prepImage(file,1200).then(function(info){pics.push({src:'uploads/'+info.name,pos:'center',info:info});},function(){bad.push(file.name);});});},Promise.resolve()).then(function(){
       busy--;if(!document.body.contains(box)||box!==$('#hpPics'))return;draw();$('#hpSave').disabled=busy>0;
-      $('#hpMsg').textContent=bad.length?'Could not use '+bad.join(', ')+'. Please choose JPG or PNG pictures.':all.length>take.length?'Only '+HAP_MAX+' pictures fit on a card, so the rest were left out.':'';});};inp.click();});
+      $('#hpMsg').textContent=bad.length?'Could not use '+bad.join(', ')+'. Please choose JPG or PNG pictures.':all.length>take.length?'Only '+HAP_MAX+' pictures fit on a card, so the rest were left out.':'';});}
+  $('#hpPick').addEventListener('click',function(){var inp=$('#hapFiles');inp.value='';inp.onchange=function(){add(inp.files);};inp.click();});
+  /* Pictures can also be dropped on the button. A drop that misses it must not make the browser leave the editor. */
+  var zone=$('#hpPick').closest('.hf');
+  if(zone)['dragover','dragleave','drop'].forEach(function(n){zone.addEventListener(n,function(e){
+    if(!e.dataTransfer||[].indexOf.call(e.dataTransfer.types||[],'Files')<0)return;e.preventDefault();$('#hpPick').classList.toggle('over',n==='dragover');
+    if(n==='drop'&&!$('#hpPick').disabled&&!zone.hasAttribute('data-saving'))add(e.dataTransfer.files);});});
   return draw;
 }
-function editHap(h,list){
-  var v=h||{},pics=hapPics(v);
-  function f(id,label,val,type,ph,wide){return '<div class="field'+(wide?' wide':'')+'"><label for="hp_'+id+'">'+label+'</label><input type="'+type+'" id="hp_'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'"></div>';}
-  hapModal('<h2>'+(h?'Edit happening':'Add a happening')+'</h2><div class="job-grid">'+f('church','Church *',v.church,'text','e.g. Enon Chapel Baptist')+f('ends','Take it down after *',v.ends,'date')+
-    f('text','What is happening *',v.text,'text','e.g. Christmas cantata',1)+f('when','When',v.when,'text','e.g. Sun, Dec 20, 6 PM')+f('link','Link for details',v.link,'text','https://…')+'</div>'+
-    HAP_PICBOX+
-    '<p class="small" id="hpMsg" role="alert" style="color:#C9361F"></p><div class="row"><button class="btn primary" id="hpSave">'+(h?'Save changes':'Post this happening')+'</button><button class="btn" id="hpBack">Cancel</button></div>');
-  var draw=hapPicker(pics);
-  $('#hpBack').addEventListener('click',function(){showHaps(list);});
+/* The names used on the cards. Any other church already on the list is added to the menu by itself. */
+var HAP_CHURCHES=['Bear Creek Baptist','Bethany Baptist','Bethel Baptist','Bethlehem Baptist','Blue Creek Baptist','Brookwood Baptist','Calvary Baptist','Catalyst Church','Centerview Baptist','Eastview Baptist','Enon Chapel Baptist','First Baptist Maysville','First Baptist Richlands','First Baptist Swansboro','Galilee Missionary Baptist','Grants Creek Baptist','Hallsville Baptist','Harris Creek Baptist','Hope Church','Kellum Baptist','Korean Baptist','Living Hope Community Church','Maple Hill Baptist','Memorial Baptist','New Life Family Worship Center','North Topsail Shores Baptist','Pillar Church of Jacksonville','Pillar Church of Topsail','Potters Hill Missionary Baptist','Providence Baptist','Salem Baptist','Tar Landing Baptist','Victory Baptist'];
+function hapDay(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+/* Turns the day, time and place into the line on the card, such as "Sun, Jan 10, 6–8 PM · Holly Ridge". */
+function hapLine(o){
+  var a=hapDay(o.date),b=hapDay(o.to);if(!a)return '';
+  function md(d){return MONTHS[d.getMonth()]+' '+d.getDate();}
+  function t(v){var m=/^(\d\d):(\d\d)/.exec(v||'');if(!m)return null;var h=+m[1];return {n:(h%12||12)+(m[2]==='00'?'':':'+m[2]),ap:h<12?'AM':'PM'};}
+  var many=b&&b>a,last=many?b:a,now=new Date(),w=many?md(a)+'–'+(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?b.getDate():md(b)):DAYS[a.getDay()]+', '+md(a);
+  if(last.getFullYear()!==now.getFullYear()&&last-now>45*864e5)w+=', '+last.getFullYear();
+  var x=t(o.start),y=t(o.end);
+  if(x)w+=', '+(y?x.n+(x.ap===y.ap?'':' '+x.ap)+'–'+y.n+' '+y.ap:x.n+' '+x.ap);
+  return w+(o.place?' · '+o.place:'');
+}
+/* Asks before throwing away a happening that is only partly filled in. */
+function hapLeave(){var f=$('#modalBody .hf[data-touched]');return $('#modal').hidden||!f||(!f.hasAttribute('data-saving')&&confirm('Leave without posting? What you filled in will be lost.'));}
+function editHap(h,list,direct){
+  var v=h||{},pics=hapPics(v),OTHER='__other',seen={},typed=false,ownDown=false,
+    had=!!v.date&&hapLine(v)===v.when,mode=!h?'one':!had?'text':v.to?'many':'one';
+  var names=HAP_CHURCHES.concat(list.map(function(x){return x.church;}),v.church||[]).filter(function(n){if(!n||n==='NRBA'||seen[n])return false;seen[n]=1;return true;}).sort(function(a,b){return a.localeCompare(b);});
+  function f(id,label,val,type,ph,cls){return '<div class="field'+(cls?' '+cls:'')+'" id="hpF_'+id+'"><label for="hp_'+id+'">'+label+'</label><input type="'+type+'" id="hp_'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'"></div>';}
+  function opt(val,label){return '<option value="'+esc(val)+'"'+(val===(v.church||'')?' selected':'')+'>'+esc(label)+'</option>';}
+  function seg(k,label){return '<label><input type="radio" name="hpMode" value="'+k+'"'+(k===mode?' checked':'')+'> '+label+'</label>';}
+  hapModal('<h2>'+(h?'Edit happening':'Add a happening')+'</h2><p>'+(h?'Change what you need, then press Save changes.':'Fill in what you know, then press Post. It goes on the website by itself. You don’t need to press Publish.')+'</p><div class="hf" id="hpForm">'+
+    '<h3>Who and what</h3><div class="field"><label for="hp_pick">Which church? *</label><select id="hp_pick">'+opt('','Choose a church…')+opt('NRBA','NRBA (the association)')+names.map(function(n){return opt(n,n);}).join('')+'<option value="'+OTHER+'">Not listed (I’ll type the name)</option></select></div>'+
+    f('church','Name to show *','','text','e.g. Onslow Pregnancy Center')+f('text','What is happening? *',v.text,'text','e.g. Fish fry fundraiser for the youth')+
+    '<h3>When and where</h3><fieldset class="hf-seg" aria-label="When is it?">'+seg('one','One day')+seg('many','Several days')+seg('text','Ongoing, or I’ll type it')+'</fieldset>'+
+    '<div id="hpDates"><div class="job-grid">'+f('date','Day *',had?v.date:'','date')+f('to','Last day *',had?v.to:'','date')+'</div><div class="job-grid">'+f('start','Starts at',had?v.start:'','time')+f('end','Ends at (optional)',had?v.end:'','time')+'</div>'+f('place','Where (optional)',had?v.place:'','text','e.g. Fellowship hall, or Holly Ridge')+'</div>'+
+    f('when','',v.when,'text','e.g. Wednesdays in January, 6 PM')+
+    '<p class="hf-down" id="hpDown"></p>'+f('ends','Take it off the website after *',v.ends,'date')+
+    '<h3>Pictures (optional)</h3><p class="small" style="margin:0">Add a flyer or photos, up to '+HAP_MAX+'. With two or more, visitors can slide through them, and the first one shows first. Under each picture, choose which part shows. For a flyer, “Whole picture” works best.</p><div class="hp-pics" id="hpPics"></div><button type="button" class="hf-drop" id="hpPick"><b>+ Add pictures from this computer</b><span>or drag them here</span></button><div id="hpHave"></div>'+
+    '<h3>Link (optional)</h3>'+f('link','Where people can read more',v.link,'text','Paste a Facebook or website address')+
+    '<h3>How it will look</h3><div class="hf-card" id="hpCard" aria-live="polite"></div>'+
+    '<div class="hf-go"><p class="small" id="hpMsg" role="alert" style="color:#C9361F;font-size:15px;font-weight:600"></p><div class="row"><button class="btn primary" id="hpSave">'+(h?'Save changes':'Post this happening')+'</button><button class="btn" id="hpBack">Cancel</button></div></div></div>');
+  var form=$('#hpForm');
+  function val(k){return $('#hp_'+k).value.trim();}
+  function church(){var c=$('#hp_pick').value;return c===OTHER?val('church'):c;}
+  function link(){var l=val('link');return l&&!/^https?:/i.test(l)&&!/^[\w-]+\.html(#[\w-]*)?$/.test(l)&&/^[\w-]+(\.[\w-]+)+([\/?#]\S*)?$/.test(l)?'https://'+l:l;}
+  function dates(){return {date:val('date'),to:mode==='many'?val('to'):'',start:val('start'),end:val('end'),place:val('place')};}
+  function look(p){return p.pos==='fit'?'object-fit:contain':'object-position:center '+p.pos;}
+  function have(){
+    var c=church(),used={},l=[];pics.forEach(function(p){used[p.src]=1;});
+    if(c)list.slice().reverse().forEach(function(x){if(x.church===c)hapPics(x).forEach(function(p){if(!used[p.src]&&l.length<5){used[p.src]=1;l.push(p);}});});
+    if(pics.length>=HAP_MAX)l=[];
+    $('#hpHave').innerHTML=l.length?'<p class="small" style="margin:0">Already on the site for '+esc(c)+'. Click one to use it:</p><div class="hf-have">'+l.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-label="Use picture '+(i+1)+'"><img src="'+esc(hapSrc(p))+'" alt="" style="'+esc(look(p))+'"></button>';}).join('')+'</div>':'';
+    $$('button',$('#hpHave')).forEach(function(b){b.addEventListener('click',function(){pics.push({src:l[+b.getAttribute('data-i')].src,pos:l[+b.getAttribute('data-i')].pos});form.setAttribute('data-touched','');draw();});});
+  }
+  function card(){
+    var p=pics[0];
+    $('#hpCard').innerHTML=(p?'<img src="'+esc(hapSrc(p))+'" alt="" style="'+esc(look(p))+'">':'')+'<span class="c">'+esc(church()||'Church name')+'</span><span class="t">'+esc(val('text')||'What is happening')+'</span>'+(val('when')?'<span class="w">'+esc(val('when'))+'</span>':'')+(link()?'<span class="d">Details</span>':'');
+  }
+  function sync(){
+    var set=mode!=='text',d=dates(),last=d.to||d.date,keep=h&&!had&&!d.date; /* keep: an older card's own wording stays until a day is picked */
+    $('#hpF_church').hidden=$('#hp_pick').value!==OTHER;$('#hpDates').hidden=!set;$('#hpF_to').hidden=mode!=='many';
+    $('label',$('#hpF_date')).textContent=mode==='many'?'First day *':'Day *';
+    if(set&&!typed&&!keep)$('#hp_when').value=hapLine(d);
+    if(set&&!ownDown&&!keep)$('#hp_ends').value=last;
+    $('#hpF_when').hidden=set&&!val('when');
+    $('label',$('#hpF_when')).textContent=set?'How the date will read (change it if you like)':'When, in your own words';
+    $('#hpF_ends').hidden=set&&!ownDown;$('#hpDown').hidden=!set||ownDown||!last;
+    if(!$('#hpDown').hidden){$('#hpDown').innerHTML='It comes off the website by itself after <b>'+esc(spotDate(last))+'</b>. <button type="button" class="hf-link">Change</button>';
+      $('button',$('#hpDown')).addEventListener('click',function(){ownDown=true;sync();$('#hp_ends').focus();});}
+    card();
+  }
+  /* An existing take-down date that isn't simply the last day was chosen on purpose, so keep it. */
+  ownDown=had&&v.ends!==(v.to||v.date);
+  var draw=hapPicker(pics,function(){if(draw){form.setAttribute('data-touched','');have();card();}});
+  form.addEventListener('input',function(e){
+    var id=e.target.id;form.setAttribute('data-touched','');e.target.classList.remove('bad');$('#hpMsg').textContent='';$('#toast').hidden=true;
+    if(e.target.name==='hpMode'){mode=e.target.value;if(mode==='text')typed=false;}
+    else if(id==='hp_when')typed=!!val('when');
+    sync();if(id==='hp_pick'||id==='hp_church')have();
+    if(id==='hp_pick'&&e.target.value===OTHER)$('#hp_church').focus();
+  });
+  sync();have();if(!h)$('#hp_pick').focus();
+  $('#hpBack').addEventListener('click',function(){if(!hapLeave())return;if(direct)closeModal();else showHaps(list);});
   $('#hpSave').addEventListener('click',function(){
-    var n={};['church','text','when','link','ends'].forEach(function(k){n[k]=$('#hp_'+k).value.trim();});
-    var bad=!n.church||!n.text?'Please fill in the church and what is happening.':!n.ends?'Please choose the date to take it down after. The last day of the event works well.':
-      n.link&&!/^https?:\/\/\S+$/i.test(n.link)&&!/^[\w-]+\.html(#[\w-]*)?$/.test(n.link)?'The link needs to start with https://':'';
-    if(bad){$('#hpMsg').textContent=bad;return;}
-    $$('button,input,select',$('#modalBody')).forEach(function(x){x.disabled=true;});$('#hpMsg').textContent='Saving…';
+    var set=mode!=='text',d=dates(),n={church:church(),text:val('text'),when:val('when'),link:link(),ends:val('ends')};
+    function stop(id,m){var x=$('#hp_'+id);$$('.bad',form).forEach(function(b){b.classList.remove('bad');});x.classList.add('bad');$('#hpMsg').textContent=m;x.focus();x.scrollIntoView({block:'center'});toast(m,true);}
+    if(!n.church)return $('#hp_pick').value===OTHER?stop('church','Please type the name to show.'):stop('pick','Please choose the church.');
+    if(!n.text)return stop('text','Please say what is happening.');
+    if(set&&!d.date)return stop('date','Please choose the day.');
+    if(mode==='many'&&!d.to)return stop('to','Please choose the last day.');
+    if(mode==='many'&&d.to<=d.date)return stop('to','The last day needs to be after the first day.');
+    if(set&&d.end&&!d.start)return stop('start','Please add the start time too.');
+    if(!n.ends)return stop('ends','Please choose the date to take it off the website.');
+    if(set&&n.ends<d.date)return stop('ends','That would take it off the website before it happens.');
+    if(!h&&n.ends<jobToday())return stop(set&&!ownDown?(mode==='many'?'to':'date'):'ends','That date has already passed, so it would never show. Please check the date and year.');
+    if(n.link&&!/^https?:\/\/\S+$/i.test(n.link)&&!/^[\w-]+\.html(#[\w-]*)?$/.test(n.link))return stop('link','That link doesn’t look right. Copy the whole address from the top of the web page.');
+    var twin=!h&&list.filter(function(x){return x.church===n.church&&x.ends===n.ends;})[0];
+    if(twin&&!confirm(n.church+' already has “'+twin.text+'”'+(twin.when?' ('+twin.when+')':'')+' on the list. Post this one too?'))return;
+    function lock(x){$$('button,input,select',$('#modalBody')).forEach(function(b){b.disabled=x;});if(x)form.setAttribute('data-saving','');else form.removeAttribute('data-saving');}
+    lock(true);$('#hpMsg').textContent='Saving…';
     var k=h&&hapKey(h);
     changeHaps(function(a){var it;
       if(h){it=a.filter(function(x){return hapKey(x)===k;})[0];if(!it)throw new Error('someone else changed or deleted this happening. Close this window and open it again.');}else{it={};a.push(it);}
-      Object.assign(it,n);hapSetPics(it,pics);
-    },(h?'Update':'Add')+' happening: '+n.text+' – '+n.church,pics).then(function(a){showHaps(a,(h?'Changes saved.':'Posted.')+' It will show on the site in a minute or two.'+(n.ends<jobToday()?' Its date has already passed, so it won’t show.':''));})
-    .catch(function(e){if(!$('#hpMsg'))return;$$('button,input,select',$('#modalBody')).forEach(function(x){x.disabled=false;});draw();$('#hpMsg').textContent='Could not save: '+e.message;});
+      Object.assign(it,n);['date','to','start','end','place'].forEach(function(q){delete it[q];if(set&&d[q])it[q]=d[q];});hapSetPics(it,pics);
+    },(h?'Update':'Add')+' happening: '+n.text+' – '+n.church,pics).then(function(a){showHaps(a,(h?'Changes saved.':'Posted! “'+n.text+'” is on its way.')+' It will show on the site in a minute or two.'+(n.ends<jobToday()?' Its date has already passed, so it won’t show.':''));})
+    .catch(function(e){if(!document.body.contains(form))return;lock(false);draw();$('#hpMsg').textContent='Could not save: '+e.message;});
   });
 }
 $('#hapsBtn').addEventListener('click',openHaps);
+$('#hapAddBtn').addEventListener('click',function(){
+  if(!auth)return;hapModal('<h2>Add a happening</h2><p>Loading…</p>');
+  loadHappeningsFile().then(function(f){editHap(null,f.data.ticker||[],true);}).catch(function(e){closeModal();toast('Could not open the happenings: '+e.message,true);});});
 
 /* ============ spotlights window (the "items" list in happenings.json; the order here is the order on the page) ============ */
 var SPOT_KINDS=[['Church','blue'],['Event','red'],['Ministry','gold'],['Praise','green']],SPOT_COLORS=[['blue','Blue'],['green','Green'],['gold','Gold'],['red','Red']];
@@ -1689,7 +1788,7 @@ function putPage(pg,html,message){
 /* ============ modal ============ */
 function modal(html){$('#modalBody').classList.remove('stats','review','jobs','back');$('#modalBody').innerHTML=html;$('#modal').hidden=false;$$('[data-close]',$('#modalBody')).forEach(function(b){b.addEventListener('click',closeModal);});}
 function closeModal(){if(S.mustReload){location.reload();return;}$('#modal').hidden=true;}
-$('#modal').addEventListener('click',function(e){if(e.target.id==='modal')closeModal();});
+$('#modal').addEventListener('click',function(e){if(e.target.id==='modal'&&hapLeave())closeModal();});
 
 /* ============ site visits (Google Analytics) ============ */
 var GA_FIELDS={'#cfgGaMid':['gaMeasurementId',/^G-[A-Z0-9]{4,}$/i,'The Measurement ID starts with G- (for example G-AB12CD34EF).'],
