@@ -66,3 +66,48 @@
   actions.insertBefore(link(),actions.firstChild);
   var bar=document.createElement('div');bar.className='xmas-bar';bar.appendChild(link());header.parentNode.insertBefore(bar,header);
 })();
+
+/* Header buttons: adds Apply for Funds and puts the buttons in a row that slides sideways when they do not all fit.
+   An arrow shows when there is more to see. With a mouse, resting on either end of the row slides it that way. */
+(function(){
+  var actions=document.querySelector('.header-actions'),menuBtn=document.getElementById('menu-open');
+  if(!actions||!menuBtn||document.querySelector('.hb'))return;
+  var links=[].slice.call(actions.children).filter(function(e){return e.tagName==='A';});
+  var apply=document.createElement('a');apply.href='apply-for-funds.html';apply.className='btn-apply';apply.textContent='Apply for Funds';
+  if(/apply-for-funds(\.html)?$/.test(location.pathname))apply.setAttribute('aria-current','page');
+  var box=document.createElement('div'),row=document.createElement('div');box.className='hb';row.className='hb-row';
+  [apply].concat(links).forEach(function(a){row.appendChild(a);});
+  function arrow(dir){
+    var b=document.createElement('button');b.type='button';b.className='hb-arrow '+(dir<0?'hb-prev':'hb-next');b.tabIndex=-1;b.hidden=true;
+    b.setAttribute('aria-label',dir<0?'Show earlier buttons':'Show more buttons');
+    b.innerHTML='<span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="'+(dir<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"></path></svg></span>';
+    b.addEventListener('click',function(){stop();var x=row.scrollLeft+dir*Math.max(120,row.clientWidth*.7);
+      try{row.scrollTo({left:x,behavior:calm()?'auto':'smooth'});}catch(e){row.scrollLeft=x;}paused=Date.now()+700;});
+    return b;
+  }
+  var prev=arrow(-1),next=arrow(1),raf=0,dirNow=0,pos=0,last=0,paused=0;
+  box.appendChild(row);box.appendChild(prev);box.appendChild(next);actions.insertBefore(box,actions.firstChild);
+  function max(){return row.scrollWidth-row.clientWidth;}
+  function calm(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  function update(){var m=max();prev.hidden=!(m>4&&row.scrollLeft>4);next.hidden=!(m>4&&row.scrollLeft<m-4);}
+  function stop(){dirNow=0;if(raf)cancelAnimationFrame(raf);raf=0;}
+  function step(t){
+    raf=0;if(!dirNow)return;
+    var dt=Math.min(50,t-(last||t));last=t;
+    if(Date.now()<paused){pos=row.scrollLeft;}
+    else{pos=Math.max(0,Math.min(max(),pos+dirNow*dt*.17));row.scrollLeft=pos;if(dirNow>0?pos>=max():pos<=0){dirNow=0;return;}}
+    raf=requestAnimationFrame(step);
+  }
+  function go(d){if(d===dirNow)return;stop();if(!d||calm()||max()<=4)return;dirNow=d;pos=row.scrollLeft;last=0;raf=requestAnimationFrame(step);}
+  box.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse')return;
+    var r=box.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;
+    go(f>.6?1:f<.25?-1:0);
+  });
+  box.addEventListener('pointerleave',stop);
+  row.addEventListener('wheel',stop,{passive:true});
+  row.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);window.addEventListener('load',update);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(update);
+  update();
+})();

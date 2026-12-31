@@ -11,11 +11,12 @@
 
   // Pages that are always searched (menu pages are added automatically).
   var PAGES = ['index.html', 'gospel.html', 'about.html', 'contact.html', 'pastoring-together.html', 'church-health.html',
-    'carenet.html', 'resources.html', 'mission-partnerships.html', 'church-planting.html', 'send-me.html', 'ark-trip.html',
+    'carenet.html', 'apply-for-funds.html', 'resources.html', 'mission-partnerships.html', 'church-planting.html', 'send-me.html', 'ark-trip.html',
     'around-the-association.html', 'happenings.html', 'christmas-eve.html', 'jobs.html', 'events.html', 'calendar.html', 'our-churches.html'];
 
   // Best matches for common searches: title, link, short description, keywords people might type.
   var QUICK = [
+    ['Apply for Funds', 'apply-for-funds.html', 'Scholarships, mission trips, church planting and counseling costs: every application in one place.', 'apply for funds fund funding money grant grants financial assistance aid help application applications scholarship scholarships education college seminary student jerusalem local project'],
     ['Send Me! Mission Trip Application', 'send-me.html', 'Apply online for NRBA help with a mission trip. Due 30 days before you leave.', 'mission trip application apply funding financial assistance send me scholarship trip money'],
     ['Missions Conference & Area-Wide Celebration', 'mission-partnerships.html#missions-conference', 'Our missions conference with IMB missionaries and the sample schedule.', 'missions conference mission conference celebration imb missionaries'],
     ['Pastoring Together', 'pastoring-together.html', 'No pastor should have to pastor alone: cohorts, fellowship and encouragement.', 'pastor together pastoring together pastors cohort cohorts fellowship ministers wives bi-vocational'],
