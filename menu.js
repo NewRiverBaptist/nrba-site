@@ -76,7 +76,7 @@
   var apply=document.createElement('a');apply.href='apply-for-funds.html';apply.className='btn-apply';apply.textContent='Apply for Funds';
   if(/apply-for-funds(\.html)?$/.test(location.pathname))apply.setAttribute('aria-current','page');
   var box=document.createElement('div'),row=document.createElement('div');box.className='hb';row.className='hb-row';
-  [apply].concat(links).forEach(function(a){row.appendChild(a);});
+  links.concat([apply]).forEach(function(a){row.appendChild(a);});
   function arrow(dir){
     var b=document.createElement('button');b.type='button';b.className='hb-arrow '+(dir<0?'hb-prev':'hb-next');b.tabIndex=-1;b.hidden=true;
     b.setAttribute('aria-label',dir<0?'Show earlier buttons':'Show more buttons');
