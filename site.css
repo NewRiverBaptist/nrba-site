@@ -182,3 +182,13 @@ html{scroll-padding-top:96px}
 @media (min-width:821px){.header-inner>.brand{flex:0 0 auto}.header-actions{flex:0 1 auto}}
 @media (max-width:820px){.header-actions{gap:12px}.hb{flex:1 1 0}.btn-menu{flex:0 0 auto}}
 @media (max-width:520px){.hb-row{gap:8px}.hb-row>a{font-size:14px;padding:12px 14px}}
+
+/* New Year's Eve button (added by menu.js until January 1, 2027) */
+.btn-nye{display:inline-flex;align-items:center;justify-content:center;padding:4px;border-radius:999px;background:repeating-linear-gradient(115deg,#F2C25E 0 14px,#fff 14px 18px,#F2C25E 18px 32px);color:#fff;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap}
+.btn-nye span{padding:10px 16px;border-radius:999px;background:#0B1630;color:#FFE2A0}
+.btn-nye:hover span,.btn-nye:focus-visible span{background:#1F3B70;color:#fff}
+.nye-bar{display:none;background:#0B1630;padding:9px 14px;text-align:center}
+.hb-row>a.btn-nye{padding:4px}
+@media (max-width:1240px){.hb-row>a.btn-nye{display:none}.nye-bar{display:block}.nye-bar .btn-nye{font-size:17px}.nye-bar .btn-nye span{padding:11px 20px}}
+@media (max-width:360px){.nye-bar .btn-nye{font-size:15px}.nye-bar .btn-nye span{padding:11px 14px}}
+/* end nye */
