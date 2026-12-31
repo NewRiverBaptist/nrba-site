@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-31",
   "note": "Spotlights for Around the Association, in the order they show. Added and changed in the website editor (Spotlights button). Each item hides itself after its expires date. An item can have one picture (image, imagePos) or several that slide (images: a list of {src, pos}). When refreshing this file, keep every item that has not expired, along with its pictures.",
   "items": [
     {
@@ -458,6 +458,13 @@
       "ends": "2026-12-24"
     },
     {
+      "church": "New Life Family Worship Center",
+      "text": "New Year’s Eve celebration",
+      "when": "Thu, Dec 31, 10 PM · 49 Village Dr., Jacksonville",
+      "link": "https://www.facebook.com/NLFWCNC",
+      "ends": "2026-12-31"
+    },
+    {
       "church": "North Topsail Shores Baptist",
       "text": "New Year’s Eve service",
       "when": "Thu, Dec 31, 7 PM · Sneads Ferry",
@@ -466,9 +473,17 @@
       "image": "hl-ntsbc.jpg"
     },
     {
+      "church": "Pillar Church of Jacksonville",
+      "text": "New Year’s Eve game night. Bring a finger food, dessert and your favorite games",
+      "when": "Thu, Dec 31, 7 PM to midnight",
+      "link": "https://pillarjax.churchcenter.com/calendar/event/246341782",
+      "ends": "2026-12-31",
+      "image": "hl-pillarjax.jpg"
+    },
+    {
       "church": "Providence Baptist",
       "text": "New Year’s celebration, game night and youth lock-in",
-      "when": "Thu, Dec 31",
+      "when": "Thu, Dec 31 · 406 E Ocean Hwy, Holly Ridge · Call 910-329-6051 for times",
       "link": "https://pbchr.churchcenter.com/calendar?view=list",
       "ends": "2027-01-01",
       "image": "small-group.jpg"
