@@ -56,17 +56,6 @@
   window.addEventListener('scroll',check,{passive:true});check();
 })();
 
-/* New Year's Eve button: shows on every page and takes itself down when January 1, 2027 begins. */
-(function(){
-  if(new Date()>=new Date(2027,0,1))return;
-  var header=document.querySelector('.site-header'),actions=document.querySelector('.header-actions');
-  if(!header||!actions||document.querySelector('.btn-nye'))return;
-  var here=/new-years-eve(\.html)?$/.test(location.pathname);
-  function link(text){var a=document.createElement('a');a.href='new-years-eve.html';a.className='btn-nye';a.innerHTML='<span>'+text+'</span>';if(here)a.setAttribute('aria-current','page');return a;}
-  actions.insertBefore(link('New Year\u2019s Eve'),actions.firstChild);
-  var bar=document.createElement('div');bar.className='nye-bar';bar.appendChild(link('New Year\u2019s Eve Services &amp; Events'));header.parentNode.insertBefore(bar,header);
-})();
-
 /* Header buttons: adds Apply for Funds and puts the buttons in a row that slides sideways when they do not all fit.
    An arrow shows when there is more to see. With a mouse, resting on either end of the row slides it that way. */
 (function(){
